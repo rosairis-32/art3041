@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosa I. Paula — Creative Director Pt. 1: Style Guide</title>
+
+  <!-- Google Fonts: course fonts (Cinzel, Inter) + campaign fonts (Gravitas One, Prosto One, Cookie) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&family=Gravitas+One&family=Prosto+One&family=Cookie&display=swap" rel="stylesheet">
+
+  <style>
+    /* Local copies of the campaign fonts (fonts/ folder), so the page also works offline */
+    @font-face { font-family: 'Gravitas One'; src: url(fonts/GravitasOne-Regular.ttf) format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Prosto One'; src: url(fonts/ProstoOne-Regular.ttf) format('truetype'); font-display: swap; }
+    @font-face { font-family: 'Cookie'; src: url(fonts/Cookie-Regular.ttf) format('truetype'); font-display: swap; }
+    :root {
+      /* Course palette (02 AI Style Guide) */
+      --bg: #eceae5;
+      --surface: #ffffff;
+      --text: #1b1c1d;
+      --border: #dcd7ce;
+      --accent: #c52828;
+      --muted: #78756f;
+      --code-bg: #f4f2ee;
+
+      /* Endorphin Rush palette (brand-skills.md §2) */
+      --er-midnight: #121212;
+      --er-orange: #EC5A24;
+      --er-mint: #6FD6B4;
+      --er-coral: #E08475;
+      --er-cream: #F1ECE0;
+      --er-white: #FFFFFF;
+      /* On the shoe only (brand-skills.md §2) */
+      --er-lime: #9BEF5E;  /* Volt */
+      --er-pink: #E2539B;  /* Hot Pink */
+      --er-navy: #252A4A;  /* Navy */
+
+      --ease: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background: linear-gradient(135deg, #eceae5, #e4e1db, #f3f1ec, #eceae5);
+      background-size: 400% 400%;
+      animation: ambientShift 24s ease infinite;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { color: var(--text); text-decoration: none; transition: color 0.2s var(--ease); }
+    a:hover { color: var(--accent); }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside.sidebar {
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: rgba(236, 234, 229, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .sidebar-top h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .back-link { display: inline-block; margin-top: 0.9rem; font-size: 13px; color: var(--muted); }
+
+    .toc { list-style: none; border-top: 1px solid var(--border); }
+    .toc li { border-bottom: 1px solid var(--border); }
+    .toc a {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      padding: 0.6rem 0;
+      font-size: 13px;
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .toc a:hover { transform: translateX(4px); }
+    .toc .num { color: var(--muted); font-weight: 500; }
+    .toc a:hover .num { color: var(--accent); }
+
+    .sidebar-bottom { border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 13px; line-height: 1.6; }
+
+    /* ---------- Main ---------- */
+    main.main-content { padding: 2.5rem 2.5rem 5rem 2.5rem; display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+
+    .page-header {
+      width: 100%;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--text);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .page-title, .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;
+    }
+    .page-meta { font-size: 13px; color: var(--muted); }
+
+    section.block { display: flex; flex-direction: column; gap: 0.9rem; scroll-margin-top: 1.5rem; }
+
+    .section-head { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .section-head .num { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .section-title { font-size: 1rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 2.25rem 2.5rem; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02); }
+
+    .label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    p { color: #313233; line-height: 1.6; }
+    p + p { margin-top: 0.75rem; }
+
+    .badge { display: inline-block; font-size: 13px; background: var(--code-bg); border: 1px solid var(--border); padding: 1px 7px; border-radius: 4px; margin: 0 2px; }
+
+    .rules { display: flex; flex-direction: column; }
+    .rule-row { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--border); transition: transform 0.2s var(--ease); }
+    .rule-row:first-child { padding-top: 0.25rem; }
+    .rule-row:last-child { border-bottom: none; padding-bottom: 0.25rem; }
+    .rule-row:hover { transform: translateX(4px); }
+    .rule-number { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .rule-title { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.2rem; }
+
+    /* ---------- 01 Campaign ---------- */
+    .campaign-hero {
+      background: linear-gradient(180deg, var(--er-cream) 0%, color-mix(in srgb, var(--er-cream), var(--er-coral) 30%) 45%, var(--er-coral) 100%);
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+      overflow: hidden; position: relative;
+    }
+    .campaign-hero::before { /* low golden-hour sun */
+      content: ""; position: absolute; left: 48%; bottom: -28%;
+      width: 46%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(236,90,36,0.55), rgba(224,132,117,0.3), transparent);
+      pointer-events: none;
+    }
+    .campaign-hero .stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; }
+    .stripes { background: linear-gradient(var(--er-orange) 0 34%, var(--er-mint) 34% 67%, var(--er-midnight) 67%); }
+    .campaign-copy { padding: 2.75rem 2.5rem 3.25rem; position: relative; z-index: 1; }
+    .campaign-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--er-midnight); }
+    .campaign-name {
+      font-family: 'Gravitas One', Georgia, serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem); line-height: 0.98;
+      color: var(--er-midnight); margin: 0.6rem 0 0.4rem; letter-spacing: 0.01em;
+    }
+    .campaign-script { font-family: 'Cookie', cursive; font-size: clamp(2.1rem, 3.4vw, 2.8rem); color: var(--er-midnight); line-height: 1; }
+    .campaign-year { display: inline-block; margin-top: 1rem; font: 400 13px 'Prosto One', sans-serif; letter-spacing: 0.08em; background: var(--er-midnight); color: var(--er-cream); padding: 4px 10px; }
+    .campaign-shoe { padding: 1.5rem 1.5rem 2rem 0; position: relative; z-index: 1; }
+    .campaign-shoe img { width: 100%; display: block; background: #fff; border-radius: 6px; box-shadow: 0 14px 34px rgba(18,18,18,0.16); }
+
+    .brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; margin-top: 2rem; }
+    .brief-grid h3 { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+    .bigline { font-family: 'Gravitas One', Georgia, serif; font-size: 1.35rem; line-height: 1.2; color: var(--er-midnight); margin: 0.35rem 0 0.6rem; }
+    .moodwords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+    .moodwords span { font: 400 12px 'Prosto One', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; background: var(--er-cream); }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); margin-top: 2rem; }
+    .fact { padding: 1rem 1rem 0 0; }
+    .fact strong { display: block; font-size: 15px; font-weight: 600; margin-top: 0.2rem; }
+
+    /* ---------- 02 Evolution ---------- */
+    .evo { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 13.5px; }
+    .evo th, .evo td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .evo thead th { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .evo tbody th { font-weight: 600; width: 18%; }
+    .evo td.was { color: var(--muted); width: 37%; }
+    .evo td.now { background: var(--er-cream); }
+    .evo-why { margin-top: 1.5rem; padding: 1.25rem 1.4rem; background: var(--er-midnight); color: var(--er-cream); }
+    .evo-why p { color: #ddd6c9; }
+    .evo-why strong { color: var(--er-mint); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+
+    /* ---------- 03 Moodboard ---------- */
+    .board-full { display: block; width: 100%; border: 1px solid var(--border); cursor: zoom-in; }
+    .board-caption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 2rem 0 1.25rem; }
+    .filters button {
+      font: 500 12px 'Inter', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 0.45rem 0.8rem; cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .filters button:hover { color: var(--accent); border-color: var(--accent); }
+    .filters button.active { background: var(--text); border-color: var(--text); color: #fff; }
+    .filters .count { color: var(--muted); margin-left: 0.3rem; }
+    .filters button.active .count { color: #bdb9b1; }
+
+    .masonry { columns: 4 200px; column-gap: 12px; }
+    .tile { break-inside: avoid; margin-bottom: 12px; position: relative; cursor: zoom-in; background: #faf9f7; overflow: hidden; }
+    .tile img { display: block; width: 100%; height: auto; transition: transform 0.35s var(--ease); }
+    .tile:hover img { transform: scale(1.03); }
+    .tile figcaption { position: absolute; left: 0; bottom: 0; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(255,255,255,0.92); color: var(--text); padding: 3px 7px; }
+    .tile.hide { display: none; }
+    .tile:focus-visible, .board-full:focus-visible { outline: 3px solid var(--er-orange); outline-offset: 2px; }
+    .tile.ref figcaption { background: var(--er-midnight); color: var(--er-cream); }
+    /* Coral set card: the board shows the second look as a color card, not a photo (brand-skills.md §14) */
+    .tile.swatch-card { cursor: default; background: var(--er-coral); aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem 1.1rem 2.25rem; color: var(--er-midnight); }
+    .swatch-card .sc-name { font-family: 'Gravitas One', Georgia, serif; font-size: 1.35rem; line-height: 1.1; }
+    .swatch-card .sc-items { font-size: 12.5px; line-height: 1.5; margin-top: 0.6rem; }
+    .swatch-card .sc-hex { font: 400 11px 'Prosto One', sans-serif; letter-spacing: 0.08em; margin-top: 0.6rem; }
+
+    .board-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .board-notes div strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 0.15rem; }
+    .board-notes div { font-size: 13px; color: #313233; line-height: 1.55; }
+    .board-notes em { font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-left: 0.35rem; padding: 2px 6px; border-radius: 999px; color: var(--er-midnight); vertical-align: 1px; }
+    .kept { background: var(--er-mint); }
+    .changed { background: var(--er-orange); }
+    .added { background: var(--er-cream); border: 1px solid var(--border); }
+
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(27,28,29,0.88); display: none; align-items: center; justify-content: center; padding: 3rem 1.5rem; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+    .lightbox button { position: absolute; background: none; border: 0; cursor: pointer; font: inherit; top: 1rem; right: 1.25rem; color: #fff; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ---------- 04 Palette ---------- */
+    .palette-intro { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; margin-bottom: 1rem; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .swatch {
+      border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left;
+      font: inherit; color: inherit; padding: 0; display: flex; flex-direction: column; justify-content: flex-start;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .swatch:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .chip { height: 86px; border-bottom: 1px solid var(--border); }
+    .swatch-info { padding: 0.6rem 0.7rem 0.7rem; }
+    .swatch-info strong { display: block; font-size: 13px; font-weight: 600; }
+    .swatch-info .hex { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+    .swatch-info .use { display: block; font-size: 11.5px; color: var(--muted); margin-top: 0.25rem; line-height: 1.35; }
+    .swatch:hover .hex { color: var(--accent); }
+    .swatch.copied .hex::after { content: " · copied"; color: var(--accent); }
+
+    .palette-group + .palette-group { margin-top: 2rem; }
+
+
+    .midsole { height: 34px; margin-top: 1.25rem; border: 1px solid var(--border); background:
+        linear-gradient(var(--er-orange), var(--er-orange)) bottom / 100% 8px no-repeat,
+        linear-gradient(100deg, #fff 0 18%, var(--er-mint) 18% 42%, var(--er-pink) 42% 62%, var(--er-navy) 62% 76%, #fff 76%) top / 100% 26px no-repeat; }
+    .shoe-only .chip { background-image: repeating-linear-gradient(45deg, transparent 0 10px, rgba(255,255,255,0.18) 10px 20px); }
+
+    /* ---------- 05 Type ---------- */
+    .type-specimen { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+    .type-specimen:first-child { padding-top: 0.25rem; }
+    .type-specimen:last-child { border-bottom: none; padding-bottom: 0.25rem; }
+    .type-meta h3 { font-size: 15px; font-weight: 600; margin: 0.2rem 0 0.35rem; }
+    .type-meta p { font-size: 13px; }
+    .type-meta .specs { margin-top: 0.6rem; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .type-sample { background: var(--er-cream); padding: 1.5rem 1.75rem; min-width: 0; overflow-wrap: anywhere; }
+    .type-sample .alpha { margin-top: 0.85rem; font-size: 1.05rem; opacity: 0.85; line-height: 1.4; }
+
+    .s-gravitas { font-family: 'Gravitas One', Georgia, serif; color: var(--er-midnight); }
+    .s-cookie   { font-family: 'Cookie', cursive; color: var(--er-orange); }
+    .s-prosto   { font-family: 'Prosto One', sans-serif; color: var(--er-midnight); }
+    .s-inter    { font-family: 'Inter', sans-serif; color: var(--er-midnight); }
+
+    .pairing { margin-top: 1.75rem; background: var(--er-midnight); padding: 2.25rem 2rem; text-align: center; color: var(--er-cream); position: relative; overflow: hidden; }
+    .pairing .label { color: #b9b2a6; }
+    .pairing .s-gravitas { color: var(--er-cream); }
+    .pairing .s-cookie { color: var(--er-mint); }
+    .pairing .shop-btn { display: inline-block; margin-top: 1.1rem; font: 400 14px 'Prosto One', sans-serif; background: var(--er-orange); color: var(--er-midnight); padding: 0.6rem 1.2rem; border-radius: 999px; }
+
+    .copy-lines { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+    .copy-lines span { font-family: 'Cookie', cursive; font-size: 1.6rem; line-height: 1; color: var(--er-orange); background: #fff; border: 1px solid var(--border); padding: 6px 14px 8px; border-radius: 6px; }
+
+    /* ---------- 06 Logo ---------- */
+    .logo-hero { background: var(--er-cream); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; padding: 2rem 1.5rem; }
+    .logo-hero img { width: min(100%, 420px); height: auto; display: block; }
+    .logo-variants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .logo-variants figure { margin: 0; }
+    .logo-tile { aspect-ratio: 1 / 1; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+    .logo-tile img { width: 72%; height: auto; display: block; }
+    .logo-variants figcaption { font-size: 12px; color: var(--muted); margin-top: 0.4rem; }
+    .lockup { margin-top: 12px; background: var(--er-midnight); padding: 1.75rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; color: var(--er-cream); }
+    .lockup img { width: 62px; height: auto; background: var(--er-cream); padding: 6px; border-radius: 6px; }
+    .lockup .brand { font-family: 'Gravitas One', Georgia, serif; font-size: clamp(1.1rem, 2.4vw, 1.6rem); letter-spacing: 0.02em; }
+    .lockup .script { font-family: 'Cookie', cursive; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--er-mint); }
+
+    /* ---------- 07 Model & shoe ---------- */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+    .two h3 { font-family: 'Gravitas One', Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--er-midnight); margin-bottom: 0.75rem; }
+    .spec-list { list-style: none; border-top: 1px solid var(--border); }
+    .spec-list li { display: grid; grid-template-columns: 96px 1fr; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; color: #313233; }
+    .spec-list li b { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 4px; border: 1px solid rgba(0,0,0,0.15); }
+    .callout { margin-top: 1rem; padding: 0.9rem 1rem; background: var(--er-cream); border-left: 4px solid var(--er-orange); font-size: 13px; color: #313233; }
+
+    .poses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 2rem; }
+    .pose { border: 1px solid var(--border); padding: 1rem 1rem 1.1rem; background: #fff; }
+    .pose .n { font: 400 1.6rem/1 'Gravitas One', Georgia, serif; color: var(--er-orange); }
+    .pose strong { display: block; font-size: 14px; margin: 0.5rem 0 0.25rem; }
+    .pose p { font-size: 12.5px; }
+
+    /* ---------- 08 Direction ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); margin-top: 1.75rem; }
+    .split > div { padding: 1.5rem 1.6rem; }
+    .split > div:first-child { background: var(--er-cream); border-right: 1px solid var(--border); }
+    .split > div:last-child { background: #fff; }
+    .split h3 { font-family: 'Gravitas One', Georgia, serif; font-weight: 400; font-size: 1.1rem; color: var(--er-midnight); margin-bottom: 0.6rem; }
+    .split ul { padding-left: 1.1rem; }
+    .split li { font-size: 13.5px; color: #313233; line-height: 1.6; margin-bottom: 0.25rem; }
+
+    .settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 1.75rem; }
+    .setting { padding: 1rem 1.1rem; border: 1px solid var(--border); background: linear-gradient(180deg, #fff 0%, #fff 60%, var(--er-cream) 100%); }
+    .setting strong { display: block; font-size: 14px; margin-bottom: 0.25rem; }
+    .setting p { font-size: 12.5px; }
+    .setting .tagline { display: inline-block; margin-top: 0.5rem; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--er-cream); border: 1px solid var(--border); }
+
+    .light-list { list-style: none; margin-top: 0.4rem; }
+    .light-list li { padding: 0.3rem 0; }
+
+    /* ---------- 09 Sizes ---------- */
+    .sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+    .size-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 0.9rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .size-row .frame-box { height: 44px; display: flex; align-items: center; justify-content: center; }
+    .size-row .frame-box i { display: block; background: linear-gradient(180deg, var(--er-cream), var(--er-coral)); border: 1.5px solid var(--er-midnight); }
+    .size-row .r { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .page-foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ---------- Mobile ---------- */
+    .angles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 0.75rem; }
+    .pose .fit { display: inline-block; margin-top: 0.5rem; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+    .fit.black { background: var(--er-midnight); color: var(--er-cream); }
+    .fit.coral { background: var(--er-coral); color: var(--er-midnight); }
+    .neon-words { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.5rem; }
+    .neon-words span { font-family: 'Cookie', cursive; font-size: 1.5rem; line-height: 1; color: var(--er-mint); background: var(--er-midnight); padding: 6px 14px 8px; border-radius: 6px; text-shadow: 0 0 8px rgba(111,214,180,0.7); }
+
+    @media (max-width: 1100px) {
+      .poses, .angles { grid-template-columns: 1fr 1fr; }
+      .settings { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; border-left: none; border-right: none; }
+      aside.sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem; gap: 1.5rem; }
+      .sidebar-top h1 { white-space: normal; }
+      .toc { display: none; }
+      main.main-content { padding: 2rem 1.5rem 4rem 1.5rem; }
+      .card { padding: 1.75rem 1.25rem; }
+      .rule-row, .section-head { grid-template-columns: 36px 1fr; }
+      .campaign-hero { grid-template-columns: 1fr; }
+      .campaign-copy { padding: 2rem 1.5rem 0.5rem; }
+      .campaign-shoe { padding: 0 1rem 2rem; }
+      .brief-grid, .two, .sizes { grid-template-columns: 1fr; gap: 1.5rem; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .type-specimen { grid-template-columns: 1fr; gap: 1rem; }
+      .logo-variants { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .split > div:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+      .masonry { columns: 2 140px; column-gap: 8px; }
+      .tile { margin-bottom: 8px; }
+    }
+    @media (max-width: 560px) {
+      .poses, .settings, .angles { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Left rail -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>ROSA I. PAULA</h1>
+        <a class="back-link" href="index.html">← All work</a>
+      </div>
+
+      <nav aria-label="On this page">
+        <ul class="toc">
+          <li><a href="#campaign"><span class="num">01</span>Campaign &amp; Brief</a></li>
+          <li><a href="#evolution"><span class="num">02</span>How It Evolved</a></li>
+          <li><a href="#moodboard"><span class="num">03</span>Moodboard</a></li>
+          <li><a href="#palette"><span class="num">04</span>Color Palette</a></li>
+          <li><a href="#fonts"><span class="num">05</span>Fonts &amp; Copy</a></li>
+          <li><a href="#logo"><span class="num">06</span>Logo</a></li>
+          <li><a href="#cast"><span class="num">07</span>The Model &amp; the Shoe</a></li>
+          <li><a href="#direction"><span class="num">08</span>Visual Direction</a></li>
+          <li><a href="#sizes"><span class="num">09</span>Ad Sizes &amp; Mockups</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div>ART 3041 · Fall 2026</div>
+        <div><a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <h2 class="page-title">Creative Director Pt. 1: Style Guide</h2>
+        <span class="page-meta">Saucony × Endorphin Rush · NYC launch</span>
+      </header>
+
+      <!-- 01 CAMPAIGN -->
+      <section class="block" id="campaign">
+        <div class="section-head"><span class="num">01</span><h2 class="section-title">Campaign &amp; Brief</h2></div>
+
+        <div class="campaign-hero">
+          <div class="campaign-copy">
+            <div class="campaign-kicker">Saucony Endorphin Speed 6 · NYC Launch</div>
+            <div class="campaign-name">Endorphin<br>Rush</div>
+            <div class="campaign-script">Sweet Speed.</div>
+            <span class="campaign-year">NEW YORK · NOW · '80S MOOD</span>
+          </div>
+          <div class="campaign-shoe">
+            <img src="images/saucony9.png" alt="Saucony Endorphin Speed 6, white upper with mint, hot pink, navy and orange midsole">
+          </div>
+          <div class="stripes" aria-hidden="true"></div>
+        </div>
+
+        <div class="card">
+          <span class="label">The brief</span>
+          <p style="margin-top:0.5rem; font-size:15px; color:var(--text);">Endorphin Rush is the Saucony Endorphin Speed 6, launching in New York City today, with an '80s mood. A 28-year-old Afro-Latina model crosses the city in the shoes, past Saucony posters in the subway, on the Shuttle and on the street, and her trip ends at the Saucony pop-up at <strong>Sherbet Rush Boutique</strong>, which the campaign takes over inside and out. The look is '80s street energy and soft sherbet colors, shot like a modern fashion campaign. <strong>The sneaker is the star:</strong> most images are the shoe alone, and the model appears only in the model scenes.</p>
+
+          <div class="brief-grid">
+            <div>
+              <h3>The big idea</h3>
+              <div class="bigline">Speed for everyone.</div>
+              <p>The Endorphin Speed 6 is now affordable, so it isn't only for elite runners anymore. Every image should feel open and welcoming. The model is an Afro-Latina woman, and the people in the background are everyday New Yorkers from many backgrounds.</p>
+              <div class="moodwords" aria-label="Mood words">
+                <span>retro</span><span>bold</span><span>sweet</span><span>fast</span><span>street</span><span>neon</span><span>rush</span><span>NYC</span>
+              </div>
+            </div>
+            <div>
+              <h3>Her trip across the city</h3>
+              <div class="rules">
+                <div class="rule-row"><span class="rule-number">A</span><div><span class="rule-title">Subway &amp; the Shuttle</span>She walks past a large bright-orange Saucony poster on a white-tiled platform wall. The Shuttle train itself wears the campaign as a full car wrap.</div></div>
+                <div class="rule-row"><span class="rule-number">B</span><div><span class="rule-title">Sidewalks &amp; street corners</span>A kneeling lunge, a deep crouch and a street bench, with yellow cabs and everyday New Yorkers softly blurred behind her.</div></div>
+                <div class="rule-row"><span class="rule-number">C</span><div><span class="rule-title">Bus stop</span>She leans on the shelter beside a glowing bright-orange backlit ad panel.</div></div>
+                <div class="rule-row"><span class="rule-number">D</span><div><span class="rule-title">Sherbet Rush Boutique</span>The Saucony pop-up, taken over inside and out. Outside: coral and mint stripes, an orange awning and campaign posters in every window. Inside: a try-on armchair, a wood display bench, mint neon and a cream display tower. The trip ends here.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="facts">
+            <div class="fact"><span class="label">Client</span><strong>Saucony</strong></div>
+            <div class="fact"><span class="label">Product</span><strong>Endorphin Speed 6</strong></div>
+            <div class="fact"><span class="label">Market</span><strong>New York City</strong></div>
+            <div class="fact"><span class="label">Slogan</span><strong>Sweet Speed.</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 EVOLUTION -->
+      <section class="block" id="evolution">
+        <div class="section-head"><span class="num">02</span><h2 class="section-title">How the Campaign Evolved</h2></div>
+
+        <div class="card">
+          <p>The campaign started as <strong>Sherbet Rush</strong>, built from the class moodboard. While testing image prompts in Gemini, the direction tightened into <strong>Endorphin Rush</strong>. A 1985 setting was tested along the way and dropped: the launch is today, and the '80s lives in the mood, the styling and the colors. The sherbet colors, the fonts and the golden hour stayed. The rest changed because of what the tests showed. Sherbet Rush lives on as the name of the boutique where the campaign ends.</p>
+
+          <div class="table-wrap">
+            <table class="evo">
+              <thead><tr><th scope="col"></th><th scope="col">Sherbet Rush (first draft)</th><th scope="col">Endorphin Rush (final)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Line</th><td class="was">Fast looks good on you. / Speed, styled.</td><td class="now">Sweet Speed.</td></tr>
+                <tr><th scope="row">Time</th><td class="was">Today, styled like a found photo from a 1985 running magazine</td><td class="now">Today, with an '80s mood (a 1985 setting was tested and dropped)</td></tr>
+                <tr><th scope="row">Photography</th><td class="was">Warm 35mm film grain and light leaks</td><td class="now">Sharp, modern, high-end campaign photography. Crisp detail, no film effects.</td></tr>
+                <tr><th scope="row">Images</th><td class="was">People, runs and cafés, with the shoe in frame</td><td class="now">The sneaker is the star: most images are the shoe alone, in four set angles</td></tr>
+                <tr><th scope="row">Model</th><td class="was">Several models in pastel tonal sets</td><td class="now">One recurring Afro-Latina model: an all-black main look and a coral second look</td></tr>
+                <tr><th scope="row">City</th><td class="was">Manhattan skyline, Hudson path, High Line</td><td class="now">Street-level NYC: subway, the Shuttle, sidewalks, street corners, bus stops, and the boutique, taken over inside and out</td></tr>
+                <tr><th scope="row">Palette</th><td class="was">Cream-led pastels with lilac, latte and plum</td><td class="now">Six colors led by Rush Orange. Volt, hot pink and navy live only on the shoe.</td></tr>
+                <tr><th scope="row">Text</th><td class="was">No text, except the Saucony logo on the shoe</td><td class="now">No words on the shoe. Posters stay blank. Neon says only "Sherbet Rush", "Sweet Speed" or "Try Me".</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="evo-why">
+            <span class="label">What testing taught us</span>
+            <p style="margin-top:0.5rem;"><strong>Film grain read as low quality</strong>, so the "retro" now comes from styling and settings. <strong>Pastel outfits blended into pastel backgrounds</strong>, so the main look went all black. <strong>Gemini misspelled text</strong> ("ENDORPHN", "ENDORPHIN SWEED") and made up words when the exact ones weren't listed, so the shoe carries no lettering, posters are generated blank and finished in layout, and neon signs may only say "Sherbet Rush", "Sweet Speed" or "Try Me". <strong>Text alone drew an older Saucony</strong>, so the reference photos are always attached. <strong>Floating, tipped-over and splayed shoes and close macro lenses bent the shoe's shape</strong>, so it always sits flat and level. <strong>Gemini printed color names as text</strong>, so prompts use plain words like "bright orange". <strong>"Long soft shadows", "side light" and "sun through the windows" put diagonal shadow bands across the backdrop and floor</strong>, so the light is now soft and even, with only a faint contact shadow under the shoe on studio backdrops.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 MOODBOARD -->
+      <section class="block" id="moodboard">
+        <div class="section-head"><span class="num">03</span><h2 class="section-title">Moodboard</h2></div>
+
+        <div class="card">
+          <img class="board-full" src="images/moodboard-full.jpg" alt="Endorphin Rush moodboard: the logo, the brief, fonts, mood words, the shoe, her route across the city, the black set, the coral set card, pose references, '80s mood, layout references and the palette" data-full="images/moodboard-full.jpg" tabindex="0" role="button">
+          <div class="board-caption">
+            <span>The board, rebuilt from brand-skills.md. Click to enlarge.</span>
+            <span><span id="img-count">36</span> references · 7 groups</span>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter moodboard">
+            <button class="active" data-filter="all">All<span class="count"></span></button>
+            <button data-filter="product">Product<span class="count"></span></button>
+            <button data-filter="route">Her route<span class="count"></span></button>
+            <button data-filter="black">Black set<span class="count"></span></button>
+            <button data-filter="coral">Coral set<span class="count"></span></button>
+            <button data-filter="pose">Pose reference<span class="count"></span></button>
+            <button data-filter="mood">'80s mood<span class="count"></span></button>
+            <button data-filter="layout">Layout<span class="count"></span></button>
+          </div>
+
+          <div class="masonry" id="masonry"></div>
+
+          <div class="board-notes">
+            <div><strong>Product <em class="kept">Kept</em></strong>The white Speed 6 with its mint, hot pink and navy midsole stripe, volt accents and orange outsole. It is the star, so it gets the biggest space on the board. These real photos are also the reference photos attached to every prompt.</div>
+            <div><strong>Her route <em class="changed">Changed</em></strong>The skyline was swapped for street-level NYC, in story order: A subway, B crosswalk, C bus stop, D the boutique. The posters and panels in these photos become blank bright-orange panels, finished in layout.</div>
+            <div><strong>Black set <em class="changed">Changed</em></strong>Pastel outfits blended into pastel backgrounds, so the main look went all black: high-waisted leggings, an off-the-shoulder top and an oversized jacket.</div>
+            <div><strong>Coral set <em class="added">Added</em></strong>The second look, shown as a soft coral card: a cropped zip jacket and high-waisted leggings. It is worn in the subway walk-by and the boutique try-on.</div>
+            <div><strong>Pose reference <em class="added">Labeled</em></strong>Good poses (kneel, crouch, street bench, held by the laces), but these show other women or another shoe. They are never attached to a prompt. She is always the Afro-Latina model.</div>
+            <div><strong>'80s mood <em class="changed">Changed</em></strong>A vintage shoe ad and an '80s still set the mood. Grain and light leaks were dropped: the '80s now lives in styling and color, not film effects.</div>
+            <div><strong>Layout <em class="kept">Kept</em></strong>Blank frames and carousel layouts show where finished ads go. Their own colors are not part of the palette.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 PALETTE -->
+      <section class="block" id="palette">
+        <div class="section-head"><span class="num">04</span><h2 class="section-title">Color Palette</h2></div>
+
+        <div class="card">
+          <p><strong>Six campaign colors.</strong> Rush Orange is the main accent, for posters, type and the shoe's outsole. Mint is the second accent, for backdrops, neon, the scrunchie and details. Sherbet Coral is for backdrops, the coral set, the boutique armchair and warm tones. Cream and White are the backgrounds, and Midnight is for type and the black set. <strong>Volt, hot pink and navy appear only on the shoe</strong>, never in backgrounds, outfits, props or type. Never grade a whole image cold blue or gray. Click any swatch to copy its hex code.</p>
+
+          <div class="palette-group" style="margin-top:1.75rem;">
+            <div class="palette-intro"><span class="label">Campaign palette · from brand-skills.md</span></div>
+            <div class="swatches" id="campaign-swatches"></div>
+          </div>
+
+          <div class="palette-group">
+            <div class="palette-intro"><span class="label">On the shoe only · never in backgrounds, outfits, props or type</span></div>
+            <div class="swatches shoe-only" id="shoe-swatches"></div>
+          </div>
+
+          <div class="palette-group">
+            <span class="label">The shoe's midsole stripe and outsole</span>
+            <div class="midsole" title="A white midsole with a swooping mint, hot pink and navy stripe, over a bright orange outsole"></div>
+          </div>
+
+          <div class="rules" style="margin-top:2rem;">
+            <div class="rule-row"><span class="rule-number">01</span><div><span class="rule-title">Headlines</span>Gravitas One in midnight <span class="badge">#121212</span> on cream <span class="badge">#F1ECE0</span>, white or a sherbet background, or in cream on midnight. Large headlines may also be Rush Orange <span class="badge">#EC5A24</span> on cream or white.</div></div>
+            <div class="rule-row"><span class="rule-number">02</span><div><span class="rule-title">Script accents</span>Cookie in Rush Orange <span class="badge">#EC5A24</span> on cream or white, or mint <span class="badge">#6FD6B4</span> on midnight. Large sizes only.</div></div>
+            <div class="rule-row"><span class="rule-number">03</span><div><span class="rule-title">In prompts, use plain color words</span>Write "bright orange", "soft mint", "soft coral", "cream", "black" or "neon volt". Never write the proper names Rush Orange, Sherbet Coral or Midnight, or a hex code: Gemini prints them as text.</div></div>
+            <div class="rule-row"><span class="rule-number">04</span><div><span class="rule-title">Never</span>Set type in mint, coral or volt on cream or white. The contrast is too low to read. Mint and coral can decorate type (confetti, sprinkles, underlines), but the letters stay midnight or orange on light grounds.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 FONTS & COPY -->
+      <section class="block" id="fonts">
+        <div class="section-head"><span class="num">05</span><h2 class="section-title">Fonts &amp; Copy</h2></div>
+
+        <div class="card">
+          <div class="type-specimen">
+            <div class="type-meta">
+              <span class="label">Headlines</span>
+              <h3>Gravitas One</h3>
+              <p>A bold retro serif, like the big headlines on vintage ads. One headline per layout.</p>
+              <div class="specs">Google Fonts · Regular 400<br>Midnight on cream, white or sherbet, or cream on midnight<br>Rush Orange at large sizes on cream or white</div>
+            </div>
+            <div class="type-sample">
+              <div class="s-gravitas" style="font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.05;">Endorphin Rush</div>
+              <div class="s-gravitas alpha">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm<br>0123456789 · New York City</div>
+            </div>
+          </div>
+
+          <div class="type-specimen">
+            <div class="type-meta">
+              <span class="label">Script accent</span>
+              <h3>Cookie</h3>
+              <p>The slogan's voice. Short lines only, two to five words, like a signature on the ad.</p>
+              <div class="specs">Google Fonts · Regular 400<br>Rush Orange on cream or white, mint on midnight<br>At least 1.5× body size</div>
+            </div>
+            <div class="type-sample">
+              <div class="s-cookie" style="font-size:clamp(2.6rem,5vw,3.8rem); line-height:1;">Sweet Speed.</div>
+              <div class="s-cookie alpha" style="font-size:1.6rem;">Speed for everyone.</div>
+            </div>
+          </div>
+
+          <div class="type-specimen">
+            <div class="type-meta">
+              <span class="label">Subheads, labels &amp; buttons</span>
+              <h3>Prosto One</h3>
+              <p>A rounded display sans for subheads, labels, buttons, small stamps and tool interfaces like the prompt builder and the hero tool.</p>
+              <div class="specs">Google Fonts · Regular 400<br>Midnight</div>
+            </div>
+            <div class="type-sample">
+              <div class="s-prosto" style="font-size:clamp(1.6rem,3vw,2.3rem); line-height:1.15;">Endorphin Speed 6<br>Now in New York City</div>
+              <div class="s-prosto alpha">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk · 0123456789</div>
+            </div>
+          </div>
+
+          <div class="type-specimen">
+            <div class="type-meta">
+              <span class="label">Body copy</span>
+              <h3>Inter</h3>
+              <p>The clean sans for body copy, specs and fine print. Keeps the craft modern.</p>
+              <div class="specs">Google Fonts · 400 / 500 / 600<br>14–16px, line-height 1.5<br>Midnight #121212</div>
+            </div>
+            <div class="type-sample" style="background:#fff; border:1px solid var(--border);">
+              <div class="s-inter" style="font-size:15px; line-height:1.6; max-width:52ch;">The Endorphin Speed 6 is built for your faster days. Lighter PWRRUN PBX foam and a reshaped nylon plate give you more push, and now it's priced for every runner in the city.</div>
+              <div class="s-inter" style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; font-weight:600; margin-top:0.9rem; color:var(--muted);">6.9 oz · 8mm offset · Neutral</div>
+            </div>
+          </div>
+
+          <div class="pairing">
+            <span class="label">The pairing</span>
+            <div class="s-gravitas" style="font-size:clamp(1.8rem,4.2vw,3.1rem); line-height:1.05; margin-top:0.75rem;">Endorphin Rush</div>
+            <div class="s-cookie" style="font-size:clamp(2rem,3.6vw,2.6rem); margin-top:0.2rem;">Sweet Speed.</div>
+            <div class="s-prosto" style="font-size:13px; margin-top:0.6rem; color:#b9b2a6; letter-spacing:0.06em;">SAUCONY ENDORPHIN SPEED 6 · NOW IN NEW YORK CITY</div>
+            <span class="shop-btn">Shop the Speed 6</span>
+          </div>
+
+          <span class="label" style="display:block; margin-top:2.25rem;">Copy</span>
+          <div class="rules" style="margin-top:0.5rem;">
+            <div class="rule-row"><span class="rule-number">01</span><div><span class="rule-title">The core lines</span>Campaign name: <strong>Endorphin Rush</strong>. Slogan: <strong>Sweet Speed.</strong> Big idea: <strong>Speed for everyone.</strong></div></div>
+            <div class="rule-row"><span class="rule-number">02</span><div><span class="rule-title">Product line and button</span>Product line: <strong>Saucony Endorphin Speed 6, now in New York City.</strong> Button: <strong>Shop the Speed 6.</strong></div></div>
+            <div class="rule-row"><span class="rule-number">03</span><div><span class="rule-title">Short script lines for captions and stickers</span>Set in Cookie, two to five words.<div class="copy-lines"><span>sweet speed</span><span>speed for everyone</span><span>try me</span><span>pure endorphins</span><span>rush hour</span><span>mile 1</span><span>last lap</span></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 LOGO -->
+      <section class="block" id="logo">
+        <div class="section-head"><span class="num">06</span><h2 class="section-title">Logo</h2></div>
+
+        <div class="card">
+          <p>The campaign logo is a Saucony "S" folded like a ribbon of sherbet. Each face of the S is a sherbet tone, and the stripes along its edges are the midsole colors: orange, volt, mint, pink and navy. Under it, the Saucony wordmark is set in a heavy retro serif with the heritage line "The Original Running Brand", a nod to the brand's 1898 roots. The S mark can be used alone.</p>
+
+          <div class="logo-hero" style="margin-top:1.5rem;">
+            <img src="images/saucony-sherbet-primary.png" alt="Primary logo: a folded sherbet-striped S above the Saucony wordmark and the line The Original Running Brand">
+          </div>
+
+          <div class="logo-variants">
+            <figure>
+              <div class="logo-tile" style="background:var(--er-cream);"><img src="images/saucony-sherbet-mark-transparent.png" alt="S mark on cream"></div>
+              <figcaption>Mark · on cream</figcaption>
+            </figure>
+            <figure>
+              <div class="logo-tile" style="background:#fff;"><img src="images/saucony-sherbet-mark-transparent.png" alt="S mark on white"></div>
+              <figcaption>Mark · on white</figcaption>
+            </figure>
+            <figure>
+              <div class="logo-tile" style="background:var(--er-coral);"><img src="images/saucony-sherbet-mark-transparent.png" alt="S mark on soft coral"></div>
+              <figcaption>Mark · on coral</figcaption>
+            </figure>
+            <figure>
+              <div class="logo-tile" style="background:var(--er-mint);"><img src="images/saucony-sherbet-mark-transparent.png" alt="S mark on soft mint"></div>
+              <figcaption>Mark · on mint</figcaption>
+            </figure>
+          </div>
+
+          <div class="lockup" aria-label="Campaign lockup: Saucony, Endorphin Rush, Sweet Speed">
+            <img src="images/saucony-sherbet-mark-transparent.png" alt="">
+            <span class="brand">SAUCONY</span>
+            <span class="brand" style="color:var(--er-orange);">·</span>
+            <span class="brand">ENDORPHIN RUSH</span>
+            <span class="script">Sweet Speed.</span>
+          </div>
+
+          <div class="rules" style="margin-top:1.75rem;">
+            <div class="rule-row"><span class="rule-number">01</span><div><span class="rule-title">Clear space</span>Keep empty space around the mark at least four times the width of the stripe band on the S.</div></div>
+            <div class="rule-row"><span class="rule-number">02</span><div><span class="rule-title">Minimum size</span>32px wide on screen, 0.5in in print. Below that, the stripes blur together.</div></div>
+            <div class="rule-row"><span class="rule-number">03</span><div><span class="rule-title">Backgrounds</span>Cream, white, soft coral and soft mint. On midnight, the navy outline is lost, so place the mark on a cream panel, as in the lockup above.</div></div>
+            <div class="rule-row"><span class="rule-number">04</span><div><span class="rule-title">Don't</span>Put the logo on the shoe, recolor it, flip or stretch the S, or ask the image generator to draw it. Add the logo afterwards in layout. In the hero tool, confetti dots may rebuild the S from the logo's own colors as an animation, but the finished logo always appears unaltered in the corner.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 MODEL & SHOE -->
+      <section class="block" id="cast">
+        <div class="section-head"><span class="num">07</span><h2 class="section-title">The Model &amp; the Shoe</h2></div>
+
+        <div class="card">
+          <div class="two">
+            <div>
+              <h3>The model</h3>
+              <ul class="spec-list">
+                <li><b>Who</b><span>A confident 28-year-old Afro-Latina woman with warm brown skin. State her ethnicity and skin tone in every prompt that shows her. She must never appear as a white woman, and a photo of a different person is never attached as her reference.</span></li>
+                <li><b>Hair</b><span>High ponytail with a mint <span class="dot" style="background:var(--er-mint)"></span>scrunchie. The scrunchie shows whenever her head is in the shot.</span></li>
+                <li><b>Black set</b><span><span class="dot" style="background:var(--er-midnight)"></span>The main look: high-waisted black leggings, a black off-the-shoulder top and an oversized black jacket slipping off one shoulder.</span></li>
+                <li><b>Coral set</b><span><span class="dot" style="background:var(--er-coral)"></span>The second look: a soft coral tonal set, a cropped zip jacket and high-waisted leggings.</span></li>
+                <li><b>Attitude</b><span>Cool and slightly serious. No big smile.</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>The Endorphin Speed 6</h3>
+              <ul class="spec-list">
+                <li><b>Upper</b><span>White engineered mesh.</span></li>
+                <li><b>Side</b><span>Soft iridescent pink and silver stripes.</span></li>
+                <li><b>Accents</b><span>Neon volt <span class="dot" style="background:var(--er-lime)"></span>accents at the heel and laces.</span></li>
+                <li><b>Midsole</b><span>A thick white rocker midsole with a swooping mint, hot pink and navy stripe.</span></li>
+                <li><b>Outsole</b><span>Bright orange <span class="dot" style="background:var(--er-orange)"></span></span></li>
+              </ul>
+              <div class="callout"><strong>Always attach the reference photos</strong> (the product photos on the moodboard). Text alone draws an older Saucony. <strong>No words, letters or logos anywhere on the shoe</strong>, even where the photos show them. The shoe always sits flat and level with true proportions and shows its outer side, because the inner side of the real shoe has the big "saucony" word. In a pair, one shoe always shows some of its inner side: the no-words line keeps it clean.</div>
+            </div>
+          </div>
+
+          <span class="label" style="display:block; margin-top:2.25rem;">Four shoe angles</span>
+          <div class="angles">
+            <div class="pose"><div class="n">1</div><strong>Side profile</strong><p>A single right shoe showing its outer side, toe pointing right, flat and level, camera at shoe level.</p></div>
+            <div class="pose"><div class="n">2</div><strong>Front three-quarter</strong><p>A single shoe turned about 45 degrees, toe toward the camera so the orange toe tread shows.</p></div>
+            <div class="pose"><div class="n">3</div><strong>Pair, three-quarter</strong><p>Two shoes side by side, both turned about 45 degrees, toes forward, camera just above shoe level.</p></div>
+            <div class="pose"><div class="n">4</div><strong>Pair from above</strong><p>Straight down, laid parallel with the toes the same way, laces and volt accents facing up.</p></div>
+          </div>
+
+          <span class="label" style="display:block; margin-top:2rem;">Product moments</span>
+          <div class="angles">
+            <div class="pose" style="grid-column: span 2;"><strong>Fresh out of the box</strong><p>A single shoe in an open plain white shoebox lined with soft coral tissue, the lid leaning on the side, on a light wood boutique counter. The box has no printing. Uses the boutique light.</p></div>
+            <div class="pose" style="grid-column: span 2;"><strong>Held by the laces</strong><p>A hand with warm brown skin holds the pair up by the laces, a black jacket sleeve coming in from the top, no face, a softly blurred NYC crosswalk behind. Uses the outdoor light.</p></div>
+          </div>
+
+          <span class="label" style="display:block; margin-top:2rem;">Eight model scenes</span>
+          <div class="poses" style="margin-top:0.75rem;">
+            <div class="pose"><div class="n">1</div><strong>Subway walk-by</strong><p>Mid-stride in side profile past a blank bright-orange poster on a white-tiled platform. The poster sells, so her feet can be out of frame.</p><span class="fit coral">Coral set</span></div>
+            <div class="pose"><div class="n">2</div><strong>Kneeling lunge</strong><p>One knee down on a sidewalk, camera low and close. The shoes fill the bottom of the frame.</p><span class="fit black">Black set</span></div>
+            <div class="pose"><div class="n">3</div><strong>Deep crouch</strong><p>Low on the balls of her feet on a street corner, one hand on the ground, looking back over her shoulder.</p><span class="fit black">Black set</span></div>
+            <div class="pose"><div class="n">4</div><strong>Street bench</strong><p>One knee up with the shoe on the bench, leaning back, looking at the camera. Sunglasses optional.</p><span class="fit black">Black set</span></div>
+            <div class="pose"><div class="n">5</div><strong>Bus stop</strong><p>Leaning on the shelter, feet crossed toward the camera, a blank orange backlit panel glowing behind her.</p><span class="fit black">Black set</span></div>
+            <div class="pose"><div class="n">6</div><strong>Boutique try-on</strong><p>Lacing up in a soft coral velvet shell-back armchair, pastel shoe shelves and a mint "Try Me" neon behind.</p><span class="fit coral">Coral set</span></div>
+            <div class="pose"><div class="n">7</div><strong>Pop-up display tower</strong><p>A wide shot of the lively but calm pop-up, about ten shoppers with room between them and a blank orange poster in the front window. She is one of them, off to one side, not posing.</p><span class="fit black">Black set</span></div>
+            <div class="pose"><div class="n">8</div><strong>Boutique bench</strong><p>On a light wood display bench, a cream wall and a mint "Sherbet Rush" neon behind, two pairs beside her.</p><span class="fit black">Black set</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 VISUAL DIRECTION -->
+      <section class="block" id="direction">
+        <div class="section-head"><span class="num">08</span><h2 class="section-title">Visual Direction</h2></div>
+
+        <div class="card">
+          <div class="rules">
+            <div class="rule-row"><span class="rule-number">01</span><div><span class="rule-title">Photography</span>Sharp, modern, high-end campaign photography. Crisp detail, no film effects. The shoes are the star: sharp, in focus and catching the light.</div></div>
+            <div class="rule-row"><span class="rule-number">02</span><div><span class="rule-title">Light</span>Soft and even everywhere, so no shadow bands cross the backdrop or floor.
+              <ul class="light-list">
+                <li><strong>Studio backdrops:</strong> warm, soft, diffused light with an even late-afternoon glow across a clean, evenly lit backdrop. No cast shadows on the wall or floor, only a faint soft contact shadow right under the shoe.</li>
+                <li><strong>Outdoors:</strong> golden hour, warm soft sunlight, gentle shadows and rim light on the shoe's edges.</li>
+                <li><strong>The boutique:</strong> a warm golden-hour glow filling the room, soft even light and rim light on the shoe's edges.</li>
+                <li><strong>Subway:</strong> warm, soft, even platform light with a gentle glow, never cold or greenish fluorescent.</li>
+                <li><strong>Mockups:</strong> warm, soft natural light.</li>
+              </ul>
+              Keep "long soft shadows", "side light" and "sun through the windows" out of every prompt: testing showed they draw diagonal window-light stripes.</div></div>
+            <div class="rule-row"><span class="rule-number">03</span><div><span class="rule-title">Ads and signs inside the scene</span>Posters, ad panels, billboards, wraps and banners are generated completely blank, in bright orange or blank white, and the finished ad goes in afterwards. Neon signs can only say:<div class="neon-words"><span>Sherbet Rush</span><span>Sweet Speed</span><span>Try Me</span></div></div></div>
+            <div class="rule-row"><span class="rule-number">04</span><div><span class="rule-title">The people</span>Everyday New Yorkers from many backgrounds, softly blurred in the background. Calm, never crowded, and never phones or earbuds.</div></div>
+            <div class="rule-row"><span class="rule-number">05</span><div><span class="rule-title">Why retro works</span>Saucony was founded in 1898 and its running shoes boomed in the '80s, so an '80s mood for today's launch feels earned, not like a costume.</div></div>
+          </div>
+
+          <span class="label" style="display:block; margin-top:2rem;">Settings</span>
+          <div class="settings" style="margin-top:0.75rem;">
+            <div class="setting"><strong>Studio backdrops</strong><p>Seamless cream, soft coral or soft mint, evenly lit. Used for the four shoe angles.</p></div>
+            <div class="setting"><strong>Subway platform</strong><p>A white-tiled wall with one large blank bright-orange poster. Calm, not crowded.</p></div>
+            <div class="setting"><strong>Sidewalks &amp; street corners</strong><p>A yellow cab and a few everyday New Yorkers, softly blurred. A street bench.</p></div>
+            <div class="setting"><strong>Bus stop</strong><p>A city bus shelter with a large blank bright-orange backlit ad panel.</p></div>
+            <div class="setting"><strong>Crosswalk</strong><p>White street stripes, parked cars and buildings, softly blurred behind the shoes held by the laces.</p></div>
+            <div class="setting"><strong>Sherbet Rush Boutique, inside</strong><p>A soft coral velvet shell-back armchair, pastel shoe shelves, a light wood bench, a cream wall, small mint neon and a cream tiered display tower.</p></div>
+            <div class="setting"><strong>The Shuttle</strong><p>A single silver subway car at a quiet platform, doors closed, its whole outer side wrapped end to end in blank white vinyl for the finished ad.</p><span class="tagline">Mockup</span></div>
+            <div class="setting"><strong>Store takeover, outside</strong><p>The boutique's corner facade in wide soft coral and soft mint stripes, a bright orange awning, three blank window frames, a blank white banner and a mint "Sherbet Rush" neon in the door.</p><span class="tagline">Mockup</span></div>
+            <div class="setting"><strong>Store takeover, inside</strong><p>The Pop-up display tower scene shows the boutique wearing the campaign from the inside. Together with the outside mockup, it makes the full takeover.</p><span class="tagline">Model scene 7</span></div>
+          </div>
+
+          <div class="split">
+            <div>
+              <h3>On brand</h3>
+              <ul>
+                <li>Sharp, modern campaign photography with '80s street energy</li>
+                <li>Soft sherbet backgrounds with bright orange and mint accents</li>
+                <li>Soft, even light; only a faint contact shadow under the shoe</li>
+                <li>The black set or the coral set</li>
+                <li>Mint scrunchie and high ponytail</li>
+                <li>The shoe flat and level, outer side showing, in focus</li>
+                <li>Blank posters, panels, wraps and banners, ready for layout</li>
+                <li>Everyday New Yorkers from many backgrounds, calm, not crowded</li>
+                <li>Real product photos as references, with the real wordmark only there</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Off brand</h3>
+              <ul>
+                <li>Words, letters or logos on the shoe; made-up text anywhere</li>
+                <li>Phones or earbuds; crowds</li>
+                <li>Busy decor: fruit decals, collages, stacked boxes</li>
+                <li>Extra shoes; floating, tipped-over or splayed shoes</li>
+                <li>Older or generic Saucony designs</li>
+                <li>Window-light shadows, shadow stripes or bands of light; long cast shadows</li>
+                <li>Film grain or VHS effects</li>
+                <li>Cold blue or gray grading; a dark or gloomy mood</li>
+                <li>Posed stock-photo smiles; changing the model's ethnicity or skin tone</li>
+                <li>Attaching a photo of a different person as the model reference</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 SIZES & MOCKUPS -->
+      <section class="block" id="sizes">
+        <div class="section-head"><span class="num">09</span><h2 class="section-title">Ad Sizes &amp; Mockups</h2></div>
+
+        <div class="card">
+          <p>Every image is generated at its final shape, with open space left empty for the headline. Gemini fills empty space with made-up text, so every shoe and model prompt includes, right before the Avoid list: <em>"Leave open space for a headline, and keep that space completely empty: no text, letters, buttons or logos."</em> Headlines and the logo are added afterwards in layout. Mockups skip this line, because the finished ad goes into their blank frame or screen.</p>
+          <p>The campaign delivers at least 5 print ads, each placed in an NYC mockup (billboard, subway, the Shuttle wrap), plus an optional store takeover, and 5 digital ads, at least 2 of them animated for reels, mocked up on phones.</p>
+
+          <div class="sizes" style="margin-top:1.5rem;">
+            <div>
+              <span class="label">Print · very high resolution</span>
+              <div id="print-sizes" style="margin-top:0.5rem;"></div>
+            </div>
+            <div>
+              <span class="label">Digital · bold and simple</span>
+              <div id="digital-sizes" style="margin-top:0.5rem;"></div>
+            </div>
+          </div>
+          <p style="margin-top:1.25rem; font-size:13px; color:var(--muted);">Billboard and website: keep the subject to one side of the frame. Reels and stories: keep the subject away from the top and bottom. Subway car wrap: keep the subject small and in the middle, with plain backdrop running out to both sides. The billboard and the wrap are generated at 21:9, Gemini's widest. Crop the billboard to 3:1 in layout, and extend the wrap's backdrop to a long 4:1 strip.</p>
+          <div class="rules" style="margin-top:1.25rem;">
+            <div class="rule-row"><span class="rule-number">M</span><div><span class="rule-title">Mockups, empty for placing finished ads</span>Print: a subway poster frame, a bus shelter panel, a billboard at golden hour, a wheat-pasted poster on a brick wall, a poster frame in the Sherbet Rush Boutique front window, an open magazine spread, a Shuttle subway car wrap and the store takeover. Digital: an iPhone-style phone with rounded corners and a Dynamic Island, and a laptop on a café table. Every frame, poster, page, wrap, banner and screen is generated blank white, and shop signs stay blank. Mockups have their own prompt order: no shoe block, no model and no empty-space line, the mockup light (warm, soft natural light) and a short mockup Avoid list without "phones".</div></div>
+            <div class="rule-row"><span class="rule-number">W</span><div><span class="rule-title">Curved and multi-surface mockups</span>The subway car wrap and the store takeover have curved or several blank surfaces. Place each finished ad in Photoshop with a Warp or Perspective transform, then set the ad layer's blend mode to Multiply so the doors, windows and shadows sit on it. Fill each takeover window frame and the banner with a different finished ad.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>Creative Director Pt. 1 · Style guide for Endorphin Rush, directed by Rosa I. Paula</span>
+        <span>Student concept for ART 3041, not an official Saucony page. Moodboard images are references collected for class use.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" id="lb-close">Close ✕</button><img alt=""></div>
+
+  <script>
+    /* ---------- Moodboard tiles (project images, unedited) ---------- */
+    /* A tile with no file is drawn as a color card (the coral set card). */
+    const tiles = [
+      ['product','saucony9.png','Endorphin Speed 6, front three-quarter'],
+      ['product','saucony2.png','Endorphin Speed 6, outer side'],
+      ['product','saucony4.png','Endorphin Speed 6, pair'],
+      ['product','saucony5.png','Endorphin Speed 6, inner side with the saucony wordmark'],
+      ['product','saucony8.png','Endorphin Speed 6, orange and volt outsole'],
+      ['product','saucony6.png','Endorphin Speed 6, pair from behind'],
+      ['product','saucony7.png','Endorphin Speed 6, pair from above'],
+      ['product','Screenshot 2026-11-24 2.20.27 AM.png','Close-up of the iridescent side stripes'],
+      ['product','Screenshot 2026-11-24 2.20.45 AM.png','Close-up of the heel and volt accents'],
+      ['product','Screenshot 2026-11-24 2.21.13 AM.png','Close-up of the saucony wordmark'],
+      ['product','saucony.png','Spec card: support, cushioning, weight, offset'],
+      ['product','saucony1.png','Product story: made for tempo runs and speed day'],
+      ['route','nyclandscape.jpeg','NYC street with a building billboard'],
+      ['route','subway2.jpeg','A: subway platform poster'],
+      ['route','subway.jpeg','A: subway digital panels'],
+      ['route','street2.jpg','B: crosswalk, shoes held by the laces (pose reference, not our shoe)','ref'],
+      ['route','busstop.jpeg','C: bus shelter ad'],
+      ['route','busstop2.jpeg','C: bus shelter panel'],
+      ['route','store.jpg','D: boutique shoe wall'],
+      ['route','stroe1.jpg','D: boutique storefront'],
+      ['route','store2.jpg','D: boutique front window'],
+      ['black','asos2.png','Black set: high-waisted leggings'],
+      ['black','asos3.png','Black set: off-the-shoulder top'],
+      ['black','asos4.png','Black set: off-the-shoulder top, back'],
+      ['black','jacketimages.jpeg','Black set: black jacket'],
+      ['coral',null,'Coral set: the second look, a soft coral cropped zip jacket and high-waisted leggings'],
+      ['pose','woman2.jpeg','Pose reference: kneeling lunge','ref'],
+      ['pose','woman3.jpeg','Pose reference: deep crouch','ref'],
+      ['pose','sherbertimage2.jpeg','Pose reference: street bench, coral set','ref'],
+      ['mood','whimsy.jpeg',"'80s mood: vintage shoe ad"],
+      ['mood','grainy.jpeg',"'80s mood: friends on a wall"],
+      ['layout','mock2.jpeg','Blank frame reference'],
+      ['layout','mock3.jpeg','Blank frame reference'],
+      ['layout','igmockup.jpeg','Phone and carousel layout reference'],
+      ['layout','smcarasel.jpeg','Carousel layout reference'],
+      ['layout','mainlayout.jpeg','Brand layout reference']
+    ];
+    const labels = { product: 'Product', route: 'Her route', black: 'Black set', coral: 'Coral set', pose: 'Pose reference', mood: "'80s mood", layout: 'Layout' };
+    const masonry = document.getElementById('masonry');
+    const counts = {};
+    tiles.forEach(([cat, file, alt, ref]) => {
+      counts[cat] = (counts[cat] || 0) + 1;
+      const fig = document.createElement('figure');
+      fig.dataset.cat = cat;
+      if (!file) {
+        fig.className = 'tile swatch-card';
+        fig.setAttribute('aria-label', alt);
+        fig.innerHTML = `<div class="sc-name">Coral set</div><div class="sc-items">Soft coral tonal set:<br>cropped zip jacket,<br>high-waisted leggings.<br>Mint scrunchie.</div><div class="sc-hex">#E08475 · SECOND LOOK</div><figcaption>${labels[cat]}</figcaption>`;
+      } else {
+        const src = 'images/' + encodeURIComponent(file);
+        fig.className = 'tile' + (ref ? ' ref' : '');
+        fig.innerHTML = `<img src="${src}" alt="${alt.replace(/"/g, '&quot;')}" data-full="${src}" tabindex="0" role="button" loading="lazy"><figcaption>${ref ? 'Pose reference' : labels[cat]}</figcaption>`;
+      }
+      masonry.appendChild(fig);
+    });
+    const total = tiles.length;
+    document.getElementById('img-count').textContent = total;
+
+    document.querySelectorAll('.filters button').forEach(btn => {
+      const f = btn.dataset.filter;
+      btn.querySelector('.count').textContent = f === 'all' ? total : (counts[f] || 0);
+      btn.setAttribute('aria-pressed', f === 'all' ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+        document.querySelectorAll('.tile').forEach(t => t.classList.toggle('hide', f !== 'all' && t.dataset.cat !== f));
+      });
+    });
+
+    /* ---------- Lightbox ---------- */
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    const lbClose = document.getElementById('lb-close');
+    let lastFocus = null;
+    function openLB(img) { lastFocus = img; lbImg.src = img.dataset.full; lbImg.alt = img.alt; lb.classList.add('open'); lbClose.focus(); }
+    function closeLB() { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+    document.addEventListener('click', e => {
+      const img = e.target.closest('[data-full]');
+      if (img && !e.target.closest('#lightbox')) { openLB(img); return; }
+      if (e.target.closest('#lightbox')) closeLB();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeLB(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-full]')) { e.preventDefault(); openLB(e.target); }
+      if (e.key === 'Tab' && lb.classList.contains('open')) { e.preventDefault(); lbClose.focus(); }
+    });
+
+    /* ---------- Swatches (brand-skills.md §2) ---------- */
+    const campaign = [
+      ['Rush Orange', '#EC5A24', 'Main accent: posters, type, the shoe\'s outsole.'],
+      ['Mint', '#6FD6B4', 'Second accent: backdrops, neon, the scrunchie, details.'],
+      ['Sherbet Coral', '#E08475', 'Backdrops, the coral set, the boutique armchair, warm tones.'],
+      ['Cream', '#F1ECE0', 'Backgrounds.'],
+      ['White', '#FFFFFF', 'Backgrounds, the shoe.'],
+      ['Midnight', '#121212', 'Type, and the black set.']
+    ];
+    const shoeOnly = [
+      ['Volt', '#9BEF5E', 'Heel and lace accents.'],
+      ['Hot Pink', '#E2539B', 'Midsole stripe.'],
+      ['Navy', '#252A4A', 'Midsole stripe.']
+    ];
+    function renderSwatches(list, el) {
+      const wrap = document.getElementById(el);
+      list.forEach(([name, hex, use]) => {
+        const b = document.createElement('button');
+        b.className = 'swatch';
+        b.type = 'button';
+        b.title = 'Copy ' + hex;
+        b.innerHTML = `<div class="chip" style="background:${hex}"></div><div class="swatch-info"><strong>${name}</strong><span class="hex">${hex}</span><span class="use">${use}</span></div>`;
+        b.addEventListener('click', () => {
+          try { navigator.clipboard && navigator.clipboard.writeText(hex); } catch (err) {}
+          b.classList.add('copied');
+          setTimeout(() => b.classList.remove('copied'), 1200);
+        });
+        wrap.appendChild(b);
+      });
+    }
+    renderSwatches(campaign, 'campaign-swatches');
+    renderSwatches(shoeOnly, 'shoe-swatches');
+
+    /* ---------- Ad sizes (brand-skills.md §12) ---------- */
+    const sizes = {
+      print: [['Subway poster', '3:4', 3/4], ['Bus shelter', '2:3', 2/3], ['Billboard', '21:9 → crop 3:1', 3], ['Magazine page', '4:5', 4/5], ['Subway car wrap', '21:9 → extend 4:1', 4]],
+      digital: [['Instagram feed', '4:5', 4/5], ['Instagram square', '1:1', 1], ['Instagram reel or story', '9:16', 9/16], ['Website', '16:9', 16/9]]
+    };
+    for (const g in sizes) {
+      const wrap = document.getElementById(g + '-sizes');
+      sizes[g].forEach(([name, ratio, r]) => {
+        let w = 60, h = w / r; if (h > 42) { h = 42; w = h * r; }
+        const row = document.createElement('div');
+        row.className = 'size-row';
+        row.innerHTML = `<span class="frame-box"><i style="width:${w}px;height:${h}px"></i></span><span>${name}</span><span class="r">${ratio}</span>`;
+        wrap.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
