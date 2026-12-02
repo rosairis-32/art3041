@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosa I. Paula — Creative Director Pt. 4: Print Ads</title>
+<meta name="description" content="Endorphin Rush print campaign: five posters and three takeovers along one route across New York City. Student concept for ART 3041.">
+<link rel="icon" type="image/png" href="img/saucony-sherbet-mark-transparent.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* hero: the wrapped subway car, full bleed, with the title band beneath it */
+.phero{position:relative;background:var(--ink)}
+.phero img{width:100%;height:clamp(300px,52vw,720px);object-fit:cover;object-position:50% 60%}
+.phero .t{background:var(--cream);padding:clamp(28px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;max-width:1400px;margin:0 auto}
+.phero h1{font-size:clamp(40px,5vw,72px);line-height:1}
+.phero .script{font-size:clamp(38px,4.6vw,60px);margin-top:6px}
+.phero p{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink);margin-top:18px}
+.facts div{padding:12px 10px 0 0}
+.facts b{display:block;font:400 30px/1 var(--h)}
+.facts small{font:400 13px var(--p);color:var(--mute)}
+@media(max-width:820px){.phero .t{grid-template-columns:minmax(0,1fr)}}
+
+/* the route map */
+.route{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:8px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--or),var(--coral),var(--mint))}
+.stop{position:relative;text-decoration:none;display:grid;justify-items:center;text-align:center;gap:8px;padding-bottom:6px}
+.stop i{width:62px;height:62px;border-radius:50%;background:var(--cream);border:4px solid var(--ink);display:grid;place-items:center;font:400 18px/1 var(--h);font-style:normal;transition:transform .2s,background .2s}
+.stop:hover i{transform:scale(1.1);background:var(--or)}
+.stop b{font:400 14px/1.2 var(--p)}
+.stop small{font-size:13px;color:var(--mute)}
+.stop.bonus i{border-style:dashed}
+@media(max-width:900px){.route{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.route::before{display:none}}
+@media(max-width:480px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* each ad: artwork + placement (Stella editorial split) */
+.ad{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:0}
+.ad.flip{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.ad.flip .art{order:2}
+.art{background:var(--soft);display:grid;place-items:center;padding:clamp(24px,4vw,56px);position:relative}
+.art img{max-height:640px;width:auto;max-width:100%;box-shadow:0 26px 50px -24px rgba(18,18,18,.5)}
+.art .lab{position:absolute;left:16px;top:16px;background:#fff;color:var(--ink);padding:6px 10px;border-radius:999px}
+.place{position:relative;overflow:hidden;background:#222}
+.place img{width:100%;height:100%;object-fit:cover;min-height:420px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.place:hover img{transform:scale(1.025)}
+.place .lab{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--cream);padding:6px 10px;border-radius:999px}
+.dark .art{background:#1d1c1a}
+@media(max-width:860px){.ad,.ad.flip{grid-template-columns:minmax(0,1fr)}.ad.flip .art{order:0}.place img{min-height:260px}}
+.adinfo{padding:clamp(24px,3vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
+.adinfo .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px}
+.adinfo .code{font:400 13px/1 var(--p);display:inline-block;padding:6px 11px;border-radius:999px;background:var(--or);color:var(--ink);margin-bottom:12px}
+.adinfo h2{font-size:clamp(32px,4vw,50px)}
+.adinfo .script{font-size:clamp(30px,3vw,40px);display:block;margin-top:4px}
+.adinfo dl{display:grid;grid-template-columns:130px minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+.adinfo dt,.adinfo dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.adinfo dt{font:400 13px/1.5 var(--p);color:var(--mute);padding-top:12px}
+.dark .adinfo dl,.dark .adinfo dt,.dark .adinfo dd{border-color:#34312c}
+.dark .adinfo dt{color:#b9b2a4}
+.adinfo .why{margin-top:14px;font-size:15px}
+@media(max-width:860px){.adinfo .in{grid-template-columns:minmax(0,1fr)}.adinfo dl{grid-template-columns:110px minmax(0,1fr)}}
+
+/* takeovers */
+.wrapflat{background:var(--cream);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.wrapflat img{width:100%}
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tk figure{margin:0;background:#1d1c1a;border-radius:4px;overflow:hidden}
+.tk figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tk figcaption{padding:14px 16px;font-size:15px;color:#d8d1c3}
+.tk figcaption b{display:block;font:400 15px/1.3 var(--p);color:var(--mint);margin-bottom:4px}
+@media(max-width:760px){.tk{grid-template-columns:minmax(0,1fr)}}
+
+/* specs table */
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:400 13px/1.2 var(--p);color:var(--mute);background:var(--soft)}
+td.c{font:400 14px var(--p);white-space:nowrap}
+td .s{font-family:var(--s);color:var(--or);font-size:22px;line-height:1}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font:400 12px var(--p);color:var(--mute)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);font:400 34px/1 var(--h);color:var(--or);display:block;margin-bottom:10px}
+.steps b{display:block;font:400 15px/1.3 var(--p);margin-bottom:6px}
+.steps p{font-size:15px;color:#2d2b27}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mint)}
+.back .t{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.back h2{font-size:clamp(34px,4.4vw,56px)}
+.back .script{color:var(--ink);font-size:38px}
+.back .ph{display:grid;place-items:center;padding:clamp(20px,4vw,48px)}
+.back .ph img{max-height:460px;width:auto;border-radius:6px;box-shadow:0 26px 50px -24px rgba(18,18,18,.5)}
+@media(max-width:820px){.back{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="ann" aria-label="Announcements"><div>
+<span>The print campaign · <b>New York City</b></span><span>Five posters, one route.</span><span>Endorphin Speed 6 · <b>Sweet Speed.</b></span><span>Ends at <b>Sherbet Rush Boutique</b></span><span>The print campaign · <b>New York City</b></span><span>Five posters, one route.</span>
+</div></div>
+
+<nav class="top" aria-label="Main"><div class="in">
+  <a class="brand" href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy" target="_top"><img src="img/saucony-sherbet-mark-transparent.png" alt=""><b>Endorphin Rush</b><i>in print</i></a>
+  <div class="links">
+    <a href="#route">The route</a><a href="#ads">Five ads</a><a href="#takeovers">Takeovers</a><a href="#specs">Specs</a><a href="#process">Process</a><a href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy" target="_top">Campaign &amp; digital →</a>
+  </div>
+</div></nav>
+
+<header class="phero" id="top">
+  <img src="img/subway-car-wrap-takeover.jpg" alt="The Shuttle, a New York subway car wrapped end to end in the Endorphin Rush ad: Speed for everyone, Sweet Speed, the shoe pair and the Saucony mark" data-zoom data-cap="The Shuttle car wrap · Speed for everyone.">
+  <div class="t">
+    <div>
+      <span class="kick">Creative Director Pt. 4: Print Ads</span>
+      <h1>Five posters. One route across New York.</h1>
+      <div class="script">platform to shop window</div>
+    </div>
+    <div>
+      <p>Her trip, told in paper and vinyl. Each print ad was designed once, then placed where a New Yorker would actually walk past it: a subway platform, the Shuttle, a billboard over the street, a bus shelter, a magazine on a café table and the window of the boutique where the pop-up waits.</p>
+      <div class="facts"><div><b>5</b><small>Print ads</small></div><div><b>8</b><small>NYC placements</small></div><div><b>1</b><small>Wrapped Shuttle car</small></div></div>
+    </div>
+  </div>
+  <div class="stripes"></div>
+</header>
+
+<section class="band whitebg" id="route">
+  <div class="wrap">
+    <div class="sh"><div><h2>Her route.</h2><span class="script">sweet speed, stop by stop</span></div><p>The posters follow the story in brand-skills.md: she crosses the city in the shoes, past Saucony posters in the subway, on the Shuttle and on the street, and ends at the pop-up at Sherbet Rush Boutique. Tap a stop to jump to it.</p></div>
+    <div class="route" id="routeMap"></div>
+  </div>
+</section>
+
+<div id="ads"></div>
+
+<section class="band dark" id="takeovers">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">Beyond the five</span><h2>Takeovers.</h2><span class="script">the whole city, wrapped</span></div><p>Bigger surfaces with more than one face. Each was generated blank, then the finished art was placed with Photoshop's Warp or Perspective and set to Multiply so the doors, windows and shadows show through.</p></div>
+    <figure class="wrapflat" data-zoom data-cap="The Shuttle car wrap · flat artwork, 4:1"><img src="img/subway-car-wrap-ad-flat.jpg" alt="Flat artwork for the Shuttle car wrap: Speed for everyone. Sweet Speed. The pair of shoes and the Saucony mark on a long cream strip" loading="lazy"></figure>
+    <div class="tk">
+      <figure data-zoom data-cap="The Shuttle car wrap"><img src="img/subway-car-wrap-takeover.jpg" alt="The Shuttle car wrap at a station platform" loading="lazy"><figcaption><b>The Shuttle car wrap</b>One continuous 4:1 strip from end to end, extended from a 21:9 generation. The shoes sit between the doors so they never get cut by a seam.</figcaption></figure>
+      <figure data-zoom data-cap="Store takeover · Sherbet Rush Boutique"><img src="img/store-takeover-sherbet-rush.jpg" alt="Sherbet Rush Boutique store takeover" loading="lazy"><figcaption><b>Store takeover</b>Sherbet Rush Boutique in coral and mint stripes with an orange awning, the Endorphin Rush banner and three campaign posters filling the windows.</figcaption></figure>
+      <figure data-zoom data-cap="Wheat-pasted wall"><img src="img/P6-wheatpaste-wall.jpg" alt="Speed for everyone poster wheat-pasted on a red brick wall" loading="lazy"><figcaption><b>Wheat-paste wall</b>The landscape "Speed for everyone." poster on weathered brick, the street-level, guerrilla side of the launch.</figcaption></figure>
+      <figure data-zoom data-cap="Billboard at golden hour"><img src="img/P3-billboard-golden-hour.jpg" alt="Endorphin Rush billboard over a NYC street at golden hour" loading="lazy"><figcaption><b>Billboard, golden hour</b>The 3:1 billboard over a Brooklyn-style skyline, in the warm light every outdoor image in the campaign shares.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="specs">
+  <div class="wrap">
+    <div class="sh"><div><h2>Specs at a glance.</h2></div><p>Every image was generated at its final ratio with an empty space for the headline. The billboard and the Shuttle wrap were generated at 21:9, Gemini's widest, then cropped to 3:1 or extended to 4:1 in layout. Type, the logo and the fine print were added in layout, never by the image generator.</p></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Placement</th><th>Format</th><th>Headline</th><th>Script line</th><th>Image</th></tr></thead><tbody id="specRows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band coralbg" id="process">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">How a poster gets made</span><h2>Directed, not drawn.</h2></div><p style="color:var(--ink)">I didn't draw any of these. My job was the brief, the prompt and the "no, again". Here is the loop every print ad went through.</p></div>
+    <div class="steps">
+      <div><b>Shoot the image</b><p>The prompt builder writes the prompt from brand-skills.md: angle, backdrop, the shoe block, studio light, ratio, empty headline space and the Avoid list. Reference photos attached.</p></div>
+      <div><b>Judge and redo</b><p>Reject anything with lettering on the shoe, a bent sole, cold color or a floating pair. Tighten the words and run it again.</p></div>
+      <div><b>Set the type</b><p>Gravitas One headline, a Cookie script line in Rush Orange, the Prosto One product line, the S mark bottom right and the student-concept line.</p></div>
+      <div><b>Place it in the city</b><p>Generate the location blank (frame, panel, wall or window), then place the ad with Perspective and Multiply so it sits in the light.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="back">
+  <div class="t">
+    <span class="lab">Part one</span>
+    <h2>The campaign &amp; digital.</h2>
+    <span class="script">on every phone</span>
+    <p>The big idea, the Speed 6, two reels, five static ads on iPhones, the brand system, the prompt builder and the Sprinkle Hero Machine.</p>
+    <div class="btns"><a class="btn" href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy" target="_top">← Back to the campaign</a></div>
+  </div>
+  <div class="ph"><img src="img/D3-phone-story.jpg" alt="Endorphin Rush story ad on an iPhone" data-zoom style="max-width:100%"></div>
+</section>
+
+<footer class="foot">
+  <div class="grid">
+    <div><div class="big">Endorphin Rush.</div><div class="script">Sweet Speed.</div><p style="color:#b9b2a4;margin-top:12px;font-size:15px">Crea(i)tive Director · ART 3041 A.I. for Designers · Fall 2026<br>Directed by Rosa I. Paula</p></div>
+    <div><h4>Print</h4><ul><li><a href="#route">The route</a></li><li><a href="#ads">Five ads</a></li><li><a href="#takeovers">Takeovers</a></li><li><a href="#specs">Specs</a></li></ul></div>
+    <div><h4>Campaign</h4><ul><li><a href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy" target="_top">Overview</a></li><li><a href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy#digital" target="_top">Digital ads</a></li><li><a href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy#brand" target="_top">Style guide</a></li><li><a href="https://claude.ai/artifact/LhE7KxHLcm82VC2UffKgvy#tools" target="_top">Tools</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>rosa.paula41@login.cuny.edu</li><li>Prof. Broderick Shoemaker</li><li>CCNY</li><li></li></ul></div>
+  </div>
+  <div class="legal"><span>Student concept for ART 3041, not an official Saucony page.</span><span>All imagery generated with Gemini under direction; product reference photos © Saucony.</span></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ads=[
+ {id:'p1',code:'P1',shot:'Unboxing, single shoe',stop:'Subway platform',where:'White-tiled subway platform, Manhattan',art:'img/P1-subway-poster.jpg',place:'img/P1-subway-platform.jpg',h:'Fresh out of the box.',s:'Try me.',fmt:'Subway poster · 3:4',size:'46 × 60 in two-sheet',image:'Product moment: Fresh out of the box, a single shoe in a plain white box lined with coral tissue on a light wood counter.',why:'The first stop of her trip and the first time a commuter meets the shoe: brand new, unboxed, an invitation rather than a spec sheet.',bg:''},
+ {id:'p2',code:'P2',shot:'Held by the laces',stop:'Bus shelter',where:'Backlit bus shelter panel, street level',art:'img/P2-bus-shelter.jpg',place:'img/P2-bus-shelter-mockup.jpg',h:'Speed for everyone.',s:'Sweet Speed.',fmt:'Bus shelter · 2:3',size:'47 × 68 in backlit',image:'Product moment: Held by the laces, a hand with warm brown skin holding the pair over a softly blurred NYC crosswalk.',why:'The big idea, said plainly at the stop everyone waits at. The hand belongs to our runner, so the city sees her before it sees her face.',bg:'dark'},
+ {id:'p3',code:'P3',shot:'Single shoe, front three-quarter',stop:'Billboard',where:'Rooftop billboard above the street',art:'img/P3-billboard.jpg',place:'img/P3-billboard-golden-hour.jpg',h:'Endorphin Rush.',s:'Sweet Speed.',fmt:'Billboard · 3:1 (from 21:9)',size:'14 × 48 ft bulletin; 3:1 art, cream backdrop extended to fit',image:'Front three-quarter, single shoe on a seamless cream backdrop, subject held to one side so the headline has the other.',why:'The campaign lockup at its loudest. One shoe, one headline, readable from a moving cab.',bg:''},
+ {id:'p4',code:'P4',shot:'Pair from above',stop:'Café magazine',where:'Full-page ad in a NYC magazine',art:'img/P4-magazine.jpg',place:'img/P4-magazine-spread.jpg',h:'Built for rush hour.',s:'pure endorphins',fmt:'Magazine page · 4:5',size:'8.375 × 10.875 in, full bleed',image:'Pair from above on cream, laces and volt accents facing up.',why:'A slower read for the coffee table: the pair from above shows the whole silhouette and the volt laces, and the spread pairs it with the unboxing shot.',bg:'dark'},
+ {id:'p5',code:'P5',shot:'Single shoe, side profile',stop:'Boutique window',where:'Front window, Sherbet Rush Boutique',art:'img/P5-boutique-poster.jpg',place:'img/P5-boutique-window.jpg',h:'Endorphin Rush.',s:'speed for everyone',fmt:'Window poster · 3:4',size:'36 × 48 in, framed',image:'Side profile, single right shoe, outer side, so the iridescent stripes and the midsole swoosh read in full.',why:'Where the trip ends. The side profile is the shoe at its most recognizable, right before you walk in and try it on.',bg:''}
+];
+const extras=[['W','Wheat-paste','Brick wall'],['S','The Shuttle','Car wrap'],['T','Storefront','Takeover']];
+const stopA=a=>`<a class="stop" href="#${a.id}"><i>${a.code}</i><b>${esc(a.stop)}</b><small>${esc(a.h)}</small></a>`;
+const stopX=([c,b,s])=>`<a class="stop bonus" href="#takeovers"><i>${c}</i><b>${b}</b><small>${s}</small></a>`;
+/* underground first, then the street, ending at the boutique window */
+/* order follows Pt. 1, Her trip: A subway and the Shuttle, B sidewalks and street, C bus stop, D the boutique */
+document.getElementById('routeMap').innerHTML=[stopA(ads[0]),stopX(extras[1]),stopX(extras[0]),stopA(ads[2]),stopA(ads[1]),stopA(ads[3]),stopA(ads[4])].join('');
+
+document.getElementById('ads').innerHTML=ads.map((a,i)=>`
+<section id="${a.id}" class="${a.bg}" aria-label="${a.code} ${esc(a.h)}">
+  <div class="ad${i%2?' flip':''}">
+    <div class="art"><span class="lab">The ad</span><img src="${a.art}" alt="${esc(a.code+' print ad: '+a.h+' '+a.s)}" data-zoom data-cap="${esc(a.code+' · '+a.h)}" loading="lazy"></div>
+    <div class="place"><span class="lab">${esc(a.where)}</span><img src="${a.place}" alt="${esc(a.code+' mocked up: '+a.where)}" data-zoom data-cap="${esc(a.code+' in place · '+a.where)}" loading="lazy"></div>
+  </div>
+  <div class="adinfo"><div class="in">
+    <div><span class="code">${a.code} · ${esc(a.stop)}</span><h2>${esc(a.h)}</h2><span class="script">${esc(a.s)}</span><p class="why">${esc(a.why)}</p></div>
+    <dl><dt>Placement</dt><dd>${esc(a.where)}</dd><dt>Format</dt><dd>${esc(a.fmt)}</dd><dt>Print size</dt><dd>${esc(a.size)}</dd><dt>The image</dt><dd>${esc(a.image)}</dd><dt>Type</dt><dd>Gravitas One headline, Cookie script in Rush Orange, Prosto One product line, S mark bottom right.</dd></dl>
+  </div></div>
+</section>`).join('');
+
+document.getElementById('specRows').innerHTML=ads.map(a=>`<tr><td class="c"><a href="#${a.id}">${a.code}</a></td><td>${esc(a.where)}</td><td>${esc(a.fmt)}</td><td><b>${esc(a.h)}</b></td><td><span class="s">${esc(a.s)}</span></td><td>${esc(a.shot)}</td></tr>`).join('')
+ +`<tr><td class="c"><a href="#takeovers">Wrap</a></td><td>The Shuttle, platform side</td><td>Car wrap · 4:1 (from 21:9)</td><td><b>Speed for everyone.</b></td><td><span class="s">Sweet Speed.</span></td><td>Pair, front three-quarter</td></tr>`;
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

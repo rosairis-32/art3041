@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosa I. Paula — Creative Director Pt. 3: Hero &amp; Prompt Generator</title>
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eceae5;
+      --surface: #ffffff;
+      --text: #1b1c1d;
+      --border: #dcd7ce;
+      --accent: #c52828;
+      --muted: #78756f;
+      --code-bg: #f4f2ee;
+      --ease: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background: linear-gradient(135deg, #eceae5, #e4e1db, #f3f1ec, #eceae5);
+      background-size: 400% 400%;
+      animation: ambientShift 24s ease infinite;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { color: var(--text); text-decoration: none; transition: color 0.2s var(--ease); }
+    a:hover { color: var(--accent); }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Left Sidebar: Pinned & Proportional */
+    aside.sidebar {
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: rgba(236, 234, 229, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .sidebar-top h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .back-link { display: inline-block; margin-top: 0.9rem; font-size: 13px; color: var(--muted); }
+
+    .sidebar-bottom { border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 13px; line-height: 1.6; }
+
+    main.main-content { padding: 2.5rem 2.5rem 5rem 2.5rem; display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; }
+
+    /* Page title underlined across the top */
+    .page-header { width: 100%; padding-bottom: 0.65rem; border-bottom: 1px solid var(--text); }
+    .page-title, .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2;
+    }
+
+    section.block { display: flex; flex-direction: column; gap: 0.9rem; }
+    .section-head { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .section-head .num { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .section-title { font-size: 1rem; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 2.25rem 2.5rem; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02); }
+
+    .intro { font-size: 15px; line-height: 1.65; color: #313233; max-width: 72ch; }
+    .badge { display: inline-block; font-size: 13px; background: var(--code-bg); border: 1px solid var(--border); padding: 1px 7px; border-radius: 4px; margin: 0 2px; }
+
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .btn {
+      font: 500 12px 'Inter', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 0.45rem 0.8rem; cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .btn:hover { color: var(--accent); border-color: var(--accent); }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .tool { display: block; width: 100%; height: 900px; border: 1px solid var(--border); background: #F1ECE0; }
+
+    pre.md {
+      background: var(--code-bg); border: 1px solid var(--border); padding: 1.25rem 1.4rem;
+      font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; color: #313233;
+      white-space: pre-wrap; overflow-wrap: anywhere; max-height: 520px; overflow: auto;
+    }
+
+    .page-foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; border-left: none; border-right: none; }
+      aside.sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem; gap: 2rem; }
+      .sidebar-top h1 { white-space: normal; }
+      main.main-content { padding: 2rem 1.5rem 4rem 1.5rem; }
+      .card { padding: 1.75rem 1.25rem; }
+      .section-head { grid-template-columns: 36px 1fr; }
+      .tool { height: 1400px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Left Rail: Static / Sticky Info -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>ROSA I. PAULA</h1>
+        <a class="back-link" href="index.html">← All work</a>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div>ART 3041 · Fall 2026</div>
+        <div><a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <h2 class="page-title">Creative Director Pt. 3: Hero &amp; Prompt Generator</h2>
+      </header>
+
+      <section class="card">
+        <p class="intro">This is the prompt generator for <strong>Endorphin Rush</strong>. Pick a shot (product, model or mockup), where it will run and the light, and it writes the Gemini image prompt for you. Every word comes from <span class="badge">brand-skills.md</span>, the campaign's rulebook: the shoe, the model, the scenes, the light, the formats and an Avoid list, all based on what testing in Gemini taught us. Change the rulebook, and every prompt changes with it, so every image stays on brand. The animated hero is in <a href="creative-director-pt-2-logo-dynamic-hero.html" style="text-decoration:underline;">Pt. 2</a>.</p>
+      </section>
+
+      <!-- 01 PROMPT GENERATOR -->
+      <section class="block">
+        <div class="section-head"><span class="num">01</span><h2 class="section-title">Prompt Generator</h2></div>
+        <div class="card">
+          <div class="bar">
+            <span class="label">Live tool · try it</span>
+            <button type="button" class="btn" id="open-tool">Open full screen</button>
+          </div>
+          <iframe class="tool" id="tool" title="Endorphin Rush prompt generator" allow="clipboard-write" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Endorphin Rush prompt builder&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Prosto+One&amp;family=Gravitas+One&amp;family=Cookie&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+/* Endorphin Rush prompt builder: a shot-list dashboard.
+   Left: numbered steps. Middle: the live prompt. Right: the shot list with print/digital progress.
+   Every prompt is built from the brand-skills.md text embedded below (or one you load). */
+:root{color-scheme:light dark;
+--bg:light-dark(#F1ECE0,#121212);--card:light-dark(#FFFFFF,#1c1b1a);--soft:light-dark(#f7f3ea,#252321);
+--ink:light-dark(#121212,#F1ECE0);--mute:light-dark(#5b564d,#b9b2a4);--line:light-dark(#ddd5c4,#36322e);
+--or:#EC5A24;--mint:#6FD6B4;--coral:#E08475;
+--warnbg:light-dark(#fbe4dc,#3a221a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+
+/* Header */
+header{background:#121212;color:#F1ECE0;border-bottom:6px solid var(--or);position:relative;overflow:hidden}
+.hband{max-width:1440px;margin:0 auto;padding:clamp(18px,2.6vw,32px) max(3vw,16px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;position:relative;z-index:1}
+h1{font-family:&#x27;Gravitas One&#x27;,Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.05;margin:0;letter-spacing:.01em}
+.slogan{font-family:Cookie,cursive;color:var(--mint);font-size:clamp(26px,3vw,34px);line-height:1;margin:6px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
+.stat{background:#F1ECE0;color:#121212;border-radius:999px;padding:4px 12px;font-size:13px}
+@media(max-width:700px){.swoosh{display:none}}
+.swoosh{position:absolute;right:-40px;bottom:-14px;width:min(560px,70vw);height:110px;pointer-events:none;opacity:.9}
+
+/* Layout */
+.dash{display:grid;gap:20px;max-width:1440px;margin:0 auto;padding:20px max(3vw,16px) 28px;
+  grid-template-columns:330px minmax(0,1fr) 310px;grid-template-areas:&quot;ctl out list&quot;;align-items:start}
+@media(max-width:1200px){.dash{grid-template-columns:330px minmax(0,1fr);grid-template-areas:&quot;ctl out&quot; &quot;ctl list&quot;}}
+@media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr);grid-template-areas:&quot;ctl&quot; &quot;out&quot; &quot;list&quot;}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+#controls{grid-area:ctl}.out{grid-area:out}.shots{grid-area:list}
+@media(min-width:861px){#controls{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+
+/* Steps */
+.step{display:flex;gap:10px;align-items:center;margin:22px 0 10px}
+.step:first-child{margin-top:0}
+.num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.step h2{font-size:16px;margin:0;font-weight:800}
+.sub{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 6px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+
+/* Buttons */
+button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--or);border-color:var(--or);color:#121212;font-weight:800;min-height:46px;padding:8px 22px;font-size:15px}
+button.ghost{background:transparent}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;margin:0;background:transparent;min-height:44px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg.small{border-width:1.5px;border-radius:999px}
+.seg.small button{min-height:34px;font-size:13px;padding:2px 14px}
+.seg.small button+button{border-left-width:1.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+select{font:inherit;font-size:15px;min-height:42px;width:100%;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+label.tog{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;cursor:pointer}
+label.tog input{width:20px;height:20px;accent-color:var(--or);flex:none}
+
+/* Prompt card */
+.out .panel{border-top:8px solid var(--mint);padding:clamp(18px,2.4vw,28px)}
+.cardhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cardhead h2{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.print{background:var(--or);border-color:var(--or);color:#121212}
+.tag.digital{background:var(--mint);border-color:var(--mint);color:#121212}
+#prompt{font-size:17px;line-height:1.7;margin:0;padding-top:14px;border-top:1px solid var(--line)}
+#prompt span{border-bottom:2.5px solid transparent;padding-bottom:1px}
+.k-shot{border-color:var(--mint)!important}.k-model{border-color:var(--coral)!important}.k-shoe{border-color:var(--or)!important}
+.k-light{border-color:var(--ink)!important}.k-end{border-color:var(--line)!important}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+ol.rows{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+ol.rows li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:4px 14px;font-size:15px}
+@media(max-width:560px){ol.rows li{grid-template-columns:minmax(0,1fr)}}
+ol.rows .lab{font-size:13px;font-weight:800;border-left:4px solid;padding-left:8px;align-self:start;line-height:1.4}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.box{margin-top:20px;background:var(--soft);border-radius:14px;padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:14px;font-weight:800}
+ul.checks,ul.warn{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}
+ul.checks li{display:flex;gap:10px}
+ul.checks li::before{content:&quot;&quot;;flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-top:6px}
+ul.warn{margin-top:12px}
+ul.warn:empty{display:none}
+ul.warn li{background:var(--warnbg);border-left:4px solid var(--or);padding:10px 12px;border-radius:8px}
+
+/* Shot list */
+.shots h2{margin:0;font-size:18px;font-weight:800}
+.goal{display:grid;gap:10px;margin:14px 0 4px}
+.goal .row{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.meter{height:9px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .25s}
+.goal .p i{background:var(--or)}.goal .d i{background:var(--mint)}
+.goal small{grid-column:1/-1;color:var(--mute);font-weight:400;font-size:12px}
+ol#list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+#list li{border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+#list .open{border:0;background:none;padding:0;min-height:0;text-align:left;font-size:14px;font-weight:700;border-radius:4px}
+#list .open:hover{text-decoration:underline}
+#list .meta{grid-column:1/2;display:flex;gap:6px;flex-wrap:wrap}
+#list .btns{grid-row:1/3;grid-column:2;display:flex;gap:4px}
+#list .btns button{min-height:34px;padding:2px 10px;font-size:13px}
+.empty{color:var(--mute);font-size:14px;margin:14px 0 0}
+.listactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+
+/* Footer */
+.foot{max-width:1440px;margin:0 auto;padding:0 max(3vw,16px) 40px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+details[open]{padding-bottom:18px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:6px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.drop.on{border-color:var(--or)}
+#status{font-size:14px;margin-top:8px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;transition:.2s;pointer-events:none;z-index:5}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#toast,.meter i{transition:none}}
+/* brand-skills.md §14: Prosto One for tool interfaces, Inter for body copy */
+button,select,.step h2,.sub,.tag,.cardhead h2,.shots h2,.box h3,summary,.stat,ol.rows .lab,.goal .row,.num{font-family:&#x27;Prosto One&#x27;,system-ui,sans-serif;font-weight:400}
+.foot .note{font-size:13px;color:var(--mute);margin:14px 2px 0}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;div class=&quot;hband&quot;&gt;
+  &lt;div&gt;
+    &lt;h1&gt;Endorphin Rush&lt;br&gt;prompt builder&lt;/h1&gt;
+    &lt;p class=&quot;slogan&quot;&gt;Sweet Speed&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;stats&quot; id=&quot;stats&quot; aria-label=&quot;What&#x27;s in brand-skills.md&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;svg class=&quot;swoosh&quot; viewBox=&quot;0 0 520 120&quot; aria-hidden=&quot;true&quot; preserveAspectRatio=&quot;none&quot;&gt;
+&lt;path d=&quot;M0 110 C160 110 260 30 520 18&quot; stroke=&quot;#6FD6B4&quot; stroke-width=&quot;16&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M0 92 C160 92 260 12 520 0&quot; stroke=&quot;#E08475&quot; stroke-width=&quot;10&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M0 124 C160 124 260 48 520 36&quot; stroke=&quot;#EC5A24&quot; stroke-width=&quot;6&quot; fill=&quot;none&quot;/&gt;
+&lt;/svg&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;dash&quot;&gt;
+  &lt;section class=&quot;panel&quot; id=&quot;controls&quot; aria-label=&quot;Shot settings&quot;&gt;&lt;/section&gt;
+
+  &lt;section class=&quot;out&quot; aria-label=&quot;Prompt&quot;&gt;
+    &lt;div class=&quot;panel&quot;&gt;
+      &lt;div class=&quot;cardhead&quot;&gt;
+        &lt;h2 id=&quot;shotName&quot;&gt;Shot&lt;/h2&gt;
+        &lt;div class=&quot;seg small&quot; role=&quot;group&quot; aria-label=&quot;View&quot;&gt;
+          &lt;button data-view=&quot;prompt&quot;&gt;Prompt&lt;/button&gt;&lt;button data-view=&quot;rows&quot;&gt;Breakdown&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;tags&quot; id=&quot;tags&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;view&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;actions&quot;&gt;
+        &lt;button class=&quot;primary&quot; id=&quot;copy&quot;&gt;Copy prompt&lt;/button&gt;
+        &lt;button id=&quot;add&quot;&gt;Add to shot list&lt;/button&gt;
+        &lt;button id=&quot;addAll&quot; class=&quot;ghost&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;box&quot;&gt;
+        &lt;h3&gt;Before you hit generate in Gemini&lt;/h3&gt;
+        &lt;ul class=&quot;checks&quot; id=&quot;checks&quot;&gt;&lt;/ul&gt;
+        &lt;ul class=&quot;warn&quot; id=&quot;warn&quot;&gt;&lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;panel shots&quot; aria-label=&quot;Shot list&quot;&gt;
+    &lt;h2&gt;Shot list&lt;/h2&gt;
+    &lt;div class=&quot;goal&quot; id=&quot;goal&quot;&gt;&lt;/div&gt;
+    &lt;ol id=&quot;list&quot;&gt;&lt;/ol&gt;
+    &lt;div class=&quot;listactions&quot;&gt;
+      &lt;button id=&quot;copyAll&quot;&gt;Copy all&lt;/button&gt;
+      &lt;button id=&quot;clear&quot; class=&quot;ghost&quot;&gt;Clear&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;div class=&quot;foot&quot;&gt;
+&lt;details&gt;
+  &lt;summary&gt;brand-skills.md: load a new version or download this one&lt;/summary&gt;
+  &lt;p class=&quot;hint&quot; style=&quot;margin-top:0&quot;&gt;Every block in the prompt comes word for word from brand-skills.md. When you edit the file, load it here and every prompt rebuilds, including the ones in your shot list.&lt;/p&gt;
+  &lt;div class=&quot;drop&quot; id=&quot;drop&quot;&gt;
+    &lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;.md,.txt,text/markdown,text/plain&quot; aria-label=&quot;Load brand-skills.md&quot;&gt;
+    &lt;span&gt;or drop the file here&lt;/span&gt;
+    &lt;button id=&quot;dl&quot; class=&quot;ghost&quot;&gt;Download current brand-skills.md&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;status&quot;&gt;Using the built-in brand-skills.md (Nov 30 version: adds the subway car wrap and the store takeover).&lt;/div&gt;
+&lt;/details&gt;
+&lt;p class=&quot;note&quot;&gt;Student concept for ART 3041, not an official Saucony page.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;script type=&quot;text/plain&quot; id=&quot;src&quot;&gt;
+# brand-skills.md: Saucony &quot;Endorphin Rush&quot;
+
+The image prompts for this campaign are built only from the blocks below. The prompt builder copies each block word for word, so don&#x27;t rephrase a block inside a prompt. If something needs to change, change it here first, then load this file into the tool. This file is also the source for the moodboard, the style guide and the hero tool: if they disagree with it, this file wins.
+
+## 1. The campaign
+- **Endorphin Rush.** Saucony Endorphin Speed 6, launching in New York City today, with an &#x27;80s mood: &#x27;80s street energy and soft sherbet colors, shot like a modern fashion campaign.
+- **Slogan:** Sweet Speed.
+- **The sneaker is the star.** Most images are the shoe alone. The model appears only in the model scenes.
+- **Speed for everyone.** The shoe is now affordable, so it isn&#x27;t only for elite runners. Images feel open and welcoming, and the people in the background are everyday New Yorkers from many backgrounds.
+- **The story:** she crosses the city in the shoes, past Saucony posters in the subway, on the Shuttle and on the street, and ends at the Saucony pop-up at Sherbet Rush Boutique, which the campaign takes over inside and out.
+- **Text in images:** neon signs can only say &quot;Sherbet Rush&quot;, &quot;Sweet Speed&quot; or &quot;Try Me&quot;. Testing showed Gemini makes up words when you don&#x27;t list the exact ones. Poster text, headlines and the logo are added afterwards, never generated.
+
+## 2. Palette
+| Color | Hex | Use |
+|---|---|---|
+| Rush Orange | #EC5A24 | Main accent: posters, type, the shoe&#x27;s outsole |
+| Mint | #6FD6B4 | Second accent: backdrops, neon, the scrunchie, details |
+| Sherbet Coral | #E08475 | Backdrops, the coral set, the boutique armchair, warm tones |
+| Cream | #F1ECE0 | Backgrounds |
+| White | #FFFFFF | Backgrounds, the shoe |
+| Midnight | #121212 | Type, and the black set |
+
+**On the shoe only:**
+| Color | Hex | Use |
+|---|---|---|
+| Volt | #9BEF5E | Heel and lace accents |
+| Hot Pink | #E2539B | Midsole stripe |
+| Navy | #252A4A | Midsole stripe |
+
+Volt, hot pink and navy appear **only on the shoe**, never in backgrounds, outfits, props or type. In prompts, never write the palette&#x27;s proper names (Rush Orange, Sherbet Coral, Midnight) or hex codes: Gemini prints them as text. Plain color words are fine, such as &quot;bright orange&quot;, &quot;soft mint&quot;, &quot;soft coral&quot;, &quot;cream&quot;, &quot;black&quot; or &quot;neon volt&quot;.
+
+## 3. The shoe (in every shoe and model prompt)
+&gt; Saucony Endorphin Speed 6 running shoe matching the attached reference photos: white engineered mesh upper, soft iridescent pink and silver stripes on the side, neon volt accents at the heel and laces, a thick white rocker midsole with a swooping mint, hot pink and navy stripe, and a bright orange outsole. No words, letters or logos anywhere on the shoe, even where the reference photos show them.
+
+**Always attach the reference photos.** Text alone draws an older Saucony. Where the real &quot;saucony&quot; wordmark should show, use the product photos, not Gemini. Mockups have no shoe, so they skip this block.
+
+## 4. Angles
+1. **Side profile:** A single right shoe in a clean side profile showing its outer side, toe pointing right, sitting flat and level, camera at shoe level, so the iridescent stripes and the midsole swoosh are fully visible.
+2. **Front three-quarter:** A single shoe sitting flat, turned about 45 degrees with the toe toward the camera so the orange toe tread shows, camera just above shoe level.
+3. **Pair, front three-quarter:** Two shoes side by side, sitting flat, both turned about 45 degrees with the toes forward, camera just above shoe level.
+4. **Pair from above:** The pair seen straight from above, laid parallel with the toes pointing the same way, laces and volt accents facing up.
+
+The shoe always sits flat and level with true proportions, and shows its outer side, because the inner side of the real shoe has the big &quot;saucony&quot; word. Testing showed floating, tipped-over and splayed shoes, and close macro lenses, looked weird and bent the shoe&#x27;s shape. In a pair, one shoe always shows some of its inner side. That&#x27;s expected: the shoe block&#x27;s &quot;no words, letters or logos&quot; line keeps it clean.
+
+## 5. Backgrounds
+- **Cream:** on a seamless cream studio backdrop.
+- **Coral:** on a seamless soft coral studio backdrop.
+- **Mint:** on a seamless soft mint studio backdrop.
+
+## 6. Product moments
+- **Fresh out of the box:** A single shoe sitting in an open plain white shoebox lined with soft coral tissue paper, the lid leaning against the side, the shoe&#x27;s outer side facing the camera, on a light wood boutique counter, camera just above the box. The box is plain, with no printing.
+- **Held by the laces:** A close-up of a hand with warm brown skin holding the pair of shoes up by their laces, the shoes hanging side by side just below the hand, outer sides facing the camera. The hand and the sleeve of a black jacket come in from the top of the frame, and no face is in the shot. Behind them is a New York City crosswalk with white street stripes, parked cars and buildings, all softly blurred.
+
+Product moments are shoe shots with their own setting, so they don&#x27;t use a background from section 5. Fresh out of the box uses the boutique light, and Held by the laces uses the outdoor light.
+
+## 7. The model
+&gt; a confident 28-year-old Afro-Latina woman with warm brown skin, a high ponytail tied with a mint scrunchie, a cool and slightly serious expression, and no big smile.
+
+State her ethnicity and skin tone in every prompt that shows her. She must never appear as a white woman. The mint scrunchie shows whenever her head is in the shot. Never attach a photo of a different person as a model reference.
+
+## 8. Outfits
+- **Black set:** She wears an all-black outfit: high-waisted black leggings, a black off-the-shoulder top and an oversized black jacket slipping off one shoulder.
+- **Coral set:** She wears a soft coral tonal set: a cropped zip jacket and high-waisted leggings.
+
+The black set is the main campaign look. The coral set is the second look. Each scene below names its usual outfit in parentheses, and the tool lets you switch it.
+
+## 9. Model scenes
+**Subway walk-by (Coral set)**
+&gt; She walks past a large blank bright-orange poster on a white-tiled New York subway platform wall, caught mid-stride in side profile and framed from about the knees up, not looking at the camera, her jacket and ponytail showing a little motion. Two or three commuters are softly blurred in the background. A calm platform, not crowded. The poster is completely blank.
+
+**Kneeling lunge (Black set)**
+&gt; She kneels in a lunge on a New York City sidewalk, one knee down and the other foot flat, the shoes on her feet. The camera is low and close, so the shoes fill the bottom of the frame, sharp and in focus. A yellow cab and two or three everyday New Yorkers are softly blurred behind her.
+
+**Deep crouch (Black set)**
+&gt; She squats low on the balls of her feet on a New York City street corner, one hand touching the ground, looking back over her shoulder at the camera, the shoes on her feet sharp and in focus. The camera is low, near the ground. The street is softly blurred behind her.
+
+**Street bench (Black set)**
+&gt; She sits on a street bench on a New York City sidewalk with one knee pulled up and one shoe resting on the bench, leaning back, looking at the camera, sunglasses optional. The shoes are sharp and in focus. The street is softly blurred behind her.
+
+**Bus stop (Black set)**
+&gt; She leans against the side of a New York City bus shelter on the sidewalk, one foot crossed in front of the other so the shoes face the camera, looking over her shoulder at the camera. Inside the shelter, a large blank bright-orange backlit ad panel glows behind her. A yellow cab passes on the softly blurred street behind her. The ad panel is completely blank.
+
+**Boutique try-on (Coral set)**
+&gt; She sits in a soft coral velvet shell-back armchair in a quiet boutique, leaning forward to lace up one shoe, the other foot flat on the floor, the shoes sharp and in focus. Pastel shelves of white running shoes on the wall behind her, one small mint neon sign that reads only &quot;Try Me&quot;. Nobody else is in the shot.
+
+**Pop-up display tower (Black set)**
+&gt; A wide shot inside a lively but calm sneaker boutique during a Saucony pop-up event, with room between people. In the center, a round cream tiered display tower shows the shoes, some as single shoes and some as pairs, sharp and in focus. Behind it is the rest of the boutique: racks of everyday clothing and shelves of other footwear, one bench on each side of the store, and a checkout counter with a short line of three or four shoppers at the register. A large blank bright-orange event poster hangs in the front window, facing the street. About ten everyday New Yorkers from many backgrounds stand around, browse and talk. She is one of the shoppers, standing off to one side near the tower and looking at the shoes, blending in naturally, not posing and not the center of the frame. The poster is completely blank.
+
+**Boutique bench (Black set)**
+&gt; She sits on a light wood display bench in a quiet boutique with one knee pulled up and the shoes on her feet, leaning back, looking at the camera. A plain cream wall behind her, one small mint neon sign that reads only &quot;Sherbet Rush&quot;, two pairs of the shoes on the bench beside her. Nobody else is in the shot.
+
+In the subway walk-by her feet can be out of frame: the poster behind her does the selling.
+
+## 10. Mockups (empty, for placing finished ads)
+- **Subway poster:** A white-tiled New York subway platform wall with one empty poster frame, the frame faced straight on, no people. The frame is blank white.
+- **Bus shelter:** A New York City bus shelter on a sidewalk with one empty backlit ad panel, the panel faced straight on, no people. The panel is blank white.
+- **Billboard:** An empty billboard above a New York street at golden hour, the board faced straight on and completely blank white.
+- **Phone:** A hand holding an iPhone-style phone with rounded corners and a Dynamic Island cutout at the top, the screen completely blank white, soft cream background, warm light. No other people.
+- **Laptop:** A laptop with a completely blank white screen on a café table, a coffee cup beside it, warm window light.
+- **Wheat-pasted wall:** A weathered red brick wall on a New York City street with one large poster wheat-pasted flat onto it, the poster faced straight on, no people. The poster is blank white, with no other posters, stickers or graffiti on the wall.
+- **Boutique front window:** The front of a small New York City sneaker boutique seen from the sidewalk, with one large empty poster frame hanging inside the front window, the frame faced straight on, no people. The frame is blank white, and the shop sign above the window is blank.
+- **Magazine spread:** An open magazine lying flat on a light wood café table, seen from straight above, a coffee cup beside it, no people. Both pages are completely blank white.
+- **Subway car wrap:** A single silver New York City subway car stopped at a quiet station platform with its doors closed, seen straight on from the platform at eye level, the whole outer side of the car, windows and doors included, covered in one continuous blank white vinyl wrap from end to end, no people. The wrap is completely blank white.
+- **Store takeover:** The front of a small corner sneaker boutique on a New York City sidewalk, fully taken over for a sneaker launch, seen straight on from across the sidewalk. The facade is painted in wide soft coral and soft mint vertical stripes, a bright orange awning runs above the windows, three large empty poster frames fill the front windows, a wide blank white banner hangs across the top of the building, and one small mint neon sign in the door reads only &quot;Sherbet Rush&quot;. No people. The poster frames and the banner are completely blank white.
+
+Mockups skip the shoe block, the model, the empty-space line and the main Avoid list. They use the mockup light and the mockup Avoid list. The subway car wrap and store takeover have curved or several blank surfaces: place each finished ad in Photoshop with a Warp or Perspective transform, then set the ad layer&#x27;s blend mode to Multiply so the shadows sit on it.
+
+## 11. Light
+- **Studio backdrops:** warm, soft, diffused light with an even late-afternoon glow across a clean, evenly lit backdrop, with no cast shadows on the wall or floor, only a faint soft contact shadow right under the shoe.
+- **Outdoors:** golden hour, warm soft sunlight, gentle shadows, and rim light on the shoe&#x27;s edges.
+- **The boutique:** a warm golden-hour glow filling the room, soft even light, and rim light on the shoe&#x27;s edges.
+- **Subway:** warm, soft, even platform light with a gentle glow, no cold or greenish fluorescent tones.
+- **Mockups:** warm, soft natural light.
+- **Photo quality:** sharp, modern, high-end campaign photography. Crisp detail, no film effects.
+
+Testing showed that &quot;long soft shadows&quot;, &quot;side light&quot; and &quot;sun through the windows&quot; gave diagonal window-light shadow bands across the backdrop and floor. Keep those phrases out of the light blocks.
+
+## 12. Formats and empty space
+| Format | Ratio | Use | Add to prompt |
+|---|---|---|---|
+| Subway poster | 3:4 | Print | |
+| Bus shelter | 2:3 | Print | |
+| Billboard | 21:9 (Gemini&#x27;s widest; crop to 3:1 in layout) | Print | Keep the subject to one side of the frame. |
+| Magazine page | 4:5 | Print | |
+| Instagram feed | 4:5 | Digital | |
+| Instagram square | 1:1 | Digital | |
+| Instagram reel or story | 9:16 | Digital | Keep the subject away from the top and bottom of the frame. |
+| Website | 16:9 | Digital | Keep the subject to one side of the frame. |
+| Subway car wrap | 21:9 (Gemini&#x27;s widest; extend the backdrop to a long 4:1 strip in layout) | Print | Keep the subject small and in the middle of the frame, with plain backdrop running out to both sides. |
+
+Every shoe and model prompt includes, right before the Avoid list: &quot;Leave open space for a headline, and keep that space completely empty: no text, letters, buttons or logos.&quot; Headlines are added in layout. Mockups skip this line, because the finished ad goes into their blank frame or screen.
+
+## 13. Avoid (end of every shoe and model prompt)
+words, letters or logos on the shoe; made-up text anywhere; phones or earbuds; crowds; busy decor such as fruit decals, collages or stacked boxes; extra shoes beyond what was asked; floating, tipped-over or splayed shoes; older or generic Saucony designs; window-light shadows, shadow stripes or bands of light across the backdrop or floor; long cast shadows; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood; posed stock-photo smiles
+
+**Mockup Avoid (end of every mockup prompt):**
+made-up text anywhere; words, letters, logos or images in the blank frame, poster or page, or on the screen; extra people; busy decor; window-light shadows, shadow stripes or bands of light across the scene; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood
+
+## Prompt order
+**Shoe and model images: [Angle + background, or product moment, or model + scene + outfit] + [shoe] + [light] + [photo quality] + [format + empty space]. Avoid: [list].**
+
+**Mockups: [mockup] + [mockup light] + [photo quality] + [format]. Avoid: [mockup list].**
+
+## 14. Layout (not used in prompts)
+Everything added after generation: headlines, the logo, copy and web pages, including the style guide, the moodboard and the hero tool. The prompt builder doesn&#x27;t use this section.
+
+**Fonts**
+- **Gravitas One:** headlines. One headline per layout.
+- **Cookie:** the slogan&#x27;s voice and short script accents, two to five words, at least 1.5× body size.
+- **Prosto One:** subheads, labels, buttons, small stamps and tool interfaces.
+- **Inter:** body copy, specs and fine print, 14–16px, line height 1.5.
+
+**Type colors**
+- Headlines: midnight on cream, white or a sherbet background, or cream on midnight. Rush Orange is allowed for large headlines on cream or white.
+- Script accents: Rush Orange on cream or white, or mint on midnight. Large sizes only.
+- Never set type in mint, coral or volt on cream or white: the contrast is too low to read.
+- Mint and coral can decorate type (confetti, sprinkles, underlines), but the letters themselves stay midnight or orange on light grounds.
+
+**Logo**
+- The campaign logo is a geometric &quot;S&quot; that looks like it&#x27;s in motion: flat, angled shapes like the real Saucony logo, sherbet-colored faces inspired by rainbow sherbet, and the shoe&#x27;s stripe colors trailing along its edges. It sits above the Saucony wordmark and &quot;The Original Running Brand&quot;. The S mark can be used alone.
+- Clear space: at least four times the width of the S&#x27;s stripe band. Minimum size: 32px wide on screen, 0.5in in print.
+- Backgrounds: cream, white, soft coral or soft mint. On midnight, put the mark on a cream panel.
+- Don&#x27;t put it on the shoe, recolor it, flip it, stretch it or ask the image generator to draw it. Add it in layout.
+- In the hero tool, confetti dots may rebuild the S from the logo&#x27;s own colors as an animation, but the finished logo always appears unaltered in the corner.
+
+**Copy**
+- Campaign name: Endorphin Rush. Slogan: Sweet Speed. Big idea: Speed for everyone.
+- Product line: Saucony Endorphin Speed 6, now in New York City.
+- Button: Shop the Speed 6.
+- Short script lines for captions and stickers: sweet speed, speed for everyone, try me, pure endorphins, rush hour, mile 1, last lap.
+
+**Moodboard**
+- The board shows the shoe, her route, both outfits (the black set and a coral set card), pose references, the &#x27;80s mood and layout references. Pose-reference photos show other people or another shoe and are never attached to a prompt.
+
+**Store takeover**
+- Store takeover images show Sherbet Rush Boutique wearing the campaign: the Store takeover mockup for the outside, with finished ads placed in its window frames and banner, and the Pop-up display tower scene for the inside.
+
+**Web and exports**
+- Real product photos may show the real &quot;saucony&quot; wordmark. Generated images never do.
+- Every web page and export carries the line: &quot;Student concept for ART 3041, not an official Saucony page.&quot;
+&lt;/script&gt;
+
+&lt;script&gt;
+{
+const $=s=&gt;document.querySelector(s);
+const esc=s=&gt;String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+let B;
+/*CORE-START*/
+function parse(md){
+  const secs={};
+  md.replace(/\r/g,&#x27;&#x27;).split(/^## /m).slice(1).forEach(s=&gt;{const nl=s.indexOf(&#x27;\n&#x27;);secs[s.slice(0,nl).trim().toLowerCase()]=s.slice(nl+1)});
+  const find=k=&gt;{const key=Object.keys(secs).find(t=&gt;t.includes(k));if(!key)throw new Error(&#x27;no section named &quot;&#x27;+k+&#x27;&quot;&#x27;);return secs[key]};
+  const bullets=t=&gt;[...t.matchAll(/^(?:-|\d+\.)\s+\*\*(.+?):\*\*\s+(.+)$/gm)].map(m=&gt;({name:m[1].trim(),text:m[2].trim()}));
+  const quote=t=&gt;((t.match(/^&gt;\s?(.+)$/m)||[])[1]||&#x27;&#x27;).trim();
+  const shoe=quote(find(&#x27;shoe&#x27;)),model=quote(find(&#x27;the model&#x27;));
+  const opt=k=&gt;{try{return find(k)}catch(e){return &#x27;&#x27;}};
+  const moments=bullets(opt(&#x27;moment&#x27;));
+  const angles=bullets(find(&#x27;angle&#x27;)),backgrounds=bullets(find(&#x27;background&#x27;)),outfits=bullets(find(&#x27;outfit&#x27;)),mockups=bullets(find(&#x27;mockup&#x27;));
+  const scenes=[...find(&#x27;model scene&#x27;).matchAll(/^\*\*(.+?)\s*\(([^)]+)\)\*\*[ \t]*\n&gt;\s?(.+)$/gm)].map(m=&gt;{
+    const i=outfits.findIndex(o=&gt;o.name.toLowerCase()===m[2].trim().toLowerCase());
+    return {name:m[1].trim(),outfit:Math.max(0,i),text:m[3].trim()}});
+  const lb=bullets(find(&#x27;light&#x27;)),lg=k=&gt;lb.find(b=&gt;b.name.toLowerCase().includes(k));
+  const light={studio:lg(&#x27;studio&#x27;),golden:lg(&#x27;outdoor&#x27;),boutique:lg(&#x27;boutique&#x27;),indoor:lg(&#x27;subway&#x27;),mockup:lg(&#x27;mockup&#x27;),quality:lg(&#x27;quality&#x27;)};
+  const fs=find(&#x27;format&#x27;);
+  const formats=fs.split(&#x27;\n&#x27;).filter(l=&gt;/^\|/.test(l)).map(l=&gt;l.split(&#x27;|&#x27;).slice(1,-1).map(c=&gt;c.trim()))
+    .filter(c=&gt;c.length&gt;=2&amp;&amp;/\d+:\d+/.test(c[1]))
+    .map(c=&gt;({name:c[0],ratio:c[1].match(/\d+:\d+/)[0],note:(c[1].match(/\((.+)\)/)||[])[1]||&#x27;&#x27;,use:/print/i.test(c[2]||&#x27;&#x27;)?&#x27;Print&#x27;:&#x27;Digital&#x27;,extra:c[3]||&#x27;&#x27;}));
+  const ending=(fs.match(/(?:ends with|before the Avoid list):\s*[&quot;“](.+?)[&quot;”]/)||[])[1];
+  const avs=find(&#x27;avoid&#x27;),avoid=avs.trim().split(&#x27;\n&#x27;)[0].trim();
+  const mockAvoid=((avs.match(/^\*\*Mockup Avoid[^\n]*\*\*[ \t]*\n+([^\n]+)/m))||[])[1]||&#x27;&#x27;;
+  const R={shoe,model,angles,backgrounds,moments,outfits,scenes,mockups,light,formats,ending,avoid,mockAvoid:mockAvoid.trim()};
+  const need={&#x27;shoe&#x27;:shoe,&#x27;model&#x27;:model,&#x27;studio light&#x27;:light.studio,&#x27;outdoor light&#x27;:light.golden,&#x27;boutique light&#x27;:light.boutique,&#x27;subway light&#x27;:light.indoor,&#x27;mockup light&#x27;:light.mockup,&#x27;photo quality&#x27;:light.quality,&#x27;empty-space line&#x27;:ending,&#x27;Avoid&#x27;:avoid,&#x27;mockup Avoid&#x27;:R.mockAvoid};
+  for(const k in need)if(!need[k])throw new Error(&#x27;couldn\&#x27;t read the &#x27;+k+&#x27; block&#x27;);
+  for(const k of [&#x27;angles&#x27;,&#x27;backgrounds&#x27;,&#x27;outfits&#x27;,&#x27;scenes&#x27;,&#x27;mockups&#x27;,&#x27;formats&#x27;])if(!R[k].length)throw new Error(&#x27;couldn\&#x27;t read any &#x27;+k);
+  return R;
+}
+const fix=s=&gt;{const c={...s},lim=(k,n)=&gt;{c[k]=Math.max(0,Math.min(+c[k]||0,n-1))};
+  lim(&#x27;angle&#x27;,B.angles.length);lim(&#x27;moment&#x27;,Math.max(1,B.moments.length));if(c.pmode!==&#x27;moment&#x27;||!B.moments.length)c.pmode=&#x27;catalog&#x27;;lim(&#x27;bg&#x27;,B.backgrounds.length);lim(&#x27;scene&#x27;,B.scenes.length);lim(&#x27;mock&#x27;,B.mockups.length);lim(&#x27;fmt&#x27;,B.formats.length);
+  if(c.outfit!=null&amp;&amp;!(c.outfit&lt;B.outfits.length))c.outfit=null;
+  if(!LIGHTS.concat(&#x27;auto&#x27;).includes(c.light)||(c.light!==&#x27;auto&#x27;&amp;&amp;!B.light[c.light]))c.light=&#x27;auto&#x27;;return c};
+const LIGHTS=[&#x27;studio&#x27;,&#x27;golden&#x27;,&#x27;boutique&#x27;,&#x27;indoor&#x27;,&#x27;mockup&#x27;];
+const outfitOf=s=&gt;s.outfit==null?B.scenes[s.scene].outfit:s.outfit;
+const isPhone=m=&gt;/phone/i.test(m.name);
+function autoLight(s){ // the light brand-skills.md §11 assigns to each setting
+  if(s.kind===&#x27;mockup&#x27;)return &#x27;mockup&#x27;;
+  if(s.kind===&#x27;shoe&#x27;){
+    if(s.pmode!==&#x27;moment&#x27;)return &#x27;studio&#x27;;
+    const t=B.moments[s.moment].text;
+    return /boutique/i.test(t)?&#x27;boutique&#x27;:/subway/i.test(t)?&#x27;indoor&#x27;:&#x27;golden&#x27;;
+  }
+  const t=B.scenes[s.scene].text;
+  return /subway/i.test(t)?&#x27;indoor&#x27;:/boutique/i.test(t)?&#x27;boutique&#x27;:&#x27;golden&#x27;;
+}
+function build(s0){
+  const s=fix(s0),P=[],add=(t,k,label)=&gt;P.push({t,k,label}),warn=[],checks=[];
+  let name,withShoe=true;
+  if(s.kind===&#x27;shoe&#x27;&amp;&amp;s.pmode===&#x27;moment&#x27;){
+    const m=B.moments[s.moment];
+    add(m.text,&#x27;shot&#x27;,&#x27;Product moment: &#x27;+m.name);
+    add(&#x27;Shoe: &#x27;+B.shoe,&#x27;shoe&#x27;,&#x27;The shoe&#x27;);
+    name=m.name;
+    if(/hand/i.test(m.text))checks.push(&#x27;Check the hand: warm brown skin, so it matches the model.&#x27;);
+  }else if(s.kind===&#x27;shoe&#x27;){
+    const a=B.angles[s.angle],g=B.backgrounds[s.bg];
+    add(a.text.replace(/\.\s*$/,&#x27;,&#x27;)+&#x27;&#x27;,&#x27;shot&#x27;,&#x27;Angle: &#x27;+a.name);
+    add(g.text,&#x27;shot&#x27;,&#x27;Background: &#x27;+g.name);
+    add(&#x27;Shoe: &#x27;+B.shoe,&#x27;shoe&#x27;,&#x27;The shoe&#x27;);
+    name=a.name+&#x27; · &#x27;+g.name;
+  }else if(s.kind===&#x27;scene&#x27;){
+    const c=B.scenes[s.scene],o=B.outfits[outfitOf(s)];
+    add(&#x27;Model: &#x27;+B.model,&#x27;model&#x27;,&#x27;The model&#x27;);
+    add(c.text,&#x27;shot&#x27;,&#x27;Scene: &#x27;+c.name);
+    add(o.text,&#x27;model&#x27;,&#x27;Outfit: &#x27;+o.name);
+    add(&#x27;Shoes: &#x27;+B.shoe,&#x27;shoe&#x27;,&#x27;The shoe&#x27;);
+    name=c.name+&#x27; · &#x27;+o.name;
+    if(/(knees|waist) up/i.test(c.text))checks.push(&#x27;Her feet may be out of frame in this scene. That\&#x27;s fine: the poster behind her does the selling.&#x27;);
+  }else{
+    const m=B.mockups[s.mock];
+    add(m.text,&#x27;shot&#x27;,&#x27;Mockup: &#x27;+m.name);
+    withShoe=false; // mockups skip the shoe block (brand-skills.md §10)
+    name=&#x27;Mockup · &#x27;+m.name;
+  }
+  const al=autoLight(s),l=s.light===&#x27;auto&#x27;?al:s.light;
+  if(l!==al)warn.push(&#x27;brand-skills.md gives this setting the &quot;&#x27;+B.light[al].name+&#x27;&quot; light. You switched it to &quot;&#x27;+B.light[l].name+&#x27;&quot;.&#x27;);
+  if(B.light[l])add(&#x27;Light: &#x27;+B.light[l].text,&#x27;light&#x27;,&#x27;Light: &#x27;+B.light[l].name);
+  add(&#x27;Photo quality: &#x27;+B.light.quality.text,&#x27;light&#x27;,&#x27;Photo quality&#x27;);
+  const f=B.formats[s.fmt];
+  const mk=s.kind===&#x27;mockup&#x27;;
+  add(&#x27;Aspect ratio &#x27;+f.ratio+&#x27;.&#x27;+(f.extra&amp;&amp;!mk?&#x27; &#x27;+f.extra:&#x27;&#x27;),&#x27;end&#x27;,&#x27;Format: &#x27;+f.name);
+  if(!mk)add(B.ending,&#x27;end&#x27;,&#x27;Empty space&#x27;);
+  const av=mk?B.mockAvoid:B.avoid;
+  add(&#x27;Avoid: &#x27;+av.replace(/\.?$/,&#x27;.&#x27;),&#x27;end&#x27;,&#x27;Avoid&#x27;);
+  if(withShoe)checks.push(&#x27;Attach the shoe reference photos. Without them, Gemini draws an older Saucony.&#x27;);
+  checks.push(&#x27;Set the aspect ratio in Gemini to &#x27;+f.ratio+(f.note?&#x27; (&#x27;+f.note+&#x27;)&#x27;:&#x27;&#x27;)+&#x27;.&#x27;);
+  if(mk)checks.push(&#x27;No shoe here: this is an empty mockup for placing a finished ad.&#x27;);
+  if(mk&amp;&amp;isPhone(B.mockups[s.mock]))checks.push(&#x27;Check the phone: rounded corners and a Dynamic Island cutout, as the assignment asks for digital ads.&#x27;);
+  if(mk&amp;&amp;/wrap/i.test(B.mockups[s.mock].name))checks.push(&#x27;In Photoshop, Warp your wrap-format ad onto the car side, then set the ad layer to Multiply so the doors and windows show through.&#x27;);
+  if(mk&amp;&amp;/takeover/i.test(B.mockups[s.mock].name))checks.push(&#x27;Fill each window frame and the banner with a different finished ad from the campaign, using Perspective and Multiply.&#x27;);
+  if(s.kind===&#x27;scene&#x27;)checks.push(&#x27;Check the result: she should be Afro-Latina with warm brown skin and a mint scrunchie.&#x27;);
+  const text=P.map(p=&gt;p.t).join(&#x27; &#x27;);
+  return {P,text,warn,checks,name,f,words:text.split(/\s+/).length};
+}
+/*CORE-END*/
+
+let srcText=$(&#x27;#src&#x27;).textContent.replace(/^\n/,&#x27;&#x27;);
+B=parse(srcText);
+const DEF={kind:&#x27;shoe&#x27;,pmode:&#x27;catalog&#x27;,moment:0,angle:0,bg:0,scene:0,outfit:null,mock:0,fmt:4,light:&#x27;auto&#x27;};
+const st={...DEF};let view=&#x27;prompt&#x27;,list=[];
+try{const s=JSON.parse(localStorage.getItem(&#x27;er2-state&#x27;)||&#x27;null&#x27;);if(s)Object.assign(st,s);
+  list=JSON.parse(localStorage.getItem(&#x27;er2-list&#x27;)||&#x27;[]&#x27;);view=localStorage.getItem(&#x27;er2-view&#x27;)||&#x27;prompt&#x27;}catch(e){}
+const save=()=&gt;{try{localStorage.setItem(&#x27;er2-state&#x27;,JSON.stringify(st));localStorage.setItem(&#x27;er2-list&#x27;,JSON.stringify(list));localStorage.setItem(&#x27;er2-view&#x27;,view)}catch(e){}};
+const cut=s=&gt;({kind:s.kind,pmode:s.pmode,moment:s.moment,angle:s.angle,bg:s.bg,scene:s.scene,outfit:s.outfit,mock:s.mock,fmt:s.fmt,light:s.light});
+
+const chip=(g,i,label,on,title)=&gt;`&lt;button data-g=&quot;${g}&quot; data-i=&quot;${i}&quot; aria-pressed=&quot;${on}&quot;${title?` title=&quot;${esc(title)}&quot;`:&#x27;&#x27;}&gt;${esc(label)}&lt;/button&gt;`;
+const step=(n,t)=&gt;`&lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;num&quot;&gt;${n}&lt;/span&gt;&lt;h2&gt;${t}&lt;/h2&gt;&lt;/div&gt;`;
+function renderControls(){
+  Object.assign(st,fix(st));
+  const k=st.kind;
+  let h=step(1,&#x27;What are you shooting?&#x27;)+&#x27;&lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Shot type&quot;&gt;&#x27;
+    +[[&#x27;shoe&#x27;,&#x27;Product&#x27;],[&#x27;scene&#x27;,&#x27;Model&#x27;],[&#x27;mockup&#x27;,&#x27;Mockup&#x27;]].map(([v,t])=&gt;`&lt;button data-kind=&quot;${v}&quot; aria-pressed=&quot;${k===v}&quot;&gt;${t}&lt;/button&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  const hint={shoe:&#x27;The shoe alone, or held in a hand. Most campaign images are this.&#x27;,scene:&#x27;The model in the shoes, in New York.&#x27;,mockup:&#x27;An empty frame, billboard, subway car, storefront or screen for placing a finished ad.&#x27;};
+  h+=`&lt;p class=&quot;hint&quot;&gt;${hint[k]}&lt;/p&gt;`;
+  if(k===&#x27;shoe&#x27;){
+    const mm=st.pmode===&#x27;moment&#x27;;
+    h+=step(2,mm?&#x27;Product moment&#x27;:&#x27;Angle and background&#x27;);
+    if(B.moments.length)h+=&#x27;&lt;div class=&quot;seg small&quot; role=&quot;group&quot; aria-label=&quot;Product shot style&quot;&gt;&#x27;+[[&#x27;catalog&#x27;,&#x27;Catalog angle&#x27;],[&#x27;moment&#x27;,&#x27;Product moment&#x27;]].map(([v,t])=&gt;`&lt;button data-pmode=&quot;${v}&quot; aria-pressed=&quot;${st.pmode===v}&quot;&gt;${t}&lt;/button&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+    if(mm)h+=&#x27;&lt;div class=&quot;sub&quot;&gt;Moment&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Product moment&quot;&gt;&#x27;+B.moments.map((m,i)=&gt;chip(&#x27;moment&#x27;,i,m.name,i===st.moment,m.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;Each moment has its own setting, so there\&#x27;s no background to pick.&lt;/p&gt;&#x27;;
+    else h+=&#x27;&lt;div class=&quot;sub&quot;&gt;Angle&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Angle&quot;&gt;&#x27;+B.angles.map((a,i)=&gt;chip(&#x27;angle&#x27;,i,a.name,i===st.angle,a.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;div class=&quot;sub&quot;&gt;Background&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Background&quot;&gt;&#x27;+B.backgrounds.map((a,i)=&gt;chip(&#x27;bg&#x27;,i,a.name,i===st.bg,a.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  }else if(k===&#x27;scene&#x27;){
+    const of=outfitOf(st),def=B.scenes[st.scene].outfit;
+    h+=step(2,&#x27;Scene and outfit&#x27;)+&#x27;&lt;div class=&quot;sub&quot;&gt;Scene&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Scene&quot;&gt;&#x27;+B.scenes.map((c,i)=&gt;chip(&#x27;scene&#x27;,i,c.name,i===st.scene,c.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;div class=&quot;sub&quot;&gt;Outfit&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Outfit&quot;&gt;&#x27;+B.outfits.map((o,i)=&gt;chip(&#x27;outfit&#x27;,i,o.name+(i===def?&#x27; (usual)&#x27;:&#x27;&#x27;),i===of,o.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  }else{
+    h+=step(2,&#x27;Mockup&#x27;)+&#x27;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Mockup&quot;&gt;&#x27;+B.mockups.map((m,i)=&gt;chip(&#x27;mock&#x27;,i,m.name,i===st.mock,m.text)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;p class=&quot;hint&quot;&gt;Mockups skip the shoe, the model and the empty-space line. They use the mockup light and the mockup Avoid list.&lt;/p&gt;&#x27;;
+  }
+  h+=step(3,&#x27;Where will it run?&#x27;);
+  [&#x27;Print&#x27;,&#x27;Digital&#x27;].forEach(u=&gt;{
+    const items=B.formats.map((f,i)=&gt;[f,i]).filter(([f])=&gt;f.use===u);
+    if(items.length)h+=`&lt;div class=&quot;sub&quot;&gt;${u}&lt;/div&gt;&lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;${u} formats&quot;&gt;`+items.map(([f,i])=&gt;chip(&#x27;fmt&#x27;,i,f.name+&#x27; &#x27;+f.ratio,i===st.fmt)).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  });
+  const opts=LIGHTS.filter(v=&gt;B.light[v]);
+  h+=step(4,&#x27;Light&#x27;)+`&lt;select id=&quot;light&quot; aria-label=&quot;Light&quot;&gt;&lt;option value=&quot;auto&quot;&gt;Auto: ${esc(B.light[autoLight(st)].name)}&lt;/option&gt;`+opts.map(v=&gt;`&lt;option value=&quot;${v}&quot; ${st.light===v?&#x27;selected&#x27;:&#x27;&#x27;}&gt;${esc(B.light[v].name)}&lt;/option&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/select&gt;&#x27;
+    +&#x27;&lt;p class=&quot;hint&quot;&gt;Auto uses the light brand-skills.md gives this setting.&lt;/p&gt;&#x27;;
+  $(&#x27;#controls&#x27;).innerHTML=h;
+}
+const LEG=[[&#x27;shot&#x27;,&#x27;var(--mint)&#x27;,&#x27;Angle, scene, background&#x27;],[&#x27;model&#x27;,&#x27;var(--coral)&#x27;,&#x27;Model and outfit&#x27;],[&#x27;shoe&#x27;,&#x27;var(--or)&#x27;,&#x27;Shoe&#x27;],[&#x27;light&#x27;,&#x27;var(--ink)&#x27;,&#x27;Light and quality&#x27;],[&#x27;end&#x27;,&#x27;var(--line)&#x27;,&#x27;Format, empty space, Avoid&#x27;]];
+const col=Object.fromEntries(LEG.map(([k,c])=&gt;[k,c]));
+function renderOut(){
+  const r=build(st);
+  $(&#x27;#shotName&#x27;).textContent=r.name;
+  $(&#x27;#tags&#x27;).innerHTML=`&lt;span class=&quot;tag ${r.f.use.toLowerCase()}&quot;&gt;${r.f.use}&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;${esc(r.f.name)} · ${r.f.ratio}&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;${r.words} words&lt;/span&gt;`;
+  document.querySelectorAll(&#x27;[data-view]&#x27;).forEach(b=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,b.dataset.view===view));
+  if(view===&#x27;rows&#x27;){
+    $(&#x27;#view&#x27;).innerHTML=&#x27;&lt;ol class=&quot;rows&quot;&gt;&#x27;+r.P.map(p=&gt;`&lt;li&gt;&lt;span class=&quot;lab&quot; style=&quot;border-color:${col[p.k]}&quot;&gt;${esc(p.label)}&lt;/span&gt;&lt;span&gt;${esc(p.t)}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/ol&gt;&#x27;;
+  }else{
+    const used=new Set(r.P.map(p=&gt;p.k));
+    $(&#x27;#view&#x27;).innerHTML=&#x27;&lt;p id=&quot;prompt&quot;&gt;&#x27;+r.P.map(p=&gt;`&lt;span class=&quot;k-${p.k}&quot; title=&quot;${esc(p.label)}&quot;&gt;${esc(p.t)}&lt;/span&gt;`).join(&#x27; &#x27;)+&#x27;&lt;/p&gt;&#x27;
+      +&#x27;&lt;div class=&quot;legend&quot;&gt;&#x27;+LEG.filter(([k])=&gt;used.has(k)).map(([k,c,t])=&gt;`&lt;span&gt;&lt;i style=&quot;background:${c}&quot;&gt;&lt;/i&gt;${t}&lt;/span&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  }
+  $(&#x27;#checks&#x27;).innerHTML=r.checks.map(c=&gt;&#x27;&lt;li&gt;&#x27;+esc(c)+&#x27;&lt;/li&gt;&#x27;).join(&#x27;&#x27;);
+  $(&#x27;#warn&#x27;).innerHTML=r.warn.map(c=&gt;&#x27;&lt;li&gt;&#x27;+esc(c)+&#x27;&lt;/li&gt;&#x27;).join(&#x27;&#x27;);
+  const ab=$(&#x27;#addAll&#x27;);
+  ab.hidden=st.kind===&#x27;mockup&#x27;;
+  const pm=st.kind===&#x27;shoe&#x27;&amp;&amp;st.pmode===&#x27;moment&#x27;;
+  ab.textContent=pm?&#x27;Add all &#x27;+B.moments.length+&#x27; moments&#x27;:st.kind===&#x27;shoe&#x27;?&#x27;Add all &#x27;+B.angles.length+&#x27; angles&#x27;:&#x27;Add all &#x27;+B.scenes.length+&#x27; scenes&#x27;;
+}
+let clearArm=false,clearT;
+function renderList(){
+  const built=list.map(s=&gt;build(s));
+  const goal=5,p=built.filter(r=&gt;r.f.use===&#x27;Print&#x27;).length,d=built.length-p;
+  const bar=(cls,lab,n)=&gt;`&lt;div class=&quot;row ${cls}&quot;&gt;&lt;span&gt;${lab}&lt;/span&gt;&lt;div class=&quot;meter&quot; role=&quot;img&quot; aria-label=&quot;${lab}: ${n} of ${goal}&quot;&gt;&lt;i style=&quot;width:${Math.min(100,n/goal*100)}%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span&gt;${n}/${goal}&lt;/span&gt;&lt;/div&gt;`;
+  $(&#x27;#goal&#x27;).innerHTML=bar(&#x27;p&#x27;,&#x27;Print&#x27;,p)+bar(&#x27;d&#x27;,&#x27;Digital&#x27;,d)+&#x27;&lt;small&gt;The assignment asks for at least 5 consistent campaign images, each placed in an NYC mockup (billboard, subway, Shuttle wrap), plus an optional store takeover, and 5 digital ads mocked up on phones.&lt;/small&gt;&#x27;;
+  $(&#x27;#list&#x27;).innerHTML=list.length?built.map((r,i)=&gt;`&lt;li&gt;&lt;button class=&quot;open&quot; data-open=&quot;${i}&quot; title=&quot;Open in the builder&quot;&gt;${i+1}. ${esc(r.name)}&lt;/button&gt;
+    &lt;span class=&quot;meta&quot;&gt;&lt;span class=&quot;tag ${r.f.use.toLowerCase()}&quot;&gt;${r.f.use}&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;${esc(r.f.name)} ${r.f.ratio}&lt;/span&gt;&lt;/span&gt;
+    &lt;span class=&quot;btns&quot;&gt;&lt;button data-copy=&quot;${i}&quot;&gt;Copy&lt;/button&gt;&lt;button class=&quot;ghost&quot; data-del=&quot;${i}&quot; aria-label=&quot;Remove ${esc(r.name)}&quot;&gt;✕&lt;/button&gt;&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)
+    :&#x27;&lt;p class=&quot;empty&quot;&gt;Nothing here yet. Build a shot, then press Add to shot list. Click a saved shot to open it again.&lt;/p&gt;&#x27;;
+  $(&#x27;#copyAll&#x27;).disabled=$(&#x27;#clear&#x27;).disabled=!list.length;
+  $(&#x27;#clear&#x27;).textContent=clearArm?&#x27;Click again to clear&#x27;:&#x27;Clear&#x27;;
+}
+function renderStats(){
+  $(&#x27;#stats&#x27;).innerHTML=[[B.angles.length,&#x27;angles&#x27;],[B.backgrounds.length,&#x27;backgrounds&#x27;],[B.moments.length,&#x27;product moments&#x27;],[B.scenes.length,&#x27;model scenes&#x27;],[B.outfits.length,&#x27;outfits&#x27;],[B.mockups.length,&#x27;mockups&#x27;],[B.formats.length,&#x27;formats&#x27;]]
+    .map(([n,t])=&gt;`&lt;span class=&quot;stat&quot;&gt;${n} ${t}&lt;/span&gt;`).join(&#x27;&#x27;);
+}
+function render(){
+  const a=document.activeElement,ds=a&amp;&amp;a.dataset||{};
+  const key=ds.g?`[data-g=&quot;${ds.g}&quot;][data-i=&quot;${ds.i}&quot;]`:ds.kind?`[data-kind=&quot;${ds.kind}&quot;]`:ds.pmode?`[data-pmode=&quot;${ds.pmode}&quot;]`:a&amp;&amp;a.id&amp;&amp;a.closest&amp;&amp;a.closest(&#x27;#controls&#x27;)?&#x27;#&#x27;+a.id:null;
+  renderControls();renderOut();renderList();save();
+  if(key){const n=$(&#x27;#controls&#x27;).querySelector(key);if(n)n.focus()}
+}
+
+let tt;const toast=m=&gt;{const t=$(&#x27;#toast&#x27;);t.textContent=m;t.classList.add(&#x27;show&#x27;);clearTimeout(tt);tt=setTimeout(()=&gt;t.classList.remove(&#x27;show&#x27;),1700)};
+async function copy(txt,msg){
+  try{await navigator.clipboard.writeText(txt);toast(msg)}
+  catch(e){const ta=document.createElement(&#x27;textarea&#x27;);ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand(&#x27;copy&#x27;)}catch(_){}ta.remove();toast(ok?msg:&#x27;Copy was blocked. Select the prompt text and copy it.&#x27;)}
+}
+
+$(&#x27;#controls&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  const b=e.target.closest(&#x27;button&#x27;);if(!b)return;
+  if(b.dataset.kind){if(st.kind!==b.dataset.kind){st.kind=b.dataset.kind;st.light=&#x27;auto&#x27;}}
+  else if(b.dataset.pmode){st.pmode=b.dataset.pmode;st.light=&#x27;auto&#x27;}
+  else if(b.dataset.g){const g=b.dataset.g,i=+b.dataset.i;st[g]=i;
+    if(g===&#x27;scene&#x27;)st.outfit=null;
+    if(g===&#x27;outfit&#x27;&amp;&amp;i===B.scenes[st.scene].outfit)st.outfit=null;
+    if(g!==&#x27;fmt&#x27;&amp;&amp;g!==&#x27;outfit&#x27;)st.light=&#x27;auto&#x27;}
+  render();
+});
+$(&#x27;#controls&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{
+  if(e.target.id===&#x27;light&#x27;)st.light=e.target.value;
+  render();
+});
+document.querySelector(&#x27;.cardhead .seg&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;[data-view]&#x27;);if(!b)return;view=b.dataset.view;renderOut();save()});
+$(&#x27;#copy&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;copy(build(st).text,&#x27;Prompt copied&#x27;));
+$(&#x27;#add&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{list.push(cut(st));render();toast(&#x27;Added to shot list&#x27;)});
+$(&#x27;#addAll&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  const pm=st.kind===&#x27;shoe&#x27;&amp;&amp;st.pmode===&#x27;moment&#x27;,n=pm?B.moments.length:st.kind===&#x27;shoe&#x27;?B.angles.length:B.scenes.length;
+  for(let i=0;i&lt;n;i++)list.push(cut(pm?{...st,moment:i,light:&#x27;auto&#x27;}:st.kind===&#x27;shoe&#x27;?{...st,angle:i,light:&#x27;auto&#x27;}:{...st,scene:i,outfit:null,light:&#x27;auto&#x27;}));
+  render();toast(n+&#x27; shots added&#x27;);
+});
+$(&#x27;#list&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+  const b=e.target.closest(&#x27;button&#x27;);if(!b)return;
+  if(b.dataset.copy)copy(build(list[+b.dataset.copy]).text,&#x27;Prompt copied&#x27;);
+  if(b.dataset.del){list.splice(+b.dataset.del,1);render()}
+  if(b.dataset.open){Object.assign(st,list[+b.dataset.open]);render();toast(&#x27;Opened in the builder&#x27;);$(&#x27;#shotName&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;})}
+});
+$(&#x27;#copyAll&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;copy(list.map((s,i)=&gt;{const r=build(s);return (i+1)+&#x27;. &#x27;+r.name+&#x27; (&#x27;+r.f.use+&#x27;, &#x27;+r.f.name+&#x27; &#x27;+r.f.ratio+&#x27;)\n&#x27;+r.text}).join(&#x27;\n\n&#x27;),list.length+&#x27; prompts copied&#x27;));
+$(&#x27;#clear&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+  if(!clearArm){clearArm=true;renderList();clearTimeout(clearT);clearT=setTimeout(()=&gt;{clearArm=false;renderList()},3000);return}
+  clearArm=false;list=[];render();toast(&#x27;Shot list cleared&#x27;);
+});
+
+function load(file){
+  if(!file)return;const fr=new FileReader();
+  fr.onload=()=&gt;{const txt=String(fr.result);let nb;
+    try{nb=parse(txt)}catch(err){$(&#x27;#status&#x27;).textContent=&#x27;Couldn\&#x27;t use &#x27;+file.name+&#x27;: &#x27;+err.message+&#x27;. Still using the previous version.&#x27;;return}
+    B=nb;srcText=txt;renderStats();render();$(&#x27;#status&#x27;).textContent=&#x27;Using &#x27;+file.name+&#x27;. All prompts rebuilt.&#x27;;toast(&#x27;brand-skills.md loaded&#x27;)};
+  fr.readAsText(file);
+}
+$(&#x27;#file&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;load(e.target.files[0]));
+const d=$(&#x27;#drop&#x27;);
+d.addEventListener(&#x27;dragover&#x27;,e=&gt;{e.preventDefault();d.classList.add(&#x27;on&#x27;)});
+d.addEventListener(&#x27;dragleave&#x27;,()=&gt;d.classList.remove(&#x27;on&#x27;));
+d.addEventListener(&#x27;drop&#x27;,e=&gt;{e.preventDefault();d.classList.remove(&#x27;on&#x27;);load(e.dataTransfer.files[0])});
+$(&#x27;#dl&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const u=URL.createObjectURL(new Blob([srcText],{type:&#x27;text/markdown&#x27;}));const a=document.createElement(&#x27;a&#x27;);a.href=u;a.download=&#x27;brand-skills.md&#x27;;document.body.appendChild(a);a.click();a.remove();setTimeout(()=&gt;URL.revokeObjectURL(u),1000)});
+
+renderStats();render();
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+        </div>
+      </section>
+
+      <!-- 02 BRAND SKILLS -->
+      <section class="block">
+        <div class="section-head"><span class="num">02</span><h2 class="section-title">brand-skills.md</h2></div>
+        <div class="card">
+          <div class="bar">
+            <span class="label">The campaign rulebook</span>
+            <button type="button" class="btn" id="dl-md">Download brand-skills.md</button>
+          </div>
+          <pre class="md" id="md"># brand-skills.md: Saucony "Endorphin Rush"
+
+The image prompts for this campaign are built only from the blocks below. The prompt builder copies each block word for word, so don't rephrase a block inside a prompt. If something needs to change, change it here first, then load this file into the tool. This file is also the source for the moodboard, the style guide and the hero tool: if they disagree with it, this file wins.
+
+## 1. The campaign
+- **Endorphin Rush.** Saucony Endorphin Speed 6, launching in New York City today, with an '80s mood: '80s street energy and soft sherbet colors, shot like a modern fashion campaign.
+- **Slogan:** Sweet Speed.
+- **The sneaker is the star.** Most images are the shoe alone. The model appears only in the model scenes.
+- **Speed for everyone.** The shoe is now affordable, so it isn't only for elite runners. Images feel open and welcoming, and the people in the background are everyday New Yorkers from many backgrounds.
+- **The story:** she crosses the city in the shoes, past Saucony posters in the subway, on the Shuttle and on the street, and ends at the Saucony pop-up at Sherbet Rush Boutique, which the campaign takes over inside and out.
+- **Text in images:** neon signs can only say "Sherbet Rush", "Sweet Speed" or "Try Me". Testing showed Gemini makes up words when you don't list the exact ones. Poster text, headlines and the logo are added afterwards, never generated.
+
+## 2. Palette
+| Color | Hex | Use |
+|---|---|---|
+| Rush Orange | #EC5A24 | Main accent: posters, type, the shoe's outsole |
+| Mint | #6FD6B4 | Second accent: backdrops, neon, the scrunchie, details |
+| Sherbet Coral | #E08475 | Backdrops, the coral set, the boutique armchair, warm tones |
+| Cream | #F1ECE0 | Backgrounds |
+| White | #FFFFFF | Backgrounds, the shoe |
+| Midnight | #121212 | Type, and the black set |
+
+**On the shoe only:**
+| Color | Hex | Use |
+|---|---|---|
+| Volt | #9BEF5E | Heel and lace accents |
+| Hot Pink | #E2539B | Midsole stripe |
+| Navy | #252A4A | Midsole stripe |
+
+Volt, hot pink and navy appear **only on the shoe**, never in backgrounds, outfits, props or type. In prompts, never write the palette's proper names (Rush Orange, Sherbet Coral, Midnight) or hex codes: Gemini prints them as text. Plain color words are fine, such as "bright orange", "soft mint", "soft coral", "cream", "black" or "neon volt".
+
+## 3. The shoe (in every shoe and model prompt)
+&gt; Saucony Endorphin Speed 6 running shoe matching the attached reference photos: white engineered mesh upper, soft iridescent pink and silver stripes on the side, neon volt accents at the heel and laces, a thick white rocker midsole with a swooping mint, hot pink and navy stripe, and a bright orange outsole. No words, letters or logos anywhere on the shoe, even where the reference photos show them.
+
+**Always attach the reference photos.** Text alone draws an older Saucony. Where the real "saucony" wordmark should show, use the product photos, not Gemini. Mockups have no shoe, so they skip this block.
+
+## 4. Angles
+1. **Side profile:** A single right shoe in a clean side profile showing its outer side, toe pointing right, sitting flat and level, camera at shoe level, so the iridescent stripes and the midsole swoosh are fully visible.
+2. **Front three-quarter:** A single shoe sitting flat, turned about 45 degrees with the toe toward the camera so the orange toe tread shows, camera just above shoe level.
+3. **Pair, front three-quarter:** Two shoes side by side, sitting flat, both turned about 45 degrees with the toes forward, camera just above shoe level.
+4. **Pair from above:** The pair seen straight from above, laid parallel with the toes pointing the same way, laces and volt accents facing up.
+
+The shoe always sits flat and level with true proportions, and shows its outer side, because the inner side of the real shoe has the big "saucony" word. Testing showed floating, tipped-over and splayed shoes, and close macro lenses, looked weird and bent the shoe's shape. In a pair, one shoe always shows some of its inner side. That's expected: the shoe block's "no words, letters or logos" line keeps it clean.
+
+## 5. Backgrounds
+- **Cream:** on a seamless cream studio backdrop.
+- **Coral:** on a seamless soft coral studio backdrop.
+- **Mint:** on a seamless soft mint studio backdrop.
+
+## 6. Product moments
+- **Fresh out of the box:** A single shoe sitting in an open plain white shoebox lined with soft coral tissue paper, the lid leaning against the side, the shoe's outer side facing the camera, on a light wood boutique counter, camera just above the box. The box is plain, with no printing.
+- **Held by the laces:** A close-up of a hand with warm brown skin holding the pair of shoes up by their laces, the shoes hanging side by side just below the hand, outer sides facing the camera. The hand and the sleeve of a black jacket come in from the top of the frame, and no face is in the shot. Behind them is a New York City crosswalk with white street stripes, parked cars and buildings, all softly blurred.
+
+Product moments are shoe shots with their own setting, so they don't use a background from section 5. Fresh out of the box uses the boutique light, and Held by the laces uses the outdoor light.
+
+## 7. The model
+&gt; a confident 28-year-old Afro-Latina woman with warm brown skin, a high ponytail tied with a mint scrunchie, a cool and slightly serious expression, and no big smile.
+
+State her ethnicity and skin tone in every prompt that shows her. She must never appear as a white woman. The mint scrunchie shows whenever her head is in the shot. Never attach a photo of a different person as a model reference.
+
+## 8. Outfits
+- **Black set:** She wears an all-black outfit: high-waisted black leggings, a black off-the-shoulder top and an oversized black jacket slipping off one shoulder.
+- **Coral set:** She wears a soft coral tonal set: a cropped zip jacket and high-waisted leggings.
+
+The black set is the main campaign look. The coral set is the second look. Each scene below names its usual outfit in parentheses, and the tool lets you switch it.
+
+## 9. Model scenes
+**Subway walk-by (Coral set)**
+&gt; She walks past a large blank bright-orange poster on a white-tiled New York subway platform wall, caught mid-stride in side profile and framed from about the knees up, not looking at the camera, her jacket and ponytail showing a little motion. Two or three commuters are softly blurred in the background. A calm platform, not crowded. The poster is completely blank.
+
+**Kneeling lunge (Black set)**
+&gt; She kneels in a lunge on a New York City sidewalk, one knee down and the other foot flat, the shoes on her feet. The camera is low and close, so the shoes fill the bottom of the frame, sharp and in focus. A yellow cab and two or three everyday New Yorkers are softly blurred behind her.
+
+**Deep crouch (Black set)**
+&gt; She squats low on the balls of her feet on a New York City street corner, one hand touching the ground, looking back over her shoulder at the camera, the shoes on her feet sharp and in focus. The camera is low, near the ground. The street is softly blurred behind her.
+
+**Street bench (Black set)**
+&gt; She sits on a street bench on a New York City sidewalk with one knee pulled up and one shoe resting on the bench, leaning back, looking at the camera, sunglasses optional. The shoes are sharp and in focus. The street is softly blurred behind her.
+
+**Bus stop (Black set)**
+&gt; She leans against the side of a New York City bus shelter on the sidewalk, one foot crossed in front of the other so the shoes face the camera, looking over her shoulder at the camera. Inside the shelter, a large blank bright-orange backlit ad panel glows behind her. A yellow cab passes on the softly blurred street behind her. The ad panel is completely blank.
+
+**Boutique try-on (Coral set)**
+&gt; She sits in a soft coral velvet shell-back armchair in a quiet boutique, leaning forward to lace up one shoe, the other foot flat on the floor, the shoes sharp and in focus. Pastel shelves of white running shoes on the wall behind her, one small mint neon sign that reads only "Try Me". Nobody else is in the shot.
+
+**Pop-up display tower (Black set)**
+&gt; A wide shot inside a lively but calm sneaker boutique during a Saucony pop-up event, with room between people. In the center, a round cream tiered display tower shows the shoes, some as single shoes and some as pairs, sharp and in focus. Behind it is the rest of the boutique: racks of everyday clothing and shelves of other footwear, one bench on each side of the store, and a checkout counter with a short line of three or four shoppers at the register. A large blank bright-orange event poster hangs in the front window, facing the street. About ten everyday New Yorkers from many backgrounds stand around, browse and talk. She is one of the shoppers, standing off to one side near the tower and looking at the shoes, blending in naturally, not posing and not the center of the frame. The poster is completely blank.
+
+**Boutique bench (Black set)**
+&gt; She sits on a light wood display bench in a quiet boutique with one knee pulled up and the shoes on her feet, leaning back, looking at the camera. A plain cream wall behind her, one small mint neon sign that reads only "Sherbet Rush", two pairs of the shoes on the bench beside her. Nobody else is in the shot.
+
+In the subway walk-by her feet can be out of frame: the poster behind her does the selling.
+
+## 10. Mockups (empty, for placing finished ads)
+- **Subway poster:** A white-tiled New York subway platform wall with one empty poster frame, the frame faced straight on, no people. The frame is blank white.
+- **Bus shelter:** A New York City bus shelter on a sidewalk with one empty backlit ad panel, the panel faced straight on, no people. The panel is blank white.
+- **Billboard:** An empty billboard above a New York street at golden hour, the board faced straight on and completely blank white.
+- **Phone:** A hand holding an iPhone-style phone with rounded corners and a Dynamic Island cutout at the top, the screen completely blank white, soft cream background, warm light. No other people.
+- **Laptop:** A laptop with a completely blank white screen on a café table, a coffee cup beside it, warm window light.
+- **Wheat-pasted wall:** A weathered red brick wall on a New York City street with one large poster wheat-pasted flat onto it, the poster faced straight on, no people. The poster is blank white, with no other posters, stickers or graffiti on the wall.
+- **Boutique front window:** The front of a small New York City sneaker boutique seen from the sidewalk, with one large empty poster frame hanging inside the front window, the frame faced straight on, no people. The frame is blank white, and the shop sign above the window is blank.
+- **Magazine spread:** An open magazine lying flat on a light wood café table, seen from straight above, a coffee cup beside it, no people. Both pages are completely blank white.
+- **Subway car wrap:** A single silver New York City subway car stopped at a quiet station platform with its doors closed, seen straight on from the platform at eye level, the whole outer side of the car, windows and doors included, covered in one continuous blank white vinyl wrap from end to end, no people. The wrap is completely blank white.
+- **Store takeover:** The front of a small corner sneaker boutique on a New York City sidewalk, fully taken over for a sneaker launch, seen straight on from across the sidewalk. The facade is painted in wide soft coral and soft mint vertical stripes, a bright orange awning runs above the windows, three large empty poster frames fill the front windows, a wide blank white banner hangs across the top of the building, and one small mint neon sign in the door reads only "Sherbet Rush". No people. The poster frames and the banner are completely blank white.
+
+Mockups skip the shoe block, the model, the empty-space line and the main Avoid list. They use the mockup light and the mockup Avoid list. The subway car wrap and store takeover have curved or several blank surfaces: place each finished ad in Photoshop with a Warp or Perspective transform, then set the ad layer's blend mode to Multiply so the shadows sit on it.
+
+## 11. Light
+- **Studio backdrops:** warm, soft, diffused light with an even late-afternoon glow across a clean, evenly lit backdrop, with no cast shadows on the wall or floor, only a faint soft contact shadow right under the shoe.
+- **Outdoors:** golden hour, warm soft sunlight, gentle shadows, and rim light on the shoe's edges.
+- **The boutique:** a warm golden-hour glow filling the room, soft even light, and rim light on the shoe's edges.
+- **Subway:** warm, soft, even platform light with a gentle glow, no cold or greenish fluorescent tones.
+- **Mockups:** warm, soft natural light.
+- **Photo quality:** sharp, modern, high-end campaign photography. Crisp detail, no film effects.
+
+Testing showed that "long soft shadows", "side light" and "sun through the windows" gave diagonal window-light shadow bands across the backdrop and floor. Keep those phrases out of the light blocks.
+
+## 12. Formats and empty space
+| Format | Ratio | Use | Add to prompt |
+|---|---|---|---|
+| Subway poster | 3:4 | Print | |
+| Bus shelter | 2:3 | Print | |
+| Billboard | 21:9 (Gemini's widest; crop to 3:1 in layout) | Print | Keep the subject to one side of the frame. |
+| Magazine page | 4:5 | Print | |
+| Instagram feed | 4:5 | Digital | |
+| Instagram square | 1:1 | Digital | |
+| Instagram reel or story | 9:16 | Digital | Keep the subject away from the top and bottom of the frame. |
+| Website | 16:9 | Digital | Keep the subject to one side of the frame. |
+| Subway car wrap | 21:9 (Gemini's widest; extend the backdrop to a long 4:1 strip in layout) | Print | Keep the subject small and in the middle of the frame, with plain backdrop running out to both sides. |
+
+Every shoe and model prompt includes, right before the Avoid list: "Leave open space for a headline, and keep that space completely empty: no text, letters, buttons or logos." Headlines are added in layout. Mockups skip this line, because the finished ad goes into their blank frame or screen.
+
+## 13. Avoid (end of every shoe and model prompt)
+words, letters or logos on the shoe; made-up text anywhere; phones or earbuds; crowds; busy decor such as fruit decals, collages or stacked boxes; extra shoes beyond what was asked; floating, tipped-over or splayed shoes; older or generic Saucony designs; window-light shadows, shadow stripes or bands of light across the backdrop or floor; long cast shadows; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood; posed stock-photo smiles
+
+**Mockup Avoid (end of every mockup prompt):**
+made-up text anywhere; words, letters, logos or images in the blank frame, poster or page, or on the screen; extra people; busy decor; window-light shadows, shadow stripes or bands of light across the scene; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood
+
+## Prompt order
+**Shoe and model images: [Angle + background, or product moment, or model + scene + outfit] + [shoe] + [light] + [photo quality] + [format + empty space]. Avoid: [list].**
+
+**Mockups: [mockup] + [mockup light] + [photo quality] + [format]. Avoid: [mockup list].**
+
+## 14. Layout (not used in prompts)
+Everything added after generation: headlines, the logo, copy and web pages, including the style guide, the moodboard and the hero tool. The prompt builder doesn't use this section.
+
+**Fonts**
+- **Gravitas One:** headlines. One headline per layout.
+- **Cookie:** the slogan's voice and short script accents, two to five words, at least 1.5× body size.
+- **Prosto One:** subheads, labels, buttons, small stamps and tool interfaces.
+- **Inter:** body copy, specs and fine print, 14–16px, line height 1.5.
+
+**Type colors**
+- Headlines: midnight on cream, white or a sherbet background, or cream on midnight. Rush Orange is allowed for large headlines on cream or white.
+- Script accents: Rush Orange on cream or white, or mint on midnight. Large sizes only.
+- Never set type in mint, coral or volt on cream or white: the contrast is too low to read.
+- Mint and coral can decorate type (confetti, sprinkles, underlines), but the letters themselves stay midnight or orange on light grounds.
+
+**Logo**
+- The campaign logo is a geometric "S" that looks like it's in motion: flat, angled shapes like the real Saucony logo, sherbet-colored faces inspired by rainbow sherbet, and the shoe's stripe colors trailing along its edges. It sits above the Saucony wordmark and "The Original Running Brand". The S mark can be used alone.
+- Clear space: at least four times the width of the S's stripe band. Minimum size: 32px wide on screen, 0.5in in print.
+- Backgrounds: cream, white, soft coral or soft mint. On midnight, put the mark on a cream panel.
+- Don't put it on the shoe, recolor it, flip it, stretch it or ask the image generator to draw it. Add it in layout.
+- In the hero tool, confetti dots may rebuild the S from the logo's own colors as an animation, but the finished logo always appears unaltered in the corner.
+
+**Copy**
+- Campaign name: Endorphin Rush. Slogan: Sweet Speed. Big idea: Speed for everyone.
+- Product line: Saucony Endorphin Speed 6, now in New York City.
+- Button: Shop the Speed 6.
+- Short script lines for captions and stickers: sweet speed, speed for everyone, try me, pure endorphins, rush hour, mile 1, last lap.
+
+**Moodboard**
+- The board shows the shoe, her route, both outfits (the black set and a coral set card), pose references, the '80s mood and layout references. Pose-reference photos show other people or another shoe and are never attached to a prompt.
+
+**Store takeover**
+- Store takeover images show Sherbet Rush Boutique wearing the campaign: the Store takeover mockup for the outside, with finished ads placed in its window frames and banner, and the Pop-up display tower scene for the inside.
+
+**Web and exports**
+- Real product photos may show the real "saucony" wordmark. Generated images never do.
+- Every web page and export carries the line: "Student concept for ART 3041, not an official Saucony page."</pre>
+        </div>
+      </section>
+
+      <footer class="page-foot">Student concept for ART 3041, not an official Saucony page.</footer>
+
+    </main>
+  </div>
+
+  <script>
+    function openBlob(text, type) { return URL.createObjectURL(new Blob([text], { type: type })); }
+    document.getElementById('open-tool').addEventListener('click', function () {
+      window.open(openBlob(document.getElementById('tool').srcdoc, 'text/html'), '_blank');
+    });
+    document.getElementById('dl-md').addEventListener('click', function () {
+      var a = document.createElement('a');
+      a.href = openBlob(document.getElementById('md').textContent, 'text/markdown');
+      a.download = 'brand-skills.md';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  </script>
+</body>
+</html>

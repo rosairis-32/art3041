@@ -1,0 +1,118 @@
+/* VOICE: a launch page for a sneaker, written like a fashion house's campaign one-pager (Nike×SKIMS, Stella×Koons, Reebok×Karol G)
+   IDEA: the city as the shop window: posters, phones and storefronts carrying one sherbet campaign
+   PICTURE: the real campaign assets, full-bleed, plus a live confetti S hero
+   COLOUR and TYPE: brand-skills.md §2 and §14. Cream, midnight, Rush Orange, mint, coral. Gravitas One, Cookie, Prosto One, Inter
+   LAYOUT: announcement marquee, centered nav, full-bleed bands that alternate cream / colour / midnight, editorial splits */
+@font-face{font-family:'Gravitas One';src:url(fonts/GravitasOne.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Prosto One';src:url(fonts/ProstoOne.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Cookie';src:url(fonts/Cookie.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Inter';src:url(fonts/Inter.woff) format('woff');font-weight:400;font-display:swap}
+:root{color-scheme:light;--cream:#F1ECE0;--white:#fff;--ink:#121212;--or:#EC5A24;--mint:#6FD6B4;--coral:#E08475;--mute:#5b564d;--line:#ddd5c4;--soft:#f7f3ea;
+--h:'Gravitas One',Georgia,serif;--s:'Cookie',cursive;--p:'Prosto One',system-ui,sans-serif;--b:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+.script{font-family:var(--s);color:var(--or);line-height:1}
+.lab{font:400 13px/1.3 var(--p);letter-spacing:.04em}
+.mute{color:var(--mute)}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.center{text-align:center}
+.narrow{max-width:680px;margin-inline:auto}
+
+/* announcement bar (Nike / Stella) */
+.ann{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;font:400 13px/1 var(--p);padding:10px 0}
+.ann div{display:inline-block;padding-left:100%;animation:tick 32s linear infinite}
+.ann span{margin:0 28px}.ann b{color:var(--mint);font-weight:400}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(241,236,224,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1400px;margin:0 auto;padding:10px max(3vw,16px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px}
+.brand b{font:400 19px/1 var(--h)}
+.brand i{font:normal 22px/1 var(--s);color:var(--or)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;font:400 14px/1 var(--p)}
+.links a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.on{border-color:var(--or)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:400 15px/1 var(--p);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer}
+.btn:hover{background:var(--or);border-color:var(--or);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.btn.light{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.light:hover{background:var(--mint);border-color:var(--mint)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* section headers */
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(22px,3vw,40px)}
+.sh h2{font-size:clamp(32px,4.4vw,52px)}
+.sh .script{font-size:clamp(30px,3.4vw,42px);display:block;margin-top:6px}
+.sh p{max-width:520px;color:#2d2b27}
+.kick{font:400 13px/1.3 var(--p);display:inline-block;margin-bottom:12px;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--cream)}
+.dark{background:var(--ink);color:var(--cream)}
+.dark .sh p,.dark .mute{color:#c9c2b4}
+.dark .script{color:var(--mint)}
+.dark .kick{background:var(--mint);color:var(--ink)}
+.mintbg{background:var(--mint)}.coralbg{background:var(--coral)}.whitebg{background:#fff}
+.mintbg .script,.coralbg .script{color:var(--ink)}
+
+/* stripes from the midsole */
+.stripes{height:12px;background:linear-gradient(var(--or) 0 34%,var(--mint) 34% 67%,var(--ink) 67%)}
+
+/* statement interlude (Reebok / Stella) */
+.statement h2{font-size:clamp(34px,5.2vw,64px)}
+.statement .script{font-size:clamp(34px,4vw,52px);margin:8px 0 18px;display:block}
+.statement p{font-size:17px;color:#2d2b27}
+
+/* editorial split */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.split>*{min-height:100%}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* tiles (Nike 2-up) */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;overflow:hidden;border-radius:4px;background:#ddd;cursor:zoom-in;margin:0}
+.tile img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.03)}
+.tile figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.tile figcaption b{font:400 15px/1.25 var(--p);display:block}
+.tile figcaption small{font-size:13px;opacity:.9}
+.pill{background:#fff;color:var(--ink);font:400 13px/1 var(--p);padding:9px 14px;border-radius:999px;text-shadow:none;white-space:nowrap}
+@media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(18,18,18,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px;flex-direction:column;gap:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lb p{color:var(--cream);font:400 14px/1.3 var(--p);text-align:center}
+.lb button{position:absolute;top:12px;right:16px;background:none;border:1.5px solid rgba(241,236,224,.4);color:var(--cream);border-radius:999px;min-height:40px;padding:0 16px;font:400 14px var(--p);cursor:pointer}
+[data-zoom]{cursor:zoom-in}
+
+/* footer */
+footer.foot{background:var(--ink);color:var(--cream);padding:56px max(5vw,16px) 28px}
+.foot .grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+.foot h4{font:400 14px/1.2 var(--p);margin:0 0 12px;color:var(--mint)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.foot a{text-decoration:none;color:#ddd6c9}.foot a:hover{color:#fff}
+.foot .big{font:400 clamp(26px,3vw,36px)/1.05 var(--h)}
+.foot .big+.script{color:var(--mint);font-size:34px;margin-top:4px}
+.foot .legal{max-width:1240px;margin:40px auto 0;padding-top:18px;border-top:1px solid #34312c;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#b9b2a4}
+@media(max-width:820px){.foot .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .grid>div:first-child{grid-column:1/-1}}
+
+/* scroller (Nike "Meet the collections") */
+.scroller{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:thin}
+.scroller>*{scroll-snap-align:start;flex:none}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font:400 18px/1 var(--p);cursor:pointer}
+.arrows button:hover{background:var(--or);border-color:var(--or);color:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.brand i{display:none}.links{gap:2px 14px;font-size:13px}}

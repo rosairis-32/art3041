@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosa I. Paula — Creative Director Pt. 5: Digital Ads</title>
+<meta name="description" content="Endorphin Rush, a student campaign concept for the Saucony Endorphin Speed 6 in New York City: digital ads, reels, brand system and tools.">
+<link rel="icon" type="image/png" href="img/saucony-sherbet-mark-transparent.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* hero */
+.hero{background:var(--mint);position:relative;overflow:hidden}
+.hero .in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,760px);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero h1{font-size:clamp(44px,6.2vw,92px);line-height:.98}
+.hero .script{font-size:clamp(44px,5.6vw,76px);color:var(--ink);margin:6px 0 18px}
+.hero p.lede{font-size:17px;max-width:440px;margin-bottom:24px}
+.hero .meta{font:400 13px/1.3 var(--p);margin-bottom:18px}
+.stage{position:relative;aspect-ratio:1/1;max-height:640px;width:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.stage .shoe{position:absolute;width:62%;right:0;bottom:4%;pointer-events:none;filter:drop-shadow(0 22px 22px rgba(18,18,18,.22));opacity:0;transform:translateY(40px) rotate(-4deg);transition:opacity .9s .9s,transform 1.2s .9s cubic-bezier(.2,1.4,.4,1)}
+.stage.ready .shoe{opacity:1;transform:none}
+.stage .hint{position:absolute;right:0;top:0;font:400 12px/1 var(--p);background:var(--cream);padding:7px 11px;border-radius:999px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.stage{max-width:520px;margin:10px auto 0}}
+
+/* deliverables strip */
+.deliv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.deliv a{padding:18px 14px;text-decoration:none;border-right:1px solid var(--line);display:grid;gap:4px}
+.deliv a:last-child{border-right:0}
+.deliv a:hover{background:var(--soft)}
+.deliv b{font:400 15px/1.2 var(--p)}
+.deliv small{font-size:13px;color:var(--mute)}
+@media(max-width:1000px){.deliv{grid-template-columns:repeat(4,minmax(0,1fr))}.deliv a{border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.deliv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* product feature (Reebok split) */
+.prod{background:var(--coral);display:grid;place-items:center;padding:clamp(28px,5vw,64px);position:relative}
+.prod img{width:min(100%,620px);filter:drop-shadow(0 26px 24px rgba(18,18,18,.25));transition:transform .5s}
+.prod:hover img{transform:rotate(-3deg) translateY(-6px)}
+.prodtxt{background:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.prodtxt h2{font-size:clamp(32px,3.8vw,48px)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:12px 10px 12px 0}
+.specs b{display:block;font:400 22px/1.1 var(--h)}
+.parts{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.parts li{display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+
+/* phones */
+.phone{width:262px;aspect-ratio:9/19.5;border-radius:46px;background:#141414;padding:9px;box-shadow:0 30px 50px -20px rgba(18,18,18,.45),inset 0 0 0 2px #3a3a3a;position:relative}
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#000;display:flex;flex-direction:column;color:#fff;font-size:12px}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:82px;height:24px;border-radius:20px;background:#000;z-index:5}
+.sbar{height:42px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 24px 0;font:600 12px/1 system-ui,sans-serif}
+.screen.light{background:#fff;color:#111}
+.ig-h{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.ig-h img{width:26px;height:26px;border-radius:50%;background:var(--cream);padding:2px;border:1.5px solid var(--or)}
+.ig-h b{font:600 12px/1.1 system-ui,sans-serif}.ig-h small{display:block;font-size:10px;color:#666}
+.ig-a{display:flex;gap:12px;padding:8px 10px 4px;font-size:16px}
+.ig-a span:last-child{margin-left:auto}
+.ig-c{padding:0 10px;font-size:11px;line-height:1.4}
+.ig-c b{font-weight:600}
+.ig-cta{margin:6px 10px;background:var(--or);color:var(--ink);font:400 11px/1 var(--p);padding:8px 10px;border-radius:6px;display:flex;justify-content:space-between}
+.prog{position:absolute;top:46px;left:12px;right:12px;display:flex;gap:3px;z-index:4}
+.prog i{flex:1;height:2px;background:rgba(255,255,255,.4);border-radius:2px;overflow:hidden}
+.prog i:first-child::after{content:"";display:block;height:100%;width:60%;background:#fff}
+.story-h{position:absolute;top:54px;left:12px;display:flex;align-items:center;gap:6px;z-index:4;font:600 11px system-ui;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.story-h img{width:22px;height:22px;border-radius:50%;background:var(--cream);padding:2px}
+.media{flex:1;display:flex;align-items:center;justify-content:center;background:#000}
+.media img,.media video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.reply{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 6px}
+.reply span{flex:1;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:7px 12px;font-size:11px;color:#ddd}
+.reelside{position:absolute;right:10px;bottom:90px;display:grid;gap:14px;font-size:17px;text-align:center;z-index:4;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.adcard{display:grid;gap:14px;justify-items:center;width:262px}
+.adcard .cap{text-align:center}
+.adcard .cap b{font:400 15px/1.25 var(--p);display:block}
+.adcard .cap small{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font:400 12px/1 var(--p);padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--cream);margin-bottom:6px}
+.tag.anim{background:var(--or);color:var(--ink)}
+
+/* reels band */
+.reels{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.reels .phone{width:min(300px,42vw)}
+.reels .notes{display:grid;gap:22px}
+.reels .notes div{border-top:1px solid #34312c;padding-top:14px}
+.reels .notes h3{font-size:24px;margin-bottom:6px}
+.play{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(18,18,18,.65);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;font:400 12px var(--p);padding:8px 14px;cursor:pointer}
+@media(max-width:900px){.reels{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center}.reels .notes{grid-column:1/-1}.reels .phone{width:min(260px,42vw)}}
+
+/* big type over image (Reebok "Classic icons") */
+.takeover{position:relative;overflow:hidden;background:var(--ink)}
+.takeover img{width:100%;height:clamp(420px,62vw,820px);object-fit:cover}
+.takeover .word{position:absolute;left:0;right:0;bottom:-0.1em;text-align:center;font:400 clamp(44px,9vw,150px)/1 var(--h);color:rgba(241,236,224,.94);mix-blend-mode:normal;text-shadow:0 10px 40px rgba(18,18,18,.25);pointer-events:none;white-space:nowrap}
+.takeover .card{position:absolute;left:max(5vw,16px);top:clamp(16px,4vw,48px);background:var(--cream);padding:22px 24px;max-width:380px;border-radius:4px}
+.takeover .card h3{font-size:26px;margin-bottom:8px}
+@media(max-width:700px){.takeover .card{position:static;max-width:none;border-radius:0}}
+
+/* brand system */
+.bs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px}
+.box h3{font:400 15px/1.2 var(--p);margin-bottom:14px}
+.logo-main{grid-column:span 5;display:grid;place-items:center;background:var(--cream)}
+.logo-main img{width:min(100%,360px)}
+.marks{grid-column:span 7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start}
+.marks h3{grid-column:1/-1}
+.marks figure{margin:0}
+.marks div{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px}
+.marks div img{width:66%}
+.marks figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.marks p{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.pal{grid-column:span 6}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw button{border:1px solid var(--line);border-radius:4px;background:#fff;padding:0;text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.sw button i{display:block;height:64px}
+.sw button span{display:block;padding:8px 10px;font-size:13px}
+.sw button b{font:400 13px var(--p);display:block}
+.sw.shoe button i{height:28px}
+.type{grid-column:span 6;display:grid;gap:12px}
+.type .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.type .row small{font-size:13px;color:var(--mute)}
+.mood{grid-column:1/-1;padding:0;overflow:hidden}
+.mood img{width:100%}
+.mood p{padding:12px 18px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.bs>*{grid-column:1/-1!important}.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tool .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--ink);color:var(--cream);border-bottom:6px solid var(--or)}
+.tool .bar h3{font-size:22px}
+.tool .bar .script{color:var(--mint);font-size:26px}
+.tool iframe{display:block;width:100%;height:min(860px,92vh);border:0;background:var(--cream)}
+.pb{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0}
+.pb .ctl{padding:20px;border-right:1px solid var(--line);display:grid;gap:14px;align-content:start;background:var(--soft)}
+.pb .ctl h4{font:400 13px/1.2 var(--p);margin:4px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:400 13px/1 var(--p);min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pb .out{padding:22px;display:grid;gap:14px;align-content:start}
+.pb .out h4{font:400 20px/1.2 var(--p);margin:0}
+#prompt{font-size:16px;line-height:1.75;margin:0}
+#prompt span{border-bottom:3px solid transparent}
+.k-shot{border-color:var(--mint)!important}.k-model{border-color:var(--coral)!important}.k-shoe{border-color:var(--or)!important}.k-light{border-color:var(--ink)!important}.k-end{border-color:var(--line)!important}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.checks{background:var(--soft);border-radius:8px;padding:12px 16px;font-size:14px;margin:0;list-style:none;display:grid;gap:6px}
+.checks li::before{content:"● ";color:var(--mint)}
+@media(max-width:860px){.pb{grid-template-columns:minmax(0,1fr)}.pb .ctl{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lessons div{background:#1d1c1a;border-radius:6px;padding:20px}
+.lessons b{display:block;font:400 15px/1.3 var(--p);color:var(--mint);margin-bottom:6px}
+.lessons p{font-size:15px;color:#d8d1c3}
+@media(max-width:900px){.lessons{grid-template-columns:minmax(0,1fr)}}
+
+/* web banners (B1–B3): live HTML5 ads built from the brand assets, shown on a browser mockup */
+.browser{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(18,18,18,.35)}
+.browser .chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.browser .chrome i{width:11px;height:11px;border-radius:50%;background:#d9d2c3;flex:none}
+.browser .chrome span{flex:1;margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser .pg{padding:clamp(14px,3vw,28px);display:grid;gap:22px}
+.browser .row{display:grid;grid-template-columns:minmax(0,1fr) 300px 160px;gap:22px;align-items:start}
+.fake{display:grid;gap:10px}.fake b{font:600 22px/1.2 Georgia,serif;color:#c9c1b1}.fake i{display:block;height:10px;border-radius:5px;background:#eee8dc}.fake i:nth-child(3n){width:82%}.fake i:nth-child(4n){width:64%}
+@media(max-width:900px){.browser .row{grid-template-columns:minmax(0,1fr) 160px}.browser .fake{grid-column:1/-1}}
+@media(max-width:520px){.browser .row{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.bwrap{display:grid;gap:6px;justify-items:center}
+.bwrap small{font:400 12px var(--p);color:var(--mute)}
+.bnr{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);container-type:inline-size;text-decoration:none;display:block;border:1px solid var(--line)}
+.bnr .hl{font-family:var(--h,"Gravitas One"),Georgia,serif;line-height:1;color:var(--ink)}
+.bnr .sc{font-family:var(--s,Cookie),cursive;color:var(--or);line-height:.9}
+.bnr .go{font-family:var(--p,"Prosto One"),sans-serif;background:var(--or);color:var(--ink);border-radius:999px;white-space:nowrap;display:inline-block}
+.bnr .mk{position:absolute;right:0;bottom:0}
+.bnr .shoe{position:absolute;filter:drop-shadow(0 8px 8px rgba(18,18,18,.2))}
+.bnr .st{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--or) 0 34%,var(--mint) 34% 67%,var(--ink) 67%)}
+/* B1 leaderboard 728×90 */
+.b1{width:min(728px,100%);aspect-ratio:728/90}
+.b1 .shoe{left:2.5cqw;top:4%;height:92%;animation:bIn 6s infinite}
+.b1 .txt{position:absolute;left:17.5cqw;top:50%;transform:translateY(-50%);display:flex;align-items:baseline;gap:1.5cqw}
+.b1 .hl{font-size:2.9cqw}.b1 .sc{font-size:3.6cqw;animation:bFade 6s infinite}
+.b1 .go{position:absolute;right:10cqw;top:50%;transform:translateY(-50%);font-size:1.45cqw;padding:.9cqw 1.6cqw;animation:bPop 6s infinite}
+.b1 .mk{width:max(32px,6cqw);right:2.5cqw;bottom:auto;top:50%;transform:translateY(-50%)}
+.b1 .st{height:4px}
+/* B2 medium rectangle 300×250 */
+.b2{width:300px;aspect-ratio:300/250}
+.b2 .top{position:absolute;inset:0 0 56% 0;background:var(--mint)}
+.b2 .shoe{left:21cqw;top:2%;width:58cqw;animation:bIn 6s infinite}
+.b2 .txt{position:absolute;left:6cqw;right:6cqw;top:48%;display:grid;gap:1cqw}
+.b2 .hl{font-size:6.6cqw}.b2 .sc{font-size:8.6cqw;animation:bFade 6s infinite}
+.b2 .go{position:absolute;left:6cqw;bottom:5cqw;font-size:3.6cqw;padding:2cqw 3.6cqw;animation:bPop 6s infinite}
+.b2 .mk{width:max(32px,12cqw);right:4cqw;bottom:4cqw}
+.b2 .st{height:4px}
+/* B3 wide skyscraper 160×600 */
+.b3{width:160px;aspect-ratio:160/600}
+.b3 .top{position:absolute;inset:0 0 62% 0;background:var(--coral)}
+.b3 .shoe{left:6cqw;top:9%;width:88cqw;animation:bIn 6s infinite}
+.b3 .txt{position:absolute;left:8cqw;right:8cqw;top:42%;display:grid;gap:4cqw}
+.b3 .hl{font-size:13cqw}.b3 .pl{font:400 7.5cqw/1.35 var(--p,"Prosto One"),sans-serif;margin-top:4cqw}.b3 .sc{font-size:19cqw;animation:bFade 6s infinite}
+.b3 .go{position:absolute;left:8cqw;right:8cqw;bottom:34cqw;text-align:center;font-size:6.6cqw;padding:4cqw 0;animation:bPop 6s infinite}
+.b3 .mk{width:max(32px,24cqw);left:50%;right:auto;transform:translateX(-50%);bottom:8cqw}
+.b3 .st{height:4px}
+@keyframes bIn{0%{transform:translateX(-30%);opacity:0}12%,88%{transform:none;opacity:1}100%{transform:translateX(8%);opacity:0}}
+@keyframes bFade{0%,18%{opacity:0;transform:translateY(20%)}30%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes bPop{0%,18%{transform:scale(.6);opacity:0}26%{transform:scale(1.08);opacity:1}32%,92%{transform:scale(1);opacity:1}100%{opacity:0}}
+.b1 .go{animation-name:bPop1}@keyframes bPop1{0%,18%{transform:translateY(-50%) scale(.6);opacity:0}26%{transform:translateY(-50%) scale(1.08);opacity:1}32%,92%{transform:translateY(-50%) scale(1);opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.bnr *{animation:none!important}}
+
+/* print CTA */
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--cream)}
+.cta img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.cta .t{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--or)}
+.cta h2{font-size:clamp(34px,4.4vw,56px)}
+.cta .script{color:var(--ink);font-size:38px}
+@media(max-width:820px){.cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="ann" aria-label="Announcements"><div>
+<span>Saucony Endorphin Speed 6 · <b>now in New York City</b></span><span>Sweet Speed.</span><span>Pop-up at <b>Sherbet Rush Boutique</b></span><span>Speed for everyone.</span><span>Saucony Endorphin Speed 6 · <b>now in New York City</b></span><span>Sweet Speed.</span>
+</div></div>
+
+<nav class="top" aria-label="Main"><div class="in">
+  <a class="brand" href="#top"><img src="img/saucony-sherbet-mark-transparent.png" alt=""><b>Endorphin Rush</b><i>Sweet Speed.</i></a>
+  <div class="links">
+    <a href="#speed6">The shoe</a><a href="#digital">Digital ads</a><a href="#reels">Reels</a><a href="#banners">Banners</a><a href="#boutique">Takeover</a><a href="#brand">Brand</a><a href="#tools">Tools</a><a href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR" target="_top">Print campaign →</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <div>
+      <div class="meta">Creative Director Pt. 5: Digital Ads · Saucony Endorphin Speed 6, now in New York City</div>
+      <h1>Endorphin<br>Rush.</h1>
+      <div class="script">Sweet Speed.</div>
+      <p class="lede">Saucony's tempo-day racer, now priced for every runner in the city. An '80s street mood in soft sherbet colors, shot like a modern fashion campaign, from the subway to the Sherbet Rush Boutique pop-up.</p>
+      <div class="btns"><a class="btn" href="#digital">See the digital ads</a><a class="btn ghost" href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR" target="_top">Print campaign</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="dots" role="img" aria-label="Animated hero: sherbet confetti builds the Saucony S mark, then the Endorphin Speed 6 drops in. Click to burst the confetti."></canvas>
+      <img class="shoe" src="img/saucony9-transparent.png" alt="">
+      <span class="hint">Move your mouse · click or tap to burst</span>
+    </div>
+  </div>
+  <div class="stripes"></div>
+</header>
+
+<div class="deliv" aria-label="Deliverables on this site">
+  <a href="#brand"><b>Style guide</b><small>Palette, type, moodboard</small></a>
+  <a href="#brand"><b>Logo</b><small>Sherbet ribbon S</small></a>
+  <a href="#top"><b>Dynamic hero</b><small>Live confetti S</small></a>
+  <a href="#prompts"><b>Prompt builder</b><small>From brand-skills.md</small></a>
+  <a href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR" target="_top"><b>5 print ads</b><small>Mocked up in NYC</small></a>
+  <a href="#digital"><b>Digital ads</b><small>2 reels, 6 static, 3 banners</small></a>
+  <a href="#experiment"><b>Experimental tool</b><small>Sprinkle Hero Machine</small></a>
+</div>
+
+<section class="band center statement">
+  <div class="narrow">
+    <span class="kick">The big idea</span>
+    <h2>Speed for everyone.</h2>
+    <span class="script">no velvet rope</span>
+    <p>The Endorphin Speed has always been a shoe for fast people. This launch makes it a shoe for New York: affordable, welcoming, and seen where the whole city sees things. One Afro-Latina runner crosses town in the shoes, past our posters on the subway platform, on the Shuttle and on the street, and ends at the pop-up inside Sherbet Rush Boutique. The sneaker is the star; she just shows you the way.</p>
+  </div>
+</section>
+
+<section class="split" id="speed6">
+  <div class="prod"><img src="img/saucony9-transparent.png" alt="Saucony Endorphin Speed 6: white mesh upper, iridescent side stripes, volt accents, mint, hot pink and navy midsole stripe, orange outsole"></div>
+  <div class="prodtxt">
+    <span class="lab mute">New · Endorphin Speed 6</span>
+    <h2>Built for your faster days.</h2>
+    <p>Lighter PWRRUN PBX foam and a reshaped nylon plate give you more push, and now it's priced for every runner in the city.</p>
+    <div class="specs"><div><b>6.9 oz</b><small class="mute">Weight (women's)</small></div><div><b>8 mm</b><small class="mute">Offset</small></div><div><b>Neutral</b><small class="mute">Support</small></div></div>
+    <ul class="parts">
+      <li><span class="dot" style="background:#fff"></span>White engineered mesh upper, iridescent pink and silver stripes</li>
+      <li><span class="dot" style="background:#9BEF5E"></span>Neon volt at the heel and laces</li>
+      <li><span class="dot" style="background:linear-gradient(90deg,#6FD6B4 33%,#E2539B 33% 66%,#252A4A 66%)"></span>Rocker midsole with a mint, hot pink and navy swoosh</li>
+      <li><span class="dot" style="background:#EC5A24"></span>Bright orange outsole</li>
+    </ul>
+    <div class="btns"><a class="btn" href="#digital">Shop the Speed 6</a></div>
+  </div>
+</section>
+
+<section class="band" id="digital">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="kick">Digital campaign</span><h2>On every phone in the five boroughs.</h2><span class="script">mile 1 starts here</span></div>
+      <div style="display:grid;gap:14px;justify-items:start">
+        <p>Two animated reels and five static ads, each shown on an iPhone frame with rounded corners and the Dynamic Island cut out, the way people will meet them in the feed and in stories. The phones scroll on their own; hover or tap to stop them. Further down: a sixth static ad on a digital billboard and three animated web banners.</p>
+        <div class="arrows" data-scroll="phones"><button class="prev" aria-label="Previous ad">←</button><button class="next" aria-label="Next ad">→</button></div>
+      </div>
+    </div>
+    <div class="scroller" id="phones" aria-label="Digital ads, scroll sideways"></div>
+  </div>
+</section>
+
+<section class="band dark" id="reels">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">Animated · 9:16</span><h2>Two reels, two moods.</h2><span class="script">pure endorphins</span></div>
+    <p>Made from the same campaign stills: headlines set in Gravitas One, confetti in the logo's own colors, and the S mark landing last. Claude animated both reels from a prompt I wrote with Gemini. Tap a phone to pause.</p></div>
+    <div class="reels">
+      <div class="phone"><div class="island"></div><div class="screen"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="media"><video src="media/R1-endorphin-rush-reel.mp4" poster="img/R1-endorphin-rush-reel-poster.jpg" muted loop playsinline autoplay aria-label="Reel 1, Endorphin Rush"></video></div><div class="reelside"><span>♡</span><span>◯</span><span>➤</span></div><button class="play" type="button">Pause</button><div class="reply"><span>Reels · saucony</span></div></div></div>
+      <div class="phone"><div class="island"></div><div class="screen"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="media"><video src="media/R2-rush-hour-reel.mp4" poster="img/R2-rush-hour-reel-poster.jpg" muted loop playsinline autoplay aria-label="Reel 2, Rush Hour"></video></div><div class="reelside"><span>♡</span><span>◯</span><span>➤</span></div><button class="play" type="button">Pause</button><div class="reply"><span>Reels · saucony</span></div></div></div>
+      <div class="notes">
+        <div><span class="lab mute">R1 · 7 seconds</span><h3>Endorphin Rush</h3><p class="mute">The side-profile shoe on mint. The headline types in, "Sweet Speed." lands in script, confetti bursts, and the Shop the Speed 6 button pops up before the S mark settles in the corner.</p></div>
+        <div><span class="lab mute">R2 · 10.5 seconds</span><h3>Rush Hour</h3><p class="mute">A day in four cuts: held by the laces on a crosswalk, the pair from above, the side profile, a fade to cream. Each cut carries one short line (Rush hour. Mile 1. Last lap.) before the full lockup closes it out.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offphone" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">In the wild</span><h2>Phones, laptops, the skyline.</h2></div><p>The digital ads placed in AI-generated mockups. Each blank screen was generated empty, then the finished ad was set in with a perspective transform.</p></div>
+    <div class="tiles" id="dtiles"></div>
+  </div>
+</section>
+
+<section class="band" id="banners" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">Web banners · animated</span><h2>Around the news you already read.</h2><span class="script">mile 1</span></div><p>Three standard display sizes built as live HTML5 ads from the real product photo, the S mark and the brand fonts, so the type stays sharp at any size and nothing is spelled by an image generator. Shown on a made-up news site. Each loops every six seconds.</p></div>
+    <div class="browser" aria-label="Browser mockup with three web banners">
+      <div class="chrome"><i></i><i></i><i></i><span>fiveboroughs-weekend.example/running</span></div>
+      <div class="pg">
+        <div class="bwrap">
+          <a class="bnr b1" href="#speed6" aria-label="Banner B1: Endorphin Rush. Sweet Speed. Shop the Speed 6">
+            <img class="shoe" src="img/saucony9-transparent.png" alt="">
+            <div class="txt"><span class="hl">Endorphin Rush.</span><span class="sc">Sweet Speed.</span></div>
+            <span class="go">Shop the Speed 6</span>
+            <img class="mk" src="img/saucony-sherbet-mark-transparent.png" alt="">
+            <span class="st"></span>
+          </a>
+          <small>B1 · Leaderboard · 728 × 90</small>
+        </div>
+        <div class="row">
+          <div class="fake" aria-hidden="true"><b>Five routes for your first tempo run</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bwrap">
+            <a class="bnr b2" href="#speed6" aria-label="Banner B2: Speed for everyone. Try me. Shop the Speed 6">
+              <div class="top"></div>
+              <img class="shoe" src="img/saucony9-transparent.png" alt="">
+              <div class="txt"><span class="hl">Speed for everyone.</span><span class="sc">try me</span></div>
+              <span class="go">Shop the Speed 6</span>
+              <img class="mk" src="img/saucony-sherbet-mark-transparent.png" alt="">
+              <span class="st"></span>
+            </a>
+            <small>B2 · Medium rectangle · 300 × 250</small>
+          </div>
+          <div class="bwrap">
+            <a class="bnr b3" href="#speed6" aria-label="Banner B3: Built for rush hour. Pure endorphins. Shop the Speed 6">
+              <div class="top"></div>
+              <img class="shoe" src="img/saucony9-transparent.png" alt="">
+              <div class="txt"><span class="hl">Built for rush hour.</span><span class="sc">pure endorphins</span><span class="pl">Saucony Endorphin Speed 6, now in New York City.</span></div>
+              <span class="go">Shop the Speed 6</span>
+              <img class="mk" src="img/saucony-sherbet-mark-transparent.png" alt="">
+              <span class="st"></span>
+            </a>
+            <small>B3 · Skyscraper · 160 × 600</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="takeover" id="boutique">
+  <img src="img/store-takeover-sherbet-rush.jpg" alt="Sherbet Rush Boutique taken over by the campaign: coral and mint striped facade, orange awning, Endorphin Rush banner, three window posters" data-zoom data-cap="Store takeover · Sherbet Rush Boutique">
+  <div class="card"><span class="lab mute">Where the trip ends</span><h3>Sherbet Rush Boutique</h3><p>The campaign's pop-up takes over a corner sneaker shop inside and out: striped facade, orange awning, the Endorphin Rush banner and three campaign posters in the windows.</p><div class="btns" style="margin-top:14px"><a class="btn" href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR#takeovers" target="_top">See all takeovers</a></div></div>
+  <div class="word" aria-hidden="true">Sweet Speed</div>
+</section>
+
+<section class="band" id="brand">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">Style guide</span><h2>The brand system.</h2><span class="script">sherbet, folded</span></div><p>Every asset was built from one source file, brand-skills.md. The logo, palette and fonts below are the layout rules; the moodboard is where the direction started.</p></div>
+    <div class="bs">
+      <div class="box logo-main"><img src="img/saucony-sherbet-primary.png" alt="Primary logo: a folded sherbet-striped S above the Saucony wordmark and The Original Running Brand"></div>
+      <div class="box marks">
+        <h3>The S mark, on its four grounds</h3>
+        <figure><div style="background:var(--cream)"><img src="img/saucony-sherbet-mark-transparent.png" alt="S mark on cream"></div><figcaption>Cream</figcaption></figure>
+        <figure><div style="background:#fff"><img src="img/saucony-sherbet-mark-transparent.png" alt="S mark on white"></div><figcaption>White</figcaption></figure>
+        <figure><div style="background:var(--coral)"><img src="img/saucony-sherbet-mark-transparent.png" alt="S mark on coral"></div><figcaption>Soft coral</figcaption></figure>
+        <figure><div style="background:var(--mint)"><img src="img/saucony-sherbet-mark-transparent.png" alt="S mark on mint"></div><figcaption>Soft mint</figcaption></figure>
+        <p>A Saucony S folded like a ribbon of sherbet, its edges striped in the midsole colors. Never drawn by the image generator: always placed in layout, never recolored, flipped or put on the shoe. Minimum 32px on screen, 0.5in in print.</p>
+      </div>
+      <div class="box pal"><h3>Palette · click a swatch to copy</h3><div class="sw" id="sw"></div><h3 style="margin-top:16px">On the shoe only</h3><div class="sw shoe" id="sw2"></div></div>
+      <div class="box type"><h3>Type</h3>
+        <div class="row"><small>Headlines<br>Gravitas One</small><span style="font:400 34px/1 var(--h)">Endorphin Rush.</span></div>
+        <div class="row"><small>Script<br>Cookie</small><span class="script" style="font-size:42px">Sweet Speed.</span></div>
+        <div class="row"><small>Labels<br>Prosto One</small><span style="font:400 20px/1.2 var(--p)">Saucony Endorphin Speed 6 · Now in NYC</span></div>
+        <div class="row"><small>Body<br>Inter</small><span>Body copy, specs and fine print at 14–16px, line height 1.5.</span></div>
+      </div>
+      <figure class="box mood" style="margin:0"><img src="img/moodboard-full.jpg" alt="Endorphin Rush moodboard: logo, brief, fonts, the shoe, her route across NYC, the black set, the coral set, pose references, '80s mood, layout references and the palette" data-zoom><p>The moodboard: the shoe, her route (subway, crosswalk, bus stop, boutique), the black and coral sets, pose references, the '80s mood and layout references. Click to enlarge.</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band whitebg" id="tools">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">The tools</span><h2>Directing the machine.</h2><span class="script">AI is the worker</span></div><p>I didn't touch the shoe in Photoshop. Every image came from Gemini, steered by the prompt builder I built from brand-skills.md. The hero machine started as a tool I remixed on Brik (brik.space): Gemini built the first version and Claude refined it. The reels were animated by Claude.</p></div>
+
+    <div class="tool" id="prompts">
+      <div class="bar"><div><h3>Prompt builder</h3><span class="script">every prompt, on brand</span></div><span class="lab">Built from brand-skills.md · blocks copied word for word</span></div>
+      <div class="pb">
+        <div class="ctl" id="ctl"></div>
+        <div class="out">
+          <h4 id="pname">Shot</h4>
+          <p id="prompt"></p>
+          <div class="legend"><span><i style="background:var(--mint)"></i>Angle, scene, background</span><span><i style="background:var(--coral)"></i>Model and outfit</span><span><i style="background:var(--or)"></i>Shoe</span><span><i style="background:var(--ink)"></i>Light and quality</span><span><i style="background:var(--line)"></i>Format, empty space, Avoid</span></div>
+          <ul class="checks" id="checks"></ul>
+          <div class="btns"><button class="btn" id="copy" type="button">Copy prompt</button><span class="lab mute" id="copied" role="status" style="align-self:center"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool" id="experiment" style="margin-top:28px">
+      <div class="bar"><div><h3>Experimental tool: Sprinkle Hero Machine</h3><span class="script">an ice-cream counter for heroes</span></div><a class="btn light" href="herotool.html" target="_blank" rel="noopener">Open full screen</a></div>
+      <p style="padding:16px 18px 0;max-width:820px">Confetti sprinkles rebuild the S mark and the headline, then Polaroid sneakers drop into a stack. Swap the photos, the headline, the dot size and the burst, then export a PNG, a looping video or a ready-to-paste HTML hero. The same confetti-S idea runs in the hero at the top of this page and in both reels. Remixed on Brik, built with Gemini, refined with Claude. Try it below.</p>
+      <iframe src="herotool.html" title="Sprinkle Hero Machine, the experimental hero generator" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="sh"><div><span class="kick">What testing taught me</span><h2>How the direction tightened.</h2></div><p>The campaign started as "Sherbet Rush" and became Endorphin Rush through rounds of Gemini tests. Each rule in brand-skills.md came from an output that missed.</p></div>
+    <div class="lessons">
+      <div><b>Film grain read as cheap</b><p>The '80s now lives in styling, color and setting. Photography is sharp and modern.</p></div>
+      <div><b>Pastel on pastel disappeared</b><p>Pastel outfits melted into pastel backdrops, so her main look went all black.</p></div>
+      <div><b>Gemini can't spell</b><p>"ENDORPHN", "ENDORPHIN SWEED". Posters are generated blank, headlines set in layout, and neon may only say Sherbet Rush, Sweet Speed or Try Me.</p></div>
+      <div><b>Text alone drew an old Saucony</b><p>The real product photos are attached to every shoe prompt.</p></div>
+      <div><b>Floating shoes bent out of shape</b><p>The shoe always sits flat and level, outer side to camera, never on a macro lens.</p></div>
+      <div><b>Color names got printed</b><p>Prompts say "bright orange" and "soft mint", never Rush Orange or a hex code.</p></div>
+      <div><b>Window light drew stripes</b><p>"Long soft shadows", "side light" and "sun through the windows" put shadow bands across the floor. The light is now soft and even.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <img src="img/P3-billboard-golden-hour.jpg" alt="Endorphin Rush billboard over a New York street at golden hour" data-zoom>
+  <div class="t">
+    <span class="lab">Part two</span>
+    <h2>The print campaign.</h2>
+    <span class="script">platform to shop window</span>
+    <p>Five posters and three bigger placements along her route: subway, the Shuttle car wrap, a wheat-paste wall, a billboard, a bus shelter, a magazine and the boutique window, plus the store takeover.</p>
+    <div class="btns"><a class="btn" href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR" target="_top">Explore print →</a></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="grid">
+    <div><div class="big">Endorphin Rush.</div><div class="script">Sweet Speed.</div><p style="color:#b9b2a4;margin-top:12px;font-size:15px">Crea(i)tive Director · ART 3041 A.I. for Designers · Fall 2026<br>Directed by Rosa I. Paula</p></div>
+    <div><h4>Campaign</h4><ul><li><a href="#speed6">The Speed 6</a></li><li><a href="#digital">Digital ads</a></li><li><a href="#reels">Reels</a></li><li><a href="#banners">Web banners</a></li><li><a href="https://claude.ai/artifact/1g6wWAnTyx2UX39YHCBBfR" target="_top">Print campaign</a></li></ul></div>
+    <div><h4>System</h4><ul><li><a href="#brand">Style guide</a></li><li><a href="#brand">Logo</a></li><li><a href="#prompts">Prompt builder</a></li><li><a href="#experiment">Hero machine</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>rosa.paula41@login.cuny.edu</li><li>Prof. Broderick Shoemaker</li><li>CCNY</li><li></li></ul></div>
+  </div>
+  <div class="legal"><span>Student concept for ART 3041, not an official Saucony page.</span><span>All imagery generated with Gemini under direction; product reference photos © Saucony.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Hero: confetti dots build the S mark ---------- */
+const stage=$('#stage'),cv=$('#dots'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dots=[],W=0,H=0,mouse={x:-1e4,y:-1e4};
+const mark=new Image();mark.src='img/saucony-sherbet-mark-transparent.png';
+function build(){
+  const r=stage.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  if(!mark.complete||!mark.naturalWidth)return;
+  const size=Math.min(W,H)*0.72,ox=W*0.04,oy=H*0.0;
+  const off=document.createElement('canvas'),gap=Math.max(7,Math.round(size/62));
+  off.width=off.height=Math.round(size);const o=off.getContext('2d');o.drawImage(mark,0,0,size,size);
+  let px;try{px=o.getImageData(0,0,off.width,off.height).data}catch(e){
+    /* opened from file:// the canvas is "tainted": show the plain mark instead of a blank stage */
+    dots=[];cx.clearRect(0,0,W,H);cx.drawImage(mark,ox,oy,size,size);return}
+  const old=dots;dots=[];
+  for(let y=0;y<off.height;y+=gap)for(let x=0;x<off.width;x+=gap){
+    const i=(y*off.width+x)*4;if(px[i+3]<140)continue;
+    const d=old[dots.length]||{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0};
+    dots.push({x:d.x,y:d.y,vx:d.vx,vy:d.vy,tx:ox+x,ty:oy+y,c:`rgb(${px[i]},${px[i+1]},${px[i+2]})`,r:gap*0.42});
+  }
+  if(reduce){dots.forEach(d=>{d.x=d.tx;d.y=d.ty});draw()}
+}
+function burst(px,py){dots.forEach(d=>{const a=Math.atan2(d.y-py,d.x-px),s=8+Math.random()*16;d.vx+=Math.cos(a)*s;d.vy+=Math.sin(a)*s})}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const d of dots){cx.fillStyle=d.c;cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.283);cx.fill()}
+}
+function tick(){
+  for(const d of dots){
+    const dx=d.x-mouse.x,dy=d.y-mouse.y,dist=Math.hypot(dx,dy);
+    if(dist<70){const f=(70-dist)/70*2.2;d.vx+=dx/dist*f;d.vy+=dy/dist*f}
+    d.vx+=(d.tx-d.x)*0.045;d.vy+=(d.ty-d.y)*0.045;d.vx*=0.84;d.vy*=0.84;d.x+=d.vx;d.y+=d.vy;
+  }
+  draw();requestAnimationFrame(tick);
+}
+let started=false;/* guard: a cached image can fire onload after the manual call, which would start two animation loops */
+const start=()=>{if(started)return;started=true;build();setTimeout(()=>stage.classList.add('ready'),200);if(!reduce&&dots.length)requestAnimationFrame(tick)};
+mark.onload=start;
+if(mark.complete&&mark.naturalWidth)start();
+const ro=new ResizeObserver(()=>build());ro.observe(stage);
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+cv.addEventListener('click',e=>{if(reduce)return;const r=cv.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+
+/* ---------- Digital ads in phones ---------- */
+const M='img/saucony-sherbet-mark-transparent.png';
+const sbar='<div class="island"></div><div class="sbar"><span>9:41</span><span>●●● ▮</span></div>';
+const ads=[
+  {code:'R1',kind:'reel',src:'media/R1-endorphin-rush-reel.mp4',poster:'img/R1-endorphin-rush-reel-poster.jpg',name:'Reel · Endorphin Rush',fmt:'Instagram reel · 9:16 · 7s'},
+  {code:'R2',kind:'reel',src:'media/R2-rush-hour-reel.mp4',poster:'img/R2-rush-hour-reel-poster.jpg',name:'Reel · Rush Hour',fmt:'Instagram reel · 9:16 · 10.5s'},
+  {code:'D1',kind:'feed',src:'img/D1-ig-feed.jpg',ratio:'4/5',name:'Speed for everyone.',fmt:'Instagram feed · 4:5',cap:'Held by the laces, on the crosswalk. Speed for everyone.'},
+  {code:'D2',kind:'feed',src:'img/D2-ig-square.jpg',ratio:'1/1',name:'Mile 1 starts here.',fmt:'Instagram square · 1:1',cap:'Mile 1 starts here. Endorphin Speed 6, now in NYC.'},
+  {code:'D3',kind:'story',src:'img/D3-ig-story.jpg',name:'Endorphin Rush. Sweet Speed.',fmt:'Instagram story · 9:16'},
+  {code:'D4',kind:'story',src:'img/D4-ig-story-pair.jpg',name:'Two feet. One rush.',fmt:'Instagram story · 9:16'},
+  {code:'D5',kind:'web',src:'img/D5-website.jpg',name:'Speed for everyone. (web)',fmt:'Website hero · 16:9, mobile view'}
+];
+const phone=a=>{
+  let s;
+  if(a.kind==='feed')s=`<div class="screen light">${sbar}<div class="ig-h"><img src="${M}" alt=""><div><b>saucony</b><small>Sponsored</small></div></div><img src="${a.src}" alt="${esc(a.name)} ad" style="width:100%;aspect-ratio:${a.ratio};object-fit:cover" data-zoom><div class="ig-cta"><span>Shop the Speed 6</span><span>›</span></div><div class="ig-a"><span>♡</span><span>◯</span><span>➤</span><span>⚐</span></div><div class="ig-c"><b>saucony</b> ${esc(a.cap)}</div></div>`;
+  else if(a.kind==='web')s=`<div class="screen light">${sbar}<div style="padding:4px 10px 8px;font:600 10px system-ui;color:#666;text-align:center">saucony.com/endorphin-rush</div><img src="${a.src}" alt="${esc(a.name)} website hero" style="width:100%;aspect-ratio:9/12;object-fit:cover;object-position:28% 50%" data-zoom="${a.src}"><div style="padding:14px 12px;display:grid;gap:8px"><b style="font:400 18px/1.05 var(--h)">Endorphin Speed 6</b><span style="font-size:11px;color:#555">Lighter PWRRUN PBX foam and a reshaped nylon plate.</span><span class="ig-cta" style="margin:0">Shop the Speed 6 <span>›</span></span></div></div>`;
+  else{
+    const m=a.kind==='reel'?`<video src="${a.src}" poster="${a.poster}" muted loop playsinline preload="none" aria-label="${esc(a.name)}"></video>`:`<img src="${a.src}" alt="${esc(a.name)} story ad" data-zoom>`;
+    s=`<div class="screen">${sbar}<div class="prog"><i></i><i></i><i></i></div><div class="story-h"><img src="${M}" alt="">saucony · Sponsored</div><div class="media">${m}</div>${a.kind==='reel'?'<div class="reelside"><span>♡</span><span>◯</span><span>➤</span></div>':''}<div class="reply"><span>${a.kind==='reel'?'Reels · saucony':'Send message'}</span>♡</div></div>`;
+  }
+  return `<article class="adcard"><div class="phone">${s}</div><div class="cap"><span class="tag${a.kind==='reel'?' anim':''}">${a.code} · ${a.kind==='reel'?'Animated':'Static'}</span><b>${esc(a.name)}</b><small>${esc(a.fmt)}</small></div></article>`;
+};
+$('#phones').innerHTML=ads.map(phone).join('');
+document.querySelectorAll('#phones [data-zoom]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button')});
+const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+document.querySelectorAll('video').forEach(v=>vio.observe(v));
+/* Play/Pause label follows the video itself, so it stays right when autoplay is blocked, motion is reduced, or the video pauses off-screen */
+document.querySelectorAll('.play').forEach(b=>{const v=b.closest('.screen').querySelector('video');
+  const sync=()=>b.textContent=v.paused?'Play':'Pause';v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+  b.addEventListener('click',()=>{if(v.paused)v.play().catch(()=>{});else v.pause()})});
+
+/* Ad phones scroll sideways on their own (per the class example). Stops on hover, focus or touch, and for reduced motion. */
+{const sc=$('#phones');let hold=false,last=-1e9;
+ ['pointerenter','focusin','touchstart'].forEach(ev=>sc.addEventListener(ev,()=>hold=true,{passive:true}));
+ ['pointerleave','focusout'].forEach(ev=>sc.addEventListener(ev,()=>{hold=false;last=performance.now()}));
+ document.querySelectorAll('[data-scroll="phones"] button').forEach(b=>b.addEventListener('click',()=>last=performance.now()));
+ if(!reduce)setInterval(()=>{
+   if(hold||document.hidden||performance.now()-last<6000)return;
+   const r=sc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+   const card=sc.querySelector('.adcard');if(!card)return;
+   const step=card.getBoundingClientRect().width+(parseFloat(getComputedStyle(sc).columnGap)||24);
+   if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)sc.scrollTo({left:0,behavior:'smooth'});
+   else sc.scrollBy({left:step,behavior:'smooth'});
+ },3200);}
+
+const dtiles=[
+  ['img/D3-phone-story.jpg','D3 · Story on iPhone','Endorphin Rush. Sweet Speed.'],
+  ['img/D4-phone-story-pair.jpg','D4 · Story on iPhone','Two feet. One rush.'],
+  ['img/D5-laptop-website.jpg','D5 · Website on a café laptop','Speed for everyone.'],
+  ['img/D6-digital-billboard.jpg','D6 · Digital billboard','Endorphin Rush over a NYC street']
+];
+$('#dtiles').innerHTML=dtiles.map(([s,t,c])=>`<figure class="tile" data-zoom data-cap="${esc(t)}"><img src="${s}" alt="${esc(t+': '+c)}" loading="lazy"><figcaption><span><b>${esc(t)}</b><small>${esc(c)}</small></span><span class="pill">View</span></figcaption></figure>`).join('');
+document.querySelectorAll('#dtiles [data-zoom]').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button')});
+
+/* ---------- Palette ---------- */
+const pal=[['Rush Orange','#EC5A24'],['Mint','#6FD6B4'],['Sherbet Coral','#E08475'],['Cream','#F1ECE0'],['White','#FFFFFF'],['Midnight','#121212']];
+const shoe=[['Volt','#9BEF5E'],['Hot Pink','#E2539B'],['Navy','#252A4A']];
+const swr=(l,id)=>{$(id).innerHTML=l.map(([n,h])=>`<button type="button" data-hex="${h}"><i style="background:${h}"></i><span><b>${n}</b>${h}</span></button>`).join('')};
+swr(pal,'#sw');swr(shoe,'#sw2');
+document.querySelectorAll('[data-hex]').forEach(b=>b.addEventListener('click',async()=>{const s=b.querySelector('span');try{await navigator.clipboard.writeText(b.dataset.hex);s.lastChild.textContent=b.dataset.hex+' · copied'}catch(e){s.lastChild.textContent=b.dataset.hex+' · select to copy'}setTimeout(()=>s.lastChild.textContent=b.dataset.hex,1400)}));
+
+/* ---------- Prompt builder (blocks from brand-skills.md, word for word; same set as the Pt. 3 tool) ---------- */
+const B={
+shoe:"Saucony Endorphin Speed 6 running shoe matching the attached reference photos: white engineered mesh upper, soft iridescent pink and silver stripes on the side, neon volt accents at the heel and laces, a thick white rocker midsole with a swooping mint, hot pink and navy stripe, and a bright orange outsole. No words, letters or logos anywhere on the shoe, even where the reference photos show them.",
+model:"a confident 28-year-old Afro-Latina woman with warm brown skin, a high ponytail tied with a mint scrunchie, a cool and slightly serious expression, and no big smile.",
+angles:[['Side profile',"A single right shoe in a clean side profile showing its outer side, toe pointing right, sitting flat and level, camera at shoe level, so the iridescent stripes and the midsole swoosh are fully visible."],['Front three-quarter',"A single shoe sitting flat, turned about 45 degrees with the toe toward the camera so the orange toe tread shows, camera just above shoe level."],['Pair, front three-quarter',"Two shoes side by side, sitting flat, both turned about 45 degrees with the toes forward, camera just above shoe level."],['Pair from above',"The pair seen straight from above, laid parallel with the toes pointing the same way, laces and volt accents facing up."]],
+bgs:[['Cream',"on a seamless cream studio backdrop."],['Coral',"on a seamless soft coral studio backdrop."],['Mint',"on a seamless soft mint studio backdrop."]],
+moments:[['Fresh out of the box','boutique',"A single shoe sitting in an open plain white shoebox lined with soft coral tissue paper, the lid leaning against the side, the shoe's outer side facing the camera, on a light wood boutique counter, camera just above the box. The box is plain, with no printing."],
+['Held by the laces','golden',"A close-up of a hand with warm brown skin holding the pair of shoes up by their laces, the shoes hanging side by side just below the hand, outer sides facing the camera. The hand and the sleeve of a black jacket come in from the top of the frame, and no face is in the shot. Behind them is a New York City crosswalk with white street stripes, parked cars and buildings, all softly blurred."]],
+outfits:[['Black set',"She wears an all-black outfit: high-waisted black leggings, a black off-the-shoulder top and an oversized black jacket slipping off one shoulder."],['Coral set',"She wears a soft coral tonal set: a cropped zip jacket and high-waisted leggings."]],
+scenes:[['Subway walk-by',1,'subway',"She walks past a large blank bright-orange poster on a white-tiled New York subway platform wall, caught mid-stride in side profile and framed from about the knees up, not looking at the camera, her jacket and ponytail showing a little motion. Two or three commuters are softly blurred in the background. A calm platform, not crowded. The poster is completely blank."],
+['Kneeling lunge',0,'golden',"She kneels in a lunge on a New York City sidewalk, one knee down and the other foot flat, the shoes on her feet. The camera is low and close, so the shoes fill the bottom of the frame, sharp and in focus. A yellow cab and two or three everyday New Yorkers are softly blurred behind her."],
+['Deep crouch',0,'golden',"She squats low on the balls of her feet on a New York City street corner, one hand touching the ground, looking back over her shoulder at the camera, the shoes on her feet sharp and in focus. The camera is low, near the ground. The street is softly blurred behind her."],
+['Street bench',0,'golden',"She sits on a street bench on a New York City sidewalk with one knee pulled up and one shoe resting on the bench, leaning back, looking at the camera, sunglasses optional. The shoes are sharp and in focus. The street is softly blurred behind her."],
+['Bus stop',0,'golden',"She leans against the side of a New York City bus shelter on the sidewalk, one foot crossed in front of the other so the shoes face the camera, looking over her shoulder at the camera. Inside the shelter, a large blank bright-orange backlit ad panel glows behind her. A yellow cab passes on the softly blurred street behind her. The ad panel is completely blank."],
+['Boutique try-on',1,'boutique',"She sits in a soft coral velvet shell-back armchair in a quiet boutique, leaning forward to lace up one shoe, the other foot flat on the floor, the shoes sharp and in focus. Pastel shelves of white running shoes on the wall behind her, one small mint neon sign that reads only \"Try Me\". Nobody else is in the shot."],
+['Pop-up display tower',0,'boutique',"A wide shot inside a lively but calm sneaker boutique during a Saucony pop-up event, with room between people. In the center, a round cream tiered display tower shows the shoes, some as single shoes and some as pairs, sharp and in focus. Behind it is the rest of the boutique: racks of everyday clothing and shelves of other footwear, one bench on each side of the store, and a checkout counter with a short line of three or four shoppers at the register. A large blank bright-orange event poster hangs in the front window, facing the street. About ten everyday New Yorkers from many backgrounds stand around, browse and talk. She is one of the shoppers, standing off to one side near the tower and looking at the shoes, blending in naturally, not posing and not the center of the frame. The poster is completely blank."],
+['Boutique bench',0,'boutique',"She sits on a light wood display bench in a quiet boutique with one knee pulled up and the shoes on her feet, leaning back, looking at the camera. A plain cream wall behind her, one small mint neon sign that reads only \"Sherbet Rush\", two pairs of the shoes on the bench beside her. Nobody else is in the shot."]],
+mockups:[['Subway poster',"A white-tiled New York subway platform wall with one empty poster frame, the frame faced straight on, no people. The frame is blank white."],['Bus shelter',"A New York City bus shelter on a sidewalk with one empty backlit ad panel, the panel faced straight on, no people. The panel is blank white."],['Billboard',"An empty billboard above a New York street at golden hour, the board faced straight on and completely blank white."],['Phone',"A hand holding an iPhone-style phone with rounded corners and a Dynamic Island cutout at the top, the screen completely blank white, soft cream background, warm light. No other people."],['Laptop',"A laptop with a completely blank white screen on a café table, a coffee cup beside it, warm window light."],['Wheat-pasted wall',"A weathered red brick wall on a New York City street with one large poster wheat-pasted flat onto it, the poster faced straight on, no people. The poster is blank white, with no other posters, stickers or graffiti on the wall."],['Boutique front window',"The front of a small New York City sneaker boutique seen from the sidewalk, with one large empty poster frame hanging inside the front window, the frame faced straight on, no people. The frame is blank white, and the shop sign above the window is blank."],['Magazine spread',"An open magazine lying flat on a light wood café table, seen from straight above, a coffee cup beside it, no people. Both pages are completely blank white."],['Subway car wrap',"A single silver New York City subway car stopped at a quiet station platform with its doors closed, seen straight on from the platform at eye level, the whole outer side of the car, windows and doors included, covered in one continuous blank white vinyl wrap from end to end, no people. The wrap is completely blank white."],['Store takeover',"The front of a small corner sneaker boutique on a New York City sidewalk, fully taken over for a sneaker launch, seen straight on from across the sidewalk. The facade is painted in wide soft coral and soft mint vertical stripes, a bright orange awning runs above the windows, three large empty poster frames fill the front windows, a wide blank white banner hangs across the top of the building, and one small mint neon sign in the door reads only \"Sherbet Rush\". No people. The poster frames and the banner are completely blank white."]],
+light:{studio:"warm, soft, diffused light with an even late-afternoon glow across a clean, evenly lit backdrop, with no cast shadows on the wall or floor, only a faint soft contact shadow right under the shoe.",golden:"golden hour, warm soft sunlight, gentle shadows, and rim light on the shoe's edges.",boutique:"a warm golden-hour glow filling the room, soft even light, and rim light on the shoe's edges.",subway:"warm, soft, even platform light with a gentle glow, no cold or greenish fluorescent tones.",mockup:"warm, soft natural light."},
+quality:"sharp, modern, high-end campaign photography. Crisp detail, no film effects.",
+/* [name, ratio, use, add-to-prompt line, note from the ratio column] */
+formats:[['Subway poster','3:4','Print','',''],['Bus shelter','2:3','Print','',''],['Billboard','21:9','Print','Keep the subject to one side of the frame.',"Gemini's widest; crop to 3:1 in layout"],['Magazine page','4:5','Print','',''],['Subway car wrap','21:9','Print','Keep the subject small and in the middle of the frame, with plain backdrop running out to both sides.',"Gemini's widest; extend the backdrop to a long 4:1 strip in layout"],['Instagram feed','4:5','Digital','',''],['Instagram square','1:1','Digital','',''],['Reel or story','9:16','Digital','Keep the subject away from the top and bottom of the frame.',''],['Website','16:9','Digital','Keep the subject to one side of the frame.','']],
+ending:"Leave open space for a headline, and keep that space completely empty: no text, letters, buttons or logos.",
+avoid:"words, letters or logos on the shoe; made-up text anywhere; phones or earbuds; crowds; busy decor such as fruit decals, collages or stacked boxes; extra shoes beyond what was asked; floating, tipped-over or splayed shoes; older or generic Saucony designs; window-light shadows, shadow stripes or bands of light across the backdrop or floor; long cast shadows; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood; posed stock-photo smiles",
+mockAvoid:"made-up text anywhere; words, letters, logos or images in the blank frame, poster or page, or on the screen; extra people; busy decor; window-light shadows, shadow stripes or bands of light across the scene; film grain or VHS effects; cold blue or gray color grading; dark or gloomy mood"
+};
+const KINDS=['shoe','moment','scene','mockup'];
+const st={kind:'shoe',angle:0,bg:0,moment:0,scene:0,outfit:null,mock:0,fmt:5};
+const chips=(g,list,cur)=>`<div class="chips" role="group">${list.map((x,i)=>`<button type="button" data-g="${g}" data-i="${i}" aria-pressed="${i===cur}">${esc(x)}</button>`).join('')}</div>`;
+function renderCtl(){
+  let h='<h4>What are you shooting?</h4>'+chips('kind',['Product','Product moment','Model','Mockup'],KINDS.indexOf(st.kind));
+  if(st.kind==='shoe')h+='<h4>Angle</h4>'+chips('angle',B.angles.map(a=>a[0]),st.angle)+'<h4>Background</h4>'+chips('bg',B.bgs.map(a=>a[0]),st.bg);
+  if(st.kind==='moment')h+='<h4>Moment</h4>'+chips('moment',B.moments.map(a=>a[0]),st.moment);
+  if(st.kind==='scene'){const of=st.outfit??B.scenes[st.scene][1];h+='<h4>Scene</h4>'+chips('scene',B.scenes.map(a=>a[0]),st.scene)+'<h4>Outfit</h4>'+chips('outfit',B.outfits.map((o,i)=>o[0]+(i===B.scenes[st.scene][1]?' (usual)':'')),of)}
+  if(st.kind==='mockup')h+='<h4>Mockup</h4>'+chips('mock',B.mockups.map(a=>a[0]),st.mock);
+  h+='<h4>Where will it run?</h4>'+chips('fmt',B.formats.map(f=>f[0]+' '+f[1]),st.fmt);
+  $('#ctl').innerHTML=h;
+}
+function renderOut(){
+  const P=[],add=(t,k)=>P.push([t,k]),checks=[];let name,lk;
+  if(st.kind==='shoe'){const a=B.angles[st.angle],g=B.bgs[st.bg];add(a[1].replace(/\.$/,','),'shot');add(g[1],'shot');add('Shoe: '+B.shoe,'shoe');name=a[0]+' · '+g[0];lk='studio'}
+  else if(st.kind==='moment'){const m=B.moments[st.moment];add(m[2],'shot');add('Shoe: '+B.shoe,'shoe');name=m[0];lk=m[1];if(/hand/.test(m[2]))checks.push('Check the hand: warm brown skin, so it matches the model.')}
+  else if(st.kind==='scene'){const c=B.scenes[st.scene],o=B.outfits[st.outfit??c[1]];add('Model: '+B.model,'model');add(c[3],'shot');add(o[1],'model');add('Shoes: '+B.shoe,'shoe');name=c[0]+' · '+o[0];lk=c[2];
+    if(/knees up/.test(c[3]))checks.push("Her feet may be out of frame here. That's fine: the poster behind her does the selling.");
+    checks.push('Check the result: she should be Afro-Latina with warm brown skin and a mint scrunchie.')}
+  else{const m=B.mockups[st.mock];add(m[1],'shot');name='Mockup · '+m[0];lk='mockup';checks.push('No shoe here: an empty mockup for placing a finished ad in Photoshop.');
+    if(m[0]==='Phone')checks.push('Check the phone: rounded corners and a Dynamic Island cutout.');
+    if(m[0]==='Subway car wrap')checks.push('In Photoshop, Warp the wrap ad onto the car side, then set the ad layer to Multiply so the doors and windows show through.');
+    if(m[0]==='Store takeover')checks.push('Fill each window frame and the banner with a different finished ad, using Perspective and Multiply.')}
+  add('Light: '+B.light[lk],'light');add('Photo quality: '+B.quality,'light');
+  const f=B.formats[st.fmt],mk=st.kind==='mockup';
+  add('Aspect ratio '+f[1]+'.'+(f[3]&&!mk?' '+f[3]:''),'end');if(!mk)add(B.ending,'end');
+  add('Avoid: '+(mk?B.mockAvoid:B.avoid)+'.','end');
+  if(!mk)checks.unshift('Attach the shoe reference photos. Without them, Gemini draws an older Saucony.');
+  checks.push('Set the aspect ratio in Gemini to '+f[1]+(f[4]?' ('+f[4]+')':'')+'.');
+  $('#pname').textContent=name;
+  $('#prompt').innerHTML=P.map(([t,k])=>`<span class="k-${k}">${esc(t)}</span>`).join(' ');
+  $('#checks').innerHTML=checks.map(c=>'<li>'+esc(c)+'</li>').join('');
+  return P.map(p=>p[0]).join(' ');
+}
+const render=()=>{renderCtl();renderOut()};
+$('#ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g,i=+b.dataset.i;
+  if(g==='kind')st.kind=KINDS[i];else if(g==='scene'){st.scene=i;st.outfit=null}else st[g]=i;
+  render();const n=$(`#ctl [data-g="${g}"][data-i="${i}"]`);if(n)n.focus()});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(renderOut());$('#copied').textContent='Copied'}catch(e){$('#copied').textContent='Select the prompt text to copy it'}setTimeout(()=>$('#copied').textContent='',1600)});
+render();
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
