@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosa I. Paula — 09 Experimental Piece</title>
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eceae5;
+      --surface: #ffffff;
+      --text: #1b1c1d;
+      --border: #dcd7ce;
+      --accent: #c52828;
+      --muted: #78756f;
+      --code-bg: #f4f2ee;
+      --code-border: #dcd7ce;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background: linear-gradient(135deg, #eceae5, #e4e1db, #f3f1ec, #eceae5);
+      background-size: 400% 400%;
+      animation: ambientShift 24s ease infinite;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Left Sidebar: Pinned & Proportional */
+    aside.sidebar {
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: rgba(236, 234, 229, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .sidebar-top h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .sidebar-bottom a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .sidebar-bottom a:hover {
+      color: var(--accent);
+    }
+
+    main.main-content {
+      padding: 2.5rem 2.5rem 5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Page Header matching 01, 02 & 04 */
+    .page-header {
+      width: 100%;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--text);
+    }
+
+    .page-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .styleguide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Project title block at the top of the card */
+    .project-heading {
+      padding-bottom: 1.5rem;
+      margin-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-name {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .project-subtitle {
+      margin-top: 0.35rem;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .rule-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-items: baseline;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .rule-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .rule-row:hover {
+      transform: translateX(4px);
+    }
+
+    .rule-number {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .rule-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .rule-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .rule-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #313233;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      color: var(--text);
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        border-left: none;
+        border-right: none;
+      }
+
+      aside.sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 2.25rem 1.5rem;
+        gap: 2rem;
+      }
+
+      .sidebar-top h1 {
+        white-space: normal;
+      }
+
+      main.main-content {
+        padding: 2rem 1.5rem 4rem 1.5rem;
+      }
+
+      .styleguide-card {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .project-name {
+        font-size: 1.25rem;
+      }
+
+      .rule-row {
+        grid-template-columns: 36px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Left Rail: Static / Sticky Info -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>ROSA I. PAULA</h1>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div>ART 3041 · Fall 2026</div>
+        <div><a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Top Underlined Heading -->
+      <header class="page-header">
+        <h2 class="page-title">09 EXPERIMENTAL PIECE</h2>
+      </header>
+
+      <!-- White Card with Project Overview -->
+      <section class="styleguide-card" aria-label="Project Overview">
+
+        <div class="project-heading">
+          <h3 class="project-name">Ida y Vuelta</h3>
+          <p class="project-subtitle">Merengue between Santo Domingo and New York, 1985–2005</p>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">01</span>
+          <div class="rule-body">
+            <span class="rule-title">Concept</span>
+            <p class="rule-text">A scroll-based story that follows merengue's sound as it travels back and forth between the Dominican Republic and New York over twenty years.</p>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">02</span>
+          <div class="rule-body">
+            <span class="rule-title">Structure</span>
+            <p class="rule-text">Four eras, each pairing one Dominican Republic artist with one New York artist: Orquesta Peak, Speed &amp; Mambo, Merenhouse, and Street Brass &amp; Calle.</p>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">03</span>
+          <div class="rule-body">
+            <span class="rule-title">Sound</span>
+            <p class="rule-text">Eight 15-second clips, 120 seconds of music in total. Each YouTube clip is cued to the song's <em>mambo</em>, the part where the singing drops out and repeating horn or synth riffs take over.</p>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">04</span>
+          <div class="rule-body">
+            <span class="rule-title">Tempo</span>
+            <p class="rule-text">Each clip shows its BPM, measured with an A.I. audio tool and checked by tapping along. The numbers climb from era to era.</p>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">05</span>
+          <div class="rule-body">
+            <span class="rule-title">A.I. Use</span>
+            <p class="rule-text">One A.I.-generated 3D-animated scene per era, captioned "A.I.-generated illustration," plus the A.I.-assisted tempo readings.</p>
+          </div>
+        </div>
+
+        <div class="rule-row">
+          <span class="rule-number">06</span>
+          <div class="rule-body">
+            <span class="rule-title">Status</span>
+            <p class="rule-text">In progress. Next: scene prompts, song selection, and card text.</p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+</body>
+</html>
