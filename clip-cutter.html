@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip Cutter</title>
+<meta name="description" content="Cut the exact moment from any song, tap its tempo, and keep the credits. Runs in the browser; nothing is uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* Clip Cutter: cut a moment from any song, tap its tempo, log its credits.
+   Everything runs in the browser. Audio never leaves the computer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0c1a33,#e9eef8);--mute:light-dark(#5a6680,#9aa6bf);--blue:#002d62;--soft:light-dark(#eef2f9,#121d33);--red:#ce1126;--line:light-dark(#d5dceb,#26324d);--ok:light-dark(#0b6b3a,#5fd49a);--card:light-dark(#fff,#101a2e);--wave:light-dark(#7d8fb3,#5d7099);--sel:light-dark(rgba(206,17,38,.14),rgba(206,17,38,.28))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;font-weight:650;white-space:nowrap}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button.hot{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=text],input[type=url],input[type=number],textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+label{font-size:13px;font-weight:650;color:var(--mute);font-stretch:80%}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--blue);color:#fff}
+.top h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.top p{margin:8px 0 0;max-width:68ch;color:#c9d6ee}
+.drop{margin-top:22px;border:2px dashed #5d7fb8;border-radius:14px;padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#00224a}
+.drop.over{border-color:#fff;background:#0a3470}
+.drop b{font-size:18px}.drop span{color:#c9d6ee}
+.drop label{color:#fff;font-size:16px;font-stretch:100%}
+.drop input{display:none}
+.pick{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:#fff;color:var(--blue)!important;font-weight:750!important;cursor:pointer}
+#fileName{font-weight:700;color:#fff;overflow-wrap:anywhere}
+
+.stage{display:grid;gap:14px}
+.wavebox{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.wavehead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:650;margin-bottom:6px}
+.fig{position:relative;height:120px;cursor:crosshair;touch-action:manipulation}
+.fig.detail{height:150px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:8px}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:10px}
+
+.controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.controls{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start}
+.panel h2{font-size:20px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.f{display:grid;gap:4px}
+.num{width:120px}.num input{text-align:center;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.big small{font-size:15px;font-weight:600;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute)}
+.checks{display:flex;gap:16px;flex-wrap:wrap}
+.checks label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-stretch:100%;font-weight:500;min-height:40px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--blue)}
+.tap{width:100%;min-height:72px;font-size:20px}
+.bpmrow{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.alt{display:flex;gap:6px;flex-wrap:wrap}
+
+.meta{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.meta .f{grid-column:span 2}.meta .w3{grid-column:span 3}.meta .w6{grid-column:span 6}.meta .w1{grid-column:span 1}
+@media(max-width:600px){.meta .f{grid-column:span 6}.meta .w1{grid-column:span 3}}
+.msg{font-size:14px;font-weight:650;color:var(--ok);min-height:1.4em}
+.msg.err{color:var(--red)}
+
+.list{background:var(--soft);border-top:1px solid var(--line)}
+.list h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.list>.wrap>p{color:var(--mute);margin:6px 0 14px;max-width:70ch}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-stretch:80%}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+td button{min-height:36px;padding:0 10px;font-size:14px}
+.none td{color:var(--mute);text-align:center;padding:24px}
+.exp{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+textarea{min-height:120px;font:13px/1.45 ui-monospace,Menlo,monospace;margin-top:12px}
+.dialog{display:none;margin-top:12px;padding:14px;border:1.5px solid var(--red);border-radius:10px;background:var(--card)}
+.dialog.on{display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td.n{text-align:start}}
+footer{padding:20px max(5vw,16px);color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>Clip Cutter</h1>
+  <p>Load any song, find the moment you want, cut it to an exact length, tap its tempo and log where it came from. Everything runs in your browser. Your audio is never uploaded.</p>
+  <div class="drop" id="drop">
+    <label class="pick" for="file">Choose a song file</label>
+    <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac">
+    <div><b>or drop it here</b><br><span id="fileName">MP3, WAV, M4A, OGG or FLAC</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap stage">
+  <div class="wavebox">
+    <div class="wavehead"><span>Whole song: click to set the start</span><span id="songLen"></span></div>
+    <div class="fig" id="ovFig"><canvas id="ov"></canvas><div class="empty" id="ovEmpty">Load a song to see its waveform.</div></div>
+  </div>
+  <div class="wavebox">
+    <div class="wavehead"><span>Close-up: the clip with 5 s on each side. Click to fine-tune the start.</span><span id="clipRange"></span></div>
+    <div class="fig detail" id="dtFig"><canvas id="dt"></canvas></div>
+  </div>
+
+  <div class="controls">
+    <section class="panel" aria-labelledby="h-cut">
+      <h2 id="h-cut">Find and cut the moment</h2>
+      <div class="row">
+        <button class="main" id="playSong" disabled>▶ Play song</button>
+        <button class="hot" id="mark" disabled>Mark start here</button>
+        <button id="playClip" disabled>▶ Play clip</button>
+        <button id="playLead" disabled>Play with 5 s lead-in</button>
+        <button id="stop" disabled>■ Stop</button>
+      </div>
+      <div class="row">
+        <div class="f num"><label for="start">Start (m:ss.s)</label><input type="text" id="start" value="0:00.0"></div>
+        <div class="f num"><label for="len">Length (seconds)</label><input type="number" id="len" value="15" min="1" max="600" step="0.5"></div>
+        <div class="f"><label>Nudge start</label><div class="row">
+          <button data-n="-1">−1 s</button><button data-n="-0.1">−0.1</button><button data-n="0.1">+0.1</button><button data-n="1">+1 s</button></div></div>
+      </div>
+      <div class="big" id="readout">0:00.0 <small>to</small> 0:15.0</div>
+      <div class="checks">
+        <label><input type="checkbox" id="fade" checked> Soft fade in/out (0.3 s)</label>
+        <label><input type="checkbox" id="norm" checked> Even out volume</label>
+      </div>
+      <div class="row">
+        <button class="main" id="dl" disabled>Download clip (.wav)</button>
+      </div>
+      <div class="hint">Keys: <kbd>Space</kbd> play/stop song · <kbd>M</kbd> mark start · <kbd>C</kbd> play clip · <kbd>T</kbd> tap tempo. “Even out volume” raises quiet recordings so every clip plays at a similar level.</div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-tap">
+      <h2 id="h-tap">Tap the tempo</h2>
+      <p class="hint" style="margin:0">Play the clip and tap along with the beat you’d dance to. Eight or more taps give a steady reading.</p>
+      <button class="tap" id="tap">Tap</button>
+      <div class="bpmrow"><div class="big" id="bpm">– <small>BPM</small></div><span class="hint" id="taps">0 taps</span></div>
+      <div class="alt"><button id="half" disabled>Use ½ (<span id="halfV">–</span>)</button><button id="dbl" disabled>Use ×2 (<span id="dblV">–</span>)</button><button id="tapReset">Reset</button></div>
+      <p class="hint" style="margin:0">Software and tapping often land at half or double the real speed. If the number feels too slow or too fast for the dance, try ½ or ×2.</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-meta">
+    <h2 id="h-meta">Credits for this clip</h2>
+    <div class="meta">
+      <div class="f w3"><label for="m-title">Song title</label><input type="text" id="m-title"></div>
+      <div class="f w3"><label for="m-artist">Artist</label><input type="text" id="m-artist"></div>
+      <div class="f w1"><label for="m-year">Year</label><input type="text" id="m-year" inputmode="numeric" maxlength="4"></div>
+      <div class="f"><label for="m-group">Chapter / group</label><input type="text" id="m-group" placeholder="e.g. 1990s"></div>
+      <div class="f w1"><label for="m-bpm">BPM</label><input type="text" id="m-bpm" inputmode="decimal"></div>
+      <div class="f"><label for="m-label">Label / album</label><input type="text" id="m-label"></div>
+      <div class="f w3"><label for="m-src">Source link</label><input type="url" id="m-src" placeholder="Where the recording came from"></div>
+      <div class="f w3"><label for="m-by">Uploaded by / channel</label><input type="text" id="m-by"></div>
+      <div class="f w6"><label for="m-notes">Notes (what to listen for, why this moment)</label><input type="text" id="m-notes"></div>
+    </div>
+    <div class="row"><button class="main" id="save">Add to clip list</button><button id="newClip">Clear form</button></div>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+</div></main>
+
+<section class="band list"><div class="wrap">
+  <h2>Clip list</h2>
+  <p>Every clip you add is listed here with its credits, saved in this browser. Export the list for your sources page or to move it to another computer.</p>
+  <table class="stack"><thead><tr><th class="n">#</th><th>Song</th><th>Chapter</th><th class="n">Clip</th><th class="n">BPM</th><th>File</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="exp">
+    <button class="main" id="xSources">Copy sources list</button>
+    <button id="xCsv">Download CSV</button>
+    <button id="xJson">Download JSON</button>
+    <button id="xImport">Import JSON from box</button>
+    <button id="xClear" class="hot">Clear list</button>
+  </div>
+  <textarea id="box" spellcheck="false" aria-label="Export and import box"></textarea>
+  <div class="dialog" id="dlg">Delete every clip in the list? Your downloaded audio files are not affected. <div class="row" style="margin-top:10px"><button class="hot" id="clrYes">Yes, clear</button><button id="clrNo">Cancel</button></div></div>
+</div></section>
+
+<footer>Clip Cutter · audio is processed locally with the Web Audio API · exports 16-bit WAV.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY="clip-cutter-v1", FADE=0.3, LEAD=5, PAD=5;
+let ctx=null, buf=null, srcName="", peaksCache=null;
+let start=0, len=15, mode=null, node=null, t0=0, off=0, raf=0;
+let taps=[], editing=null, list=[];
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{s=Math.max(0,s||0);const m=Math.floor(s/60),r=s-m*60;return m+":"+r.toFixed(1).padStart(4,"0")};
+const fmtS=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const parse=t=>{t=String(t).trim();if(/^\d+(\.\d+)?$/.test(t))return +t;const m=t.match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/);return m?+m[1]*60+ +m[2]:null};
+const slug=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+const say=(t,err)=>{const m=$("#msg");m.textContent=t;m.classList.toggle("err",!!err);clearTimeout(say.t);say.t=setTimeout(()=>{m.textContent=""},5000)};
+const probe=document.createElement("span");probe.style.display="none";document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const getCtx=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
+const dur=()=>buf?buf.duration:0;
+
+try{list=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(list))list=[]}catch(e){list=[]}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){say("Couldn’t save in this browser. Export the JSON before closing.",true)}};
+
+/* ---------- loading ---------- */
+async function load(file){
+  if(!file)return;
+  stop();
+  $("#fileName").textContent="Loading "+file.name+"…";
+  try{
+    const ab=await file.arrayBuffer();
+    buf=await new Promise((ok,no)=>{const p=getCtx().decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});
+    srcName=file.name;peaksCache=null;
+    $("#fileName").textContent=file.name;
+    $("#songLen").textContent="Length "+fmtS(buf.duration);
+    $("#ovEmpty").style.display="none";
+    document.querySelectorAll("#playSong,#mark,#playClip,#playLead,#stop,#dl").forEach(b=>b.disabled=false);
+    if(!$("#m-title").value){const base=file.name.replace(/\.[^.]+$/,"");const p=base.split(/\s+-\s+/);if(p.length>1){$("#m-artist").value=$("#m-artist").value||p[0];$("#m-title").value=p.slice(1).join(" - ")}else $("#m-title").value=base}
+    setStart(Math.min(start,Math.max(0,buf.duration-len)));
+  }catch(e){buf=null;$("#fileName").textContent="That file couldn’t be read. Try an MP3 or WAV.";}
+}
+$("#file").addEventListener("change",e=>load(e.target.files[0]));
+const drop=$("#drop");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>load(e.dataTransfer.files[0]));
+
+/* ---------- waveform ---------- */
+function peaks(from,to,n){
+  const sr=buf.sampleRate,a=buf.getChannelData(0),b=buf.numberOfChannels>1?buf.getChannelData(1):a;
+  const s0=Math.floor(from*sr),s1=Math.min(a.length,Math.floor(to*sr)),per=Math.max(1,(s1-s0)/n),out=new Float32Array(n*2);
+  for(let i=0;i<n;i++){let lo=0,hi=0;const i0=Math.floor(s0+i*per),i1=Math.min(s1,Math.floor(s0+(i+1)*per)),step=Math.max(1,Math.floor((i1-i0)/400));
+    for(let j=i0;j<i1;j+=step){const v=(a[j]+b[j])/2;if(v<lo)lo=v;if(v>hi)hi=v}out[i*2]=lo;out[i*2+1]=hi}
+  return out;
+}
+function draw(cv,from,to,isOv){
+  const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,W=Math.max(1,Math.round(r.width*dpr)),H=Math.max(1,Math.round(r.height*dpr));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const g=cv.getContext("2d");
+  g.clearRect(0,0,W,H);if(!buf||to<=from)return;
+  const x=t=>(t-from)/(to-from)*W;
+  g.fillStyle=col("--sel");g.fillRect(x(start),0,x(start+len)-x(start),H);
+  let pk;const cols=Math.floor(W/(isOv?2:1));
+  if(isOv&&peaksCache&&peaksCache.n===cols)pk=peaksCache.p;else{pk=peaks(Math.max(0,from),Math.min(dur(),to),cols);if(isOv)peaksCache={n:cols,p:pk}}
+  const x0=x(Math.max(0,from)),x1=x(Math.min(dur(),to)),cw=(x1-x0)/cols,mid=H/2,amp=H*.46;
+  g.fillStyle=col("--wave");
+  for(let i=0;i<cols;i++){const lo=pk[i*2],hi=pk[i*2+1];g.fillRect(x0+i*cw,mid-hi*amp,Math.max(1,cw-(isOv?1:0)),Math.max(1,(hi-lo)*amp))}
+  g.fillStyle="#ce1126";g.fillRect(x(start)-dpr,0,2*dpr,H);g.fillRect(x(start+len)-dpr,0,2*dpr,H);
+  g.fillStyle=col("--mute");g.font=`${11*dpr}px Archivo, sans-serif`;
+  const span=to-from,stepT=isOv?(span>360?60:30):(span>40?5:1);
+  for(let t=Math.ceil(from/stepT)*stepT;t<=to;t+=stepT){const px=x(t);g.fillRect(px,H-6*dpr,dpr,6*dpr);if(isOv||t%5===0)g.fillText(fmtS(t),px+3*dpr,H-8*dpr)}
+  if(mode){const p=pos();if(p>=from&&p<=to){g.fillStyle=col("--ink");g.fillRect(x(p)-dpr,0,2*dpr,H)}}
+}
+function redraw(){draw($("#ov"),0,dur()||1,true);draw($("#dt"),start-PAD,start+len+PAD,false)}
+const ro=new ResizeObserver(()=>{peaksCache=null;redraw()});ro.observe($("#ovFig"));ro.observe($("#dtFig"));
+function clickWave(e,fig,from,to){if(!buf)return;const r=fig.getBoundingClientRect();setStart(from+(e.clientX-r.left)/r.width*(to-from))}
+$("#ovFig").addEventListener("click",e=>clickWave(e,$("#ovFig"),0,dur()));
+$("#dtFig").addEventListener("click",e=>clickWave(e,$("#dtFig"),start-PAD,start+len+PAD));
+
+/* ---------- start / length ---------- */
+function setStart(s){
+  start=Math.max(0,Math.min(s,Math.max(0,dur()-0.1)));start=Math.round(start*10)/10;
+  $("#start").value=fmt(start);
+  const end=start+len,over=buf&&end>dur();
+  $("#readout").innerHTML=`${fmt(start)} <small>to</small> ${fmt(end)}${over?' <small style="color:var(--red)">past the end of the song</small>':""}`;
+  $("#clipRange").textContent=`${len} s clip`;
+  redraw();
+}
+$("#start").addEventListener("change",e=>{const v=parse(e.target.value);if(v==null){say("Start time: type 1:42.5 or 102.5",true);setStart(start)}else setStart(v)});
+$("#len").addEventListener("change",e=>{const v=+e.target.value;len=v>0?Math.min(600,v):15;e.target.value=len;setStart(start)});
+document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>setStart(start+ +b.dataset.n)));
+
+/* ---------- playback ---------- */
+function gainFor(a,b){
+  if(!$("#norm").checked||!buf)return 1;
+  const sr=buf.sampleRate,i0=Math.floor(a*sr),i1=Math.min(buf.length,Math.floor(b*sr));let pk=0;
+  for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=i0;i<i1;i++){const v=Math.abs(d[i]);if(v>pk)pk=v}}
+  return pk>0?Math.min(8,0.89/pk):1;
+}
+function pos(){return mode?off+(ctx.currentTime-t0):start}
+function play(kind){
+  if(!buf)return;stop();const c=getCtx();if(c.state==="suspended")c.resume();
+  let from=start,length=len;
+  if(kind==="song"){from=start;length=dur()-start}
+  if(kind==="lead"){from=Math.max(0,start-LEAD);length=start+len-from}
+  length=Math.max(0.05,Math.min(length,dur()-from));
+  const src=c.createBufferSource(),g=c.createGain();src.buffer=buf;
+  const vol=kind==="song"?1:gainFor(start,start+len),now=c.currentTime;
+  if(kind!=="song"&&$("#fade").checked){const fi=kind==="lead"?now:now;g.gain.setValueAtTime(0,fi);g.gain.linearRampToValueAtTime(vol,fi+FADE);g.gain.setValueAtTime(vol,now+length-FADE);g.gain.linearRampToValueAtTime(0,now+length)}
+  else g.gain.value=vol;
+  src.connect(g).connect(c.destination);src.start(now,from,length);
+  node=src;mode=kind;t0=now;off=from;
+  src.onended=()=>{if(node===src){mode=null;node=null;$("#playSong").textContent="▶ Play song";redraw()}};
+  if(kind==="song")$("#playSong").textContent="❚❚ Pause song";
+  const tick=()=>{if(!mode)return;draw($("#ov"),0,dur(),true);draw($("#dt"),start-PAD,start+len+PAD,false);raf=requestAnimationFrame(tick)};tick();
+}
+function stop(){if(node){const n=node;node=null;try{n.stop()}catch(e){}}if(mode==="song")start=start;mode=null;cancelAnimationFrame(raf);$("#playSong").textContent="▶ Play song";redraw()}
+$("#playSong").addEventListener("click",()=>{if(mode==="song"){const p=pos();stop();setStart(p)}else play("song")});
+$("#playClip").addEventListener("click",()=>play("clip"));
+$("#playLead").addEventListener("click",()=>play("lead"));
+$("#stop").addEventListener("click",stop);
+$("#mark").addEventListener("click",markHere);
+function markHere(){if(!buf)return;const p=mode?pos():start;if(mode)stop();setStart(p);say("Start marked at "+fmt(p)+". Press Play clip to check it.")}
+
+/* ---------- tap tempo ---------- */
+function tap(){
+  const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>16)taps.shift();
+  $("#taps").textContent=taps.length+" tap"+(taps.length===1?"":"s");
+  if(taps.length<2)return;
+  const bpm=60000*(taps.length-1)/(taps[taps.length-1]-taps[0]);showBpm(bpm);
+  const b=$("#tap");b.classList.add("hot");setTimeout(()=>b.classList.remove("hot"),90);
+}
+function showBpm(v){
+  const r=Math.round(v*10)/10;$("#bpm").innerHTML=`${Math.round(r)} <small>BPM</small>`;
+  $("#halfV").textContent=Math.round(r/2);$("#dblV").textContent=Math.round(r*2);$("#half").disabled=$("#dbl").disabled=false;
+  $("#m-bpm").value=Math.round(r);
+}
+$("#tap").addEventListener("pointerdown",e=>{e.preventDefault();tap()});
+$("#tap").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tap()}});
+$("#half").addEventListener("click",()=>{const v=+$("#m-bpm").value/2;if(v)showBpm(v)});
+$("#dbl").addEventListener("click",()=>{const v=+$("#m-bpm").value*2;if(v)showBpm(v)});
+$("#tapReset").addEventListener("click",()=>{taps=[];$("#taps").textContent="0 taps";$("#bpm").innerHTML="– <small>BPM</small>";$("#half").disabled=$("#dbl").disabled=true});
+
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea,select")||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(k===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();$("#playSong").click()}
+  else if(k==="m")markHere();else if(k==="c")play("clip");else if(k==="t")tap();
+});
+
+/* ---------- export WAV ---------- */
+function wav(a,b){
+  const sr=buf.sampleRate,ch=buf.numberOfChannels,i0=Math.floor(a*sr),i1=Math.min(buf.length,Math.floor(b*sr)),n=i1-i0;
+  const vol=gainFor(a,b),fadeN=$("#fade").checked?Math.floor(FADE*sr):0,data=[];
+  for(let c=0;c<ch;c++)data.push(buf.getChannelData(c));
+  const out=new DataView(new ArrayBuffer(44+n*ch*2));
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)out.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");out.setUint32(4,36+n*ch*2,true);w(8,"WAVE");w(12,"fmt ");out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,ch,true);
+  out.setUint32(24,sr,true);out.setUint32(28,sr*ch*2,true);out.setUint16(32,ch*2,true);out.setUint16(34,16,true);w(36,"data");out.setUint32(40,n*ch*2,true);
+  let o=44;
+  for(let i=0;i<n;i++){let f=1;if(fadeN){if(i<fadeN)f=i/fadeN;else if(i>n-fadeN)f=(n-i)/fadeN}
+    for(let c=0;c<ch;c++){let v=data[c][i0+i]*vol*f;v=Math.max(-1,Math.min(1,v));out.setInt16(o,v<0?v*0x8000:v*0x7fff,true);o+=2}}
+  return new Blob([out],{type:"audio/wav"});
+}
+function fileNameFor(){const n=editing?list.findIndex(c=>c.id===editing)+1:list.length+1;const parts=[String(n).padStart(2,"0"),slug($("#m-artist").value),slug($("#m-title").value)].filter(Boolean);return (parts.length>1?parts.join("-"):"clip-"+parts[0])+".wav"}
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$("#dl").addEventListener("click",()=>{if(!buf)return;const name=fileNameFor();save(wav(start,Math.min(dur(),start+len)),name);say("Downloaded "+name+". Add it to the clip list to keep its credits.")});
+
+/* ---------- clip list ---------- */
+const F=["title","artist","year","group","bpm","label","src","by","notes"];
+function formData(){const d={};F.forEach(k=>d[k]=$("#m-"+k).value.trim());return d}
+function fillForm(d){F.forEach(k=>$("#m-"+k).value=d[k]??"")}
+$("#save").addEventListener("click",()=>{
+  const d=formData();if(!d.title&&!d.artist){say("Add at least a song title or artist.",true);return}
+  const rec=Object.assign({},d,{start,len,end:start+len,audioFile:srcName,file:fileNameFor()});
+  if(editing){const i=list.findIndex(c=>c.id===editing);if(i>-1)list[i]=Object.assign(list[i],rec);say("Updated clip "+(i+1)+".")}
+  else{rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);list.push(rec);say("Added as clip "+list.length+".")}
+  editing=null;$("#save").textContent="Add to clip list";store();renderList();
+});
+$("#newClip").addEventListener("click",()=>{editing=null;fillForm({});$("#save").textContent="Add to clip list";say("Form cleared.")});
+function renderList(){
+  $("#rows").innerHTML=list.length?list.map((c,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(c.title)}</b><br>${esc(c.artist)}${c.year?" · "+esc(c.year):""}</td><td>${esc(c.group)}</td><td class="n">${fmt(c.start)}–${fmt(c.end)}</td><td class="n">${esc(c.bpm)}</td><td>${esc(c.file)}</td><td><div class="acts"><button data-e="${esc(c.id)}">Edit</button><button data-u="${esc(c.id)}" aria-label="Move up">↑</button><button data-d="${esc(c.id)}">Delete</button></div></td></tr>`).join(""):`<tr class="none"><td colspan="7">No clips yet. Cut a moment, fill in its credits and press “Add to clip list”.</td></tr>`;
+  $("#box").value=JSON.stringify(list,null,2);
+}
+$("#rows").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const id=b.dataset.e||b.dataset.u||b.dataset.d,i=list.findIndex(c=>c.id===id);if(i<0)return;
+  if(b.dataset.e){const c=list[i];editing=id;fillForm(c);len=c.len||15;$("#len").value=len;setStart(c.start||0);$("#save").textContent="Update clip "+(i+1);
+    say(buf&&srcName===c.audioFile?"Editing clip "+(i+1)+".":"Editing clip "+(i+1)+". Load “"+(c.audioFile||"the song")+"” to re-cut the audio.");$("#h-meta").scrollIntoView({behavior:"smooth"})}
+  if(b.dataset.u&&i>0){[list[i-1],list[i]]=[list[i],list[i-1]];store();renderList()}
+  if(b.dataset.d){list.splice(i,1);if(editing===id){editing=null;$("#save").textContent="Add to clip list"}store();renderList()}
+});
+function sources(){return list.map((c,i)=>{const bits=[`${i+1}. ${c.artist||"Unknown artist"}, “${c.title||"Untitled"}”${c.year?" ("+c.year+")":""}.`];
+  if(c.label)bits.push(c.label+".");bits.push(`Excerpt ${fmt(c.start)}–${fmt(c.end)}.`);if(c.src)bits.push("Source: "+c.src+(c.by?" (uploaded by "+c.by+")":"")+".");return bits.join(" ")}).join("\n")}
+async function copy(t,label){try{await navigator.clipboard.writeText(t);say(label+" copied.")}catch(e){const b=$("#box");b.value=t;b.focus();b.select();say("Copy was blocked. The text is selected in the box: press Ctrl/Cmd+C.",true)}}
+$("#xSources").addEventListener("click",()=>{if(!list.length)return say("The clip list is empty.",true);const t=sources();$("#box").value=t;copy(t,"Sources list")});
+$("#xJson").addEventListener("click",()=>save(new Blob([JSON.stringify(list,null,2)],{type:"application/json"}),"clip-list.json"));
+$("#xCsv").addEventListener("click",()=>{const H=["#","Title","Artist","Year","Chapter","Start","End","Length","BPM","Label","Source","Uploaded by","File","Notes"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const rows=list.map((c,i)=>[i+1,c.title,c.artist,c.year,c.group,fmt(c.start),fmt(c.end),c.len,c.bpm,c.label,c.src,c.by,c.file,c.notes].map(q).join(","));
+  save(new Blob(["﻿"+[H.map(q).join(","),...rows].join("\n")],{type:"text/csv"}),"clip-list.csv")});
+$("#xImport").addEventListener("click",()=>{try{const d=JSON.parse($("#box").value);if(!Array.isArray(d))throw 0;
+  list=d.filter(x=>x&&typeof x==="object").map(x=>{const r={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6))};F.forEach(k=>r[k]=String(x[k]??""));
+    r.start=+x.start||0;r.len=+x.len||15;r.end=r.start+r.len;r.file=String(x.file||"");r.audioFile=String(x.audioFile||"");return r});
+  store();renderList();say("Imported "+list.length+" clips.")}catch(e){say("Couldn’t read that. Paste the full JSON from Download JSON.",true)}});
+$("#xClear").addEventListener("click",()=>$("#dlg").classList.add("on"));
+$("#clrNo").addEventListener("click",()=>$("#dlg").classList.remove("on"));
+$("#clrYes").addEventListener("click",()=>{list=[];editing=null;store();renderList();$("#dlg").classList.remove("on");say("List cleared.")});
+
+renderList();setStart(0);
+}
+</script>
+</body>
+</html>
