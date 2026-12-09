@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wait for the Mambo</title>
+<meta name="claude:search" content="A personal scroll story about growing up Dominican American, told through eight merengue songs across four decades. Readers scroll from the warm daylight colours of inherited music to the night colours of New York, and play a short clip on each song card. Built like a club flyer: big condensed type, bold colour fields, play buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud, personal; a first-person story with a party in it.
+   IDEA: a merengue club flyer that turns from Santiago daylight into New York night as you scroll.
+   PICTURE: eight equalizer bars, one per song, coloured by decade; they dance when a clip plays.
+   COLOUR and TYPE: flag red, mango and night indigo with sequin pink; Anton titles, Work Sans text.
+   LAYOUT: full-width chapter bands; story column then two song cards; stacks on phones. */
+:root{color-scheme:light dark;
+--red:light-dark(#c8102e,#8f0b21);--cream:#fff3e0;
+--sun:light-dark(#f6a823,#3b2408);--sunInk:light-dark(#1d0b06,#ffd99a);
+--night:light-dark(#15133a,#0b0a1f);--nightInk:#fff3e0;--pink:#ff5d8f;--gold:#ffc53d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip;background:var(--night);color:var(--nightInk)}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(40px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+p{max-width:62ch}
+a{color:inherit}
+.draft{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:var(--cream);min-height:92vh;display:grid;align-content:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(56px,11vw,132px);letter-spacing:.01em}
+.hero .lede{font-size:clamp(18px,2.2vw,22px);margin:18px 0 0}
+.eq{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,14px);height:clamp(220px,40vh,380px)}
+.eq i{flex:1;border-radius:6px 6px 0 0;transform-origin:bottom;transition:transform .3s}
+.eq i.dr{background:var(--gold)}.eq i.ny{background:#1d1a52;box-shadow:inset 0 6px 0 var(--pink)}
+.eq i.on{animation:bounce .42s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:scaleY(.55)}to{transform:scaleY(1.05)}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--gold)}
+.legend span.ny::before{background:#1d1a52;box-shadow:inset 0 3px 0 var(--pink)}
+.go{display:inline-block;margin-top:26px;padding:12px 22px;min-height:44px;border-radius:99px;background:var(--cream);color:var(--red);font-weight:600;text-decoration:none}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.eq{height:200px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Wait for the Mambo</h1>
+      <p class="lede">Growing up Dominican American, told through eight merengue songs, two from each decade.</p>
+      <p>Before I knew what a mambo was, I knew Las Chicas del Can. The dresses, the hair, the moves, and an all-women band owning the stage. I wanted to be them.</p>
+      <a class="go" href="#intro">Start scrolling ↓</a>
+    </div>
+    <div>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+      <div class="legend"><span>The merengue I inherited (DR)</span><span class="ny">The merengue I lived (NYC)</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.intro{background:var(--night);color:var(--nightInk)}
+.intro h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px}
+.intro .frame{font-size:clamp(19px,2.4vw,24px);font-style:italic;color:var(--gold);max-width:40ch}
+</style>
+<section class="band intro" id="intro">
+  <div class="wrap">
+    <p class="frame">This is how I hear merengue's story: first rooted in the DR, then pulled toward New York.</p>
+    <h2>Merengue became medicine</h2>
+    <p>Merengue isn't just music. It's the story of colonialism, carried in three instruments: the güira, the tambora and the accordion. Taíno, Africa and Europe. It grew out of the political and economic struggles of the 19th and 20th centuries as a way to cope, a reaction to history, kind of like hip hop. That's why it matters so much to us.</p>
+    <p>Every merengue has a <strong>mambo</strong>: the part where the singing drops out and the horns and chants take over. It's the moment everyone lets go. On each song below, press play and wait for it.</p>
+    <span class="draft">Draft text written from my notes, still being edited</span>
+  </div>
+</section>
+
+<style>
+.ch.dr{background:var(--sun);color:var(--sunInk)}
+.ch.ny{background:var(--night);color:var(--nightInk)}
+.ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.ch .tag{font-size:14px;font-weight:600;margin:0 0 8px}
+.ch h2{font-size:clamp(40px,7vw,84px)}
+.ch h3{font-size:clamp(26px,3.4vw,36px);margin:6px 0 18px}
+.cards{display:grid;gap:18px;align-content:start}
+.card{border-radius:14px;padding:20px;background:rgba(255,255,255,.22);border:1px solid rgba(0,0,0,.12)}
+.ny .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.card .song{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1.1}
+.card .artist{font-size:15px;opacity:.85;margin:2px 0 14px}
+.row{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--red);color:var(--cream);font-size:18px}
+.ny .play{background:var(--pink);color:#15133a}
+.play:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(0,0,0,.15);overflow:hidden}
+.ny .bar{background:rgba(255,255,255,.15)}
+.bar b{display:block;height:100%;width:0;background:currentColor}
+.time{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hit{margin:16px 0 0;font-size:19px}
+.hit em{font-style:normal;font-size:13px;display:block;opacity:.75}
+@media(max-width:760px){.ch .wrap{grid-template-columns:1fr}}
+</style>
+<main id="chapters"></main>
+
+<style>
+.end{background:var(--red);color:var(--cream)}
+.end h2{font-size:clamp(36px,6vw,72px);margin-bottom:18px}
+.end .big{font-size:clamp(20px,2.6vw,26px)}
+.credits{background:var(--night);color:var(--nightInk);font-size:15px}
+.credits h3{font-size:26px;margin:0 0 12px}
+.credits ol{padding-left:1.3em;margin:0 0 28px}
+.credits li{margin-bottom:6px}
+.credits .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+@media(max-width:760px){.credits .grid{grid-template-columns:1fr}}
+</style>
+<section class="band end">
+  <div class="wrap">
+    <h2>An Earthiopean</h2>
+    <p class="big">My whole life I've been told I'm not Dominican enough, or not American enough. Today I'm an alien in both cultures. As a wise man once said, I'm an Earthiopean.</p>
+    <p>But the mambo still hits the same. If you're younger and want to start somewhere, start with Oro Sólido, Grupo Manía and Rokabanda. Then wait for the mambo.</p>
+    <span class="draft">Ending still in progress</span>
+  </div>
+</section>
+<footer class="band credits">
+  <div class="wrap grid">
+    <div>
+      <h3>Songs</h3>
+      <ol id="credits"></ol>
+      <p>Clips are short draft excerpts used for commentary in a class project. Final clips will be re-recorded at better quality.</p>
+    </div>
+    <div>
+      <h3>Sources</h3>
+      <p>UNESCO Intangible Cultural Heritage: “Music and dance of the merengue in the Dominican Republic.”</p>
+      <p>Sydney Hutchinson / iASO Records: “A History of Merengue,” on song structure and the mambo.</p>
+      <h3 style="margin-top:24px">How A.I. was used</h3>
+      <p>The story is mine. Claude (Anthropic) helped turn my written answers into draft chapter text and prepared the audio clips. A.I.-generated illustrations for each chapter are still to come.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const songs=[
+ {d:0,t:"Besos Callejeros",a:"Las Chicas del Can",h:"Respect isn’t bought.",u:"cCIiTvbIYyI"},
+ {d:0,t:"Las Pequeñas Cosas",a:"Miriam Cruz",h:"Cozy.",u:"MGwUkVaBhyI"},
+ {d:1,t:"Ya Viene el Lunes",a:"Los Hermanos Rosario",h:"Never play this on a Sunday.",u:"oAN6qlmwbG4"},
+ {d:1,t:"La Faldita",a:"Pochy y su Cocoband",h:"Thick thighs.",u:"wO512YLbgWM"},
+ {d:2,t:"La Tanguita Roja",a:"Oro Sólido",h:"Bat signal.",u:"iysjBoUNAi8"},
+ {d:2,t:"Se Encendió el Beeper",a:"Oro Sólido",h:"You have no idea, Green Lantern.",u:"mHD7ejJk0jM"},
+ {d:3,t:"Me Persiguen los Mamberos",a:"Omega El Fuerte",h:"Hip hop twist.",u:"nM1kv-o_xB8"},
+ {d:3,t:"No Te Vayas",a:"Anthony Santos",h:"Hold on to it.",u:"TR0L2wHdkbQ"}];
+const chapters=[
+ {k:"dr",n:"The ’80s",tag:"Dominican Republic · the merengue I inherited",h:"The music before me",
+  p:["My mom grew up in the countryside of Santiago and came to the United States at 13. By the time these bands were filling clubs, she was grown, and some nights she left me with my grandparents so she could go see Dominican artists perform live.",
+     "I knew the DR from her photographs. She loves photography. Dirt roads, funny-looking houses, and so much green."]},
+ {k:"dr",n:"The ’90s",tag:"Dominican Republic · the merengue I inherited",h:"The music at home",
+  p:["Merengue played at every party, every Saturday cleaning, every ride in the car.",
+     "I don’t remember not knowing how to dance.",
+     "I also always knew my life was different from my friends’. America makes sure you know."]},
+ {k:"ny",n:"The ’00s",tag:"New York · the merengue I lived",h:"The music I chose",
+  p:["Oro Sólido, Proyecto Uno, Ilegales. That’s when merengue stopped being my parents’ music and became mine.",
+     "I wasn’t a Dyckman or Washington Heights Dominican. I was Brooklyn and the Lower East Side: Ridgewood, Bushwick, Williamsburg.",
+     "I wanted to be a showgirl, dancing on Sábado Gigante. My family wasn’t artistic; they had fear where I had dreams. I never even tried."]},
+ {k:"ny",n:"The ’10s",tag:"New York · the merengue I carry",h:"The music I carry",
+  p:["Now it lives in one Spotify playlist with all my favorites.",
+     "When the mambo hits, it doesn’t matter which side of the water I’m on."]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('chapters').innerHTML=chapters.map((c,ci)=>`
+<section class="band ch ${c.k}" id="ch${ci}"><div class="wrap">
+ <div><p class="tag">${esc(c.tag)}</p><h2>${esc(c.n)}</h2><h3>${esc(c.h)}</h3>
+ ${c.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+ <div class="cards">${songs.map((s,i)=>s.d!==ci?'':`
+  <article class="card"><div class="song">${esc(s.t)}</div><div class="artist">${esc(s.a)}</div>
+  <div class="row"><button class="play" data-i="${i}" aria-label="Play ${esc(s.t)}">▶</button>
+  <div class="bar"><b id="b${i}"></b></div><span class="time" id="t${i}">0:15</span></div>
+  <p class="hit"><em>When the mambo hits</em>${esc(s.h)}</p></article>`).join('')}</div>
+</div></section>`).join('');
+document.getElementById('credits').innerHTML=songs.map(s=>`<li>${esc(s.a)}, “${esc(s.t)}.” <a href="https://www.youtube.com/watch?v=${esc(s.u)}">Source on YouTube</a></li>`).join('');
+const eq=document.getElementById('eq');
+const hts=[62,78,70,88,96,84,74,90];
+eq.innerHTML=songs.map((s,i)=>`<i class="${s.d<2?'dr':'ny'}" style="height:${hts[i]}%"></i>`).join('');
+const bars=[...eq.children];
+const audio=new Audio();let cur=-1;
+const btns=()=>document.querySelectorAll('.play');
+function reset(){btns().forEach(b=>b.textContent='▶');bars.forEach(b=>b.classList.remove('on'))}
+document.getElementById('chapters').addEventListener('click',e=>{
+ const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;
+ if(cur===i&&!audio.paused){audio.pause();return}
+ if(cur!==i){if(cur>=0){document.getElementById('b'+cur).style.width='0'};audio.src=`audio/clip${i+1}.mp3`;cur=i}
+ audio.play().catch(()=>{});});
+audio.addEventListener('play',()=>{reset();const b=document.querySelector(`.play[data-i="${cur}"]`);b.textContent='❚❚';bars.forEach(x=>x.classList.add('on'))});
+audio.addEventListener('pause',reset);
+audio.addEventListener('ended',()=>{reset();document.getElementById('b'+cur).style.width='0'});
+audio.addEventListener('timeupdate',()=>{const d=audio.duration||15,t=audio.currentTime;
+ document.getElementById('b'+cur).style.width=(t/d*100)+'%';
+ const r=Math.max(0,Math.ceil(d-t));document.getElementById('t'+cur).textContent='0:'+String(r).padStart(2,'0')});
+}
+</script>
+</body>
+</html>
