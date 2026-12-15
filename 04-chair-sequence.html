@@ -131,8 +131,8 @@
     /* Responsive grid for image cards */
     .grid-container {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
     }
 
     /* Card Item Style */
@@ -166,6 +166,28 @@
       color: var(--muted);
       margin-bottom: 0.85rem;
       user-select: none;
+    }
+
+    /* Images placed inside the placeholders */
+    .image-placeholder:has(img) {
+      aspect-ratio: auto;
+    }
+
+    .image-placeholder img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section headings */
+    .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: -0.75rem;
     }
 
     /* Clean label text without number prefix */
@@ -238,76 +260,75 @@
         <h2 class="page-title">04 CHAIR SEQUENCE</h2>
       </header>
 
-      <!-- Grid Cards -->
-      <section class="grid-container" aria-label="Chair Sequence Cards">
-        
+      <!-- The Sequence -->
+      <h3 class="section-title">The Sequence</h3>
+      <section class="grid-container" aria-label="The Sequence">
+
         <!-- Chair 1 -->
         <div class="card">
-          <div class="image-placeholder">Image 1</div>
-          <span class="label-title">chair 1</span>
+          <div class="image-placeholder"><img src="chair-images/chair-1.jpeg" alt="01 The bare prompt"></div>
+          <span class="label-title">01 The bare prompt</span>
         </div>
-        
+
         <!-- Chair 2 -->
         <div class="card">
-          <div class="image-placeholder">Image 2</div>
-          <span class="label-title">chair 2</span>
+          <div class="image-placeholder"><img src="chair-images/chair-2.jpeg" alt="02 Adjectives"></div>
+          <span class="label-title">02 Adjectives</span>
         </div>
 
         <!-- Chair 3 -->
         <div class="card">
-          <div class="image-placeholder">Image 3</div>
-          <span class="label-title">chair 3</span>
+          <div class="image-placeholder"><img src="chair-images/chair-3.jpeg" alt="03 The setting"></div>
+          <span class="label-title">03 The setting</span>
         </div>
 
         <!-- Chair 4 -->
         <div class="card">
-          <div class="image-placeholder">Image 4</div>
-          <span class="label-title">chair 4</span>
+          <div class="image-placeholder"><img src="chair-images/chair-4.jpeg" alt="04 The style"></div>
+          <span class="label-title">04 The style</span>
         </div>
 
         <!-- Chair 5 -->
         <div class="card">
-          <div class="image-placeholder">Image 5</div>
-          <span class="label-title">chair 5</span>
+          <div class="image-placeholder"><img src="chair-images/chair-5.jpeg" alt="05 The camera"></div>
+          <span class="label-title">05 The camera</span>
         </div>
 
         <!-- Chair 6 -->
         <div class="card">
-          <div class="image-placeholder">Image 6</div>
-          <span class="label-title">chair 6</span>
+          <div class="image-placeholder"><img src="chair-images/chair-6.jpeg" alt="06 The reference, marked up"></div>
+          <span class="label-title">06 The reference, marked up</span>
         </div>
 
         <!-- Chair 7 -->
         <div class="card">
-          <div class="image-placeholder">Image 7</div>
-          <span class="label-title">chair 7</span>
+          <div class="image-placeholder"><img src="chair-images/chair-7.jpeg" alt="07 What came back"></div>
+          <span class="label-title">07 What came back</span>
         </div>
 
-        <!-- Prompt 1 -->
-        <div class="card">
-          <div class="image-placeholder">Image 8</div>
-          <span class="label-title">prompt 1</span>
-        </div>
+      </section>
+
+      <!-- Chat GPT -->
+      <h3 class="section-title">Chat GPT</h3>
+      <section class="grid-container" aria-label="Chat GPT">
 
         <!-- ChatGPT 1 -->
         <div class="card">
-          <div class="image-placeholder">Image 9</div>
-          <span class="label-title">chatGPT 1</span>
+          <div class="image-placeholder"><img src="chair-images/ChatGPT-1.png" alt="Chat GPT 1"></div>
         </div>
 
         <!-- ChatGPT 2 -->
         <div class="card">
-          <div class="image-placeholder">Image 10</div>
-          <span class="label-title">chatGPT 2</span>
+          <div class="image-placeholder"><img src="chair-images/ChatGPT-2.png" alt="Chat GPT 2"></div>
         </div>
 
         <!-- ChatGPT 3 -->
         <div class="card">
-          <div class="image-placeholder">Image 11</div>
-          <span class="label-title">chatGPT 3</span>
+          <div class="image-placeholder"><img src="chair-images/ChatGPT-3.png" alt="Chat GPT 3"></div>
         </div>
 
       </section>
+
 
     </main>
 
