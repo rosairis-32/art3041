@@ -58,7 +58,7 @@ body.alive .bglines .drift.b{animation-duration:14s;animation-direction:reverse}
 .tile.pop{transform:scale(1.1);filter:brightness(1.18)}
 .screen{position:relative;flex:1;max-height:520px;min-height:250px;border:1.5px solid #f3efe233;border-radius:18px;overflow:hidden}
 .scene{position:absolute;inset:0;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.stage[data-s=s1] .sc-s1,.stage[data-s=s2] .sc-s2,.stage[data-s=s3] .sc-lanes,.stage[data-s=s4] .sc-swing,.stage[data-s=s5] .sc-feet,.stage[data-s=s6] .sc-hips,.stage[data-s=s7] .sc-turn,.stage[data-s=s8] .sc-s8,.stage[data-s=div] .sc-div{opacity:1;visibility:visible}
+.stage[data-s=s1] .sc-s1,.stage[data-s=s2] .sc-s2,.stage[data-s=s3] .sc-lanes,.stage[data-s=s4] .sc-swing,.stage[data-s=s5] .sc-feet,.stage[data-s=s6] .sc-hips,.stage[data-s=s7] .sc-turn,.stage[data-s=s8] .sc-s8,.stage[data-s=s9] .sc-card,.stage[data-s=div] .sc-div{opacity:1;visibility:visible}
 .toast{position:absolute;bottom:14px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:#0b0b09;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;z-index:2;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .sc-turn,.sc-feet,.sc-hips{padding-top:62px}
@@ -135,7 +135,7 @@ body.alive .bglines .drift.b{animation-duration:14s;animation-direction:reverse}
 .sc-lanes .chips{margin:0;gap:6px}
 .sc-lanes .chip{min-height:40px;padding:7px 14px;font-size:15px}
 .hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;background:var(--lime);color:#0b0b09;font-weight:700;padding:12px 22px;min-height:48px;border:0;border-radius:999px;display:none}
-body:not(.playing) .stage:not([data-s=s1]):not([data-s=div]) .hint{display:block}
+body:not(.playing) .stage:not([data-s=s1]):not([data-s=div]):not([data-s=s9]) .hint{display:block}
 #load{position:absolute;left:16px;top:12px;z-index:2;margin:0}
 </style>
     <button class="hint" id="hint">▶ Press play</button><p class="load" id="load" aria-live="polite"></p>
@@ -192,7 +192,21 @@ body:not(.playing) .stage:not([data-s=s1]):not([data-s=div]) .hint{display:block
     </svg></div>
 
 <style>
-.sc-s8{grid-template-rows:1fr auto auto;gap:10px;padding:14px 18px}
+.sc-s8{grid-template-rows:1fr auto auto;gap:10px;padding:14px 18px 28px}
+.screen{transition:background-color .2s}
+.tl em{position:absolute;top:14px;transform:translateX(-50%);font:700 12px "DM Sans",sans-serif;font-style:normal;color:var(--yel)}
+.cue.big{font-size:clamp(44px,7vw,68px);line-height:1;color:var(--ink)}
+.stage.mambo .cue{color:var(--lime);font-size:24px}
+.mtag{position:absolute;top:14px;left:16px;z-index:2;font:800 clamp(34px,6vw,60px)/1 Outfit,sans-serif;color:var(--yel);transform:rotate(-8deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.stage.mambo .mtag{transform:rotate(-8deg) scale(1)}
+.stage.mambo .mtag.hit{transform:rotate(-8deg) scale(1.12)}
+.stage.mambo .sc-s8 .sun{transform-box:view-box;transform-origin:282px 58px;animation:spin 3s linear infinite}
+.stage.mambo .sc-s8 .fronds{transform-box:view-box;transform-origin:74px 124px;animation:frond .78s ease-in-out infinite}
+.stage.mambo .sc-s8 .twk{transform-box:fill-box;transform-origin:center;animation:twinkle .39s ease-in-out infinite}
+.stage.mambo .sc-s8 .notes{animation:notes .78s ease-in-out infinite}
+.stage.mambo .sc-s8 .zig{animation:zig .39s linear infinite}
+.stage.mambo #follow2.spin{animation:twirl .78s ease-in-out}
+@keyframes twirl{0%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(0)}50%{transform:scaleX(-1)}}
 .sc-s8 .art{max-height:100%}
 .cue{font-family:Outfit,sans-serif;font-weight:700;font-size:20px;text-align:center;min-height:1.3em;color:var(--yel)}
 .tl{position:relative;width:100%;height:10px;border-radius:5px;background:#f3efe222}
@@ -203,8 +217,29 @@ body:not(.playing) .stage:not([data-s=s1]):not([data-s=div]) .hint{display:block
 .speed button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px;color:var(--ink)}
 .speed button[aria-pressed=true]{background:var(--lime);color:#0b0b09}
 </style>
-    <div class="scene sc-s8"><svg class="art" viewBox="0 0 340 320" aria-hidden="true"></svg><div class="cue" id="cue"></div><div class="tl" id="tl"><b id="tlb"></b></div></div>
+    <div class="scene sc-s8"><div class="mtag" id="mtag" aria-hidden="true">¡Mambo!</div><svg class="art" viewBox="0 0 340 320" aria-hidden="true"></svg><div class="cue" id="cue"></div><div class="tl" id="tl"><b id="tlb"></b></div></div>
     <div class="speed" id="speed" role="group" aria-label="Song speed"><button data-r=".6" aria-pressed="false">Slow</button><button data-r=".8" aria-pressed="false">Medium</button><button data-r="1" aria-pressed="true">Full</button></div>
+<style>
+.sc-card{padding:14px}
+.dcard{position:relative;width:min(100%,420px);max-height:100%;overflow:hidden;background:var(--ink);color:#0b0b09;border-radius:16px;padding:14px 18px 16px;display:grid;gap:8px}
+.dcard .strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.dcard .strip i{aspect-ratio:1;border-radius:4px}
+.dcard h3{font:800 clamp(24px,3vw,32px)/1 Outfit,sans-serif;margin:4px 0 0}
+.dcard .who{font:700 19px/1.2 Outfit,sans-serif;padding-right:92px;overflow-wrap:anywhere}
+.dcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:2px 0 0;font-size:15px;line-height:1.35}
+.dcard dt{color:#0b0b09a6}.dcard dd{margin:0;font-weight:700}
+.stamp{position:absolute;right:14px;top:50px;width:88px;height:88px;border-radius:50%;background:var(--me);border:2px dashed #0b0b09;display:grid;place-items:center;text-align:center;font:800 11px/1.15 Outfit,sans-serif;transform:rotate(-12deg);padding:8px}
+.stamp b{display:block;font-size:13px}
+.dcard .foot{font-size:13px;color:#0b0b09a6}
+</style>
+    <div class="scene sc-card"><div class="dcard" id="dcard">
+      <div class="strip"><i style="background:var(--lime)"></i><i style="background:var(--org)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i><i style="background:var(--lime)"></i><i style="background:var(--org)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i></div>
+      <h3>Dance card</h3>
+      <div class="who" id="dcName">A new dancer</div>
+      <div class="stamp"><span>Danced<b>La Dueña del Swing</b></span></div>
+      <dl id="dcRows"></dl>
+      <div class="foot" id="dcDate"></div>
+    </div></div>
   </div>
   <div class="tiles" id="tBot"></div>
 </aside>
@@ -304,8 +339,18 @@ body[data-role=lead] .r-follow,body[data-role=follow] .r-lead{display:none}
 
 <section class="step" data-s="s8"><div class="card">
   <h2>Dance the whole song</h2>
-  <div class="row"><button class="btn" id="full">Play from the top</button></div>
-  <p>Follow the cues.</p>
+  <p>Follow the cues. When the mambo hits, go all out.</p>
+  <div class="row"><button class="btn" id="full">Play from the top</button><button class="btn alt" id="nearM">Skip to the mambo ⏭</button></div>
+</div></section>
+
+<style>
+.name{display:block;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:none;color:var(--ink);width:min(100%,320px);margin:6px 0 18px}
+</style>
+<section class="step" data-s="s9"><div class="card">
+  <h2>Your dance card</h2>
+  <p>Add your name, then take a screenshot to share it.</p>
+  <label class="note" for="nm">Your name</label>
+  <input class="name" id="nm" maxlength="30" autocomplete="name" placeholder="Your name">
   <p class="note">By: Rosa I. Paula · Contact: <a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></p>
 </div></section>
 </div>
@@ -328,20 +373,21 @@ const col=k=>getComputedStyle(document.documentElement).getPropertyValue(L[k][1]
 const TC=['--lime','--org','--blue','--yel'],TG=['sun','palm','wave','star','drum','leaf'];
 const mk=(off)=>Array.from({length:10},(_,i)=>`<div class="tile" style="background:var(${TC[(i+off)%4]})"><svg><use href="#g-${TG[(i*5+off)%6]}"/></svg></div>`).join('');
 $('#tTop').innerHTML=mk(0);$('#tBot').innerHTML=mk(2);
-const tiles=[...document.querySelectorAll('.tile')];
+const tiles=[...document.querySelectorAll('.tile')];tiles.forEach(t=>t.dataset.bg=t.style.background);
 // copy still art into final scene
 $('.sc-s8 .art').innerHTML=$('.sc-s1 .art').innerHTML.replace('id="lead"','id="lead2"').replace('id="follow"','id="follow2"');
 // timeline markers
-const mix=new Audio('audio/mix.mp3');mix.preload='auto';mix.preservesPitch=true;
+const mix=new Audio('./mix.mp3');mix.preload='auto';mix.preservesPitch=true;
 const DUR=262;
-[[184,'--yel'],[202,'--blue']].forEach(([t,c])=>$('#tl').insertAdjacentHTML('beforeend',`<i style="left:${t/DUR*100}%;background:var(${c})"></i>`));
+const MAMBO=178;
+$('#tl').insertAdjacentHTML('beforeend',`<i style="left:${MAMBO/DUR*100}%;background:var(--yel)"></i><em style="left:${MAMBO/DUR*100}%">Mambo</em>`);
 
 const bIdx=t=>{let lo=0,hi=BEATS.length-1;if(t<BEATS[0])return -1;while(lo<hi){const m=(lo+hi+1)>>1;BEATS[m]<=t?lo=m:hi=m-1}return lo};
 const bA=t=>BEATS[Math.max(0,bIdx(t-.001)+1)];
 const clip=(a,n)=>{const s=bA(a),i=BEATS.indexOf(s);return{a:s,b:BEATS[Math.min(BEATS.length-1,i+n)]}};
 const T0=3.1,END=BEATS[BEATS.length-1];
 const CLIPS={intro:{a:T0,b:END},hear:{a:T0,b:END,st:1,cont:1},chorus:{...clip(202,80),st:1,msg:'Skipping ahead to the chorus'},dance:{a:T0,b:END},brk:{...clip(176,48),msg:'Skipping ahead to the break'},full:{a:T0,b:DUR,full:1}};
-const KEY={s1:null,s3:'hear',s4:'hear',div:null,s5:'dance',s6:'dance',s7:'dance',s8:'full'};
+const KEY={s1:null,s3:'hear',s4:'hear',div:null,s5:'dance',s6:'dance',s7:'dance',s8:'full',s9:'full'};
 const SKIP={chorus:'hear',brk:'dance'};
 let ck=null;const CL=new Proxy({},{get:()=>CLIPS[ck]||{a:0,b:1}});
 
@@ -352,11 +398,11 @@ let els={},mv=1,stemsOn=false;
 function applyVol(){if(!LOCAL)return;mix.volume=mv;for(const k in els)els[k].volume=on.has(k)?mv:0}
 function ramp(to,ms){if(!LOCAL)return Promise.resolve();const from=mv,t0=performance.now();return new Promise(r=>{const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms);mv=from+(to-from)*p;applyVol();p<1?requestAnimationFrame(f):r()};f()})}
 function ensureAC(){
- if(LOCAL){if(!els.dr)for(const k in L){const a=new Audio(`audio/${L[k][2]}.mp3`);a.preload='auto';els[k]=a}return}
+ if(LOCAL){if(!els.dr)for(const k in L){const a=new Audio(`./${L[k][2]}.mp3`);a.preload='auto';els[k]=a}return}
  if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);for(const k in L){const g=ac.createGain(),a=ac.createAnalyser();a.fftSize=1024;g.connect(a);a.connect(master);gains[k]=g;ans[k]=a}try{msrc=ac.createMediaElementSource(mix);msrc.connect(master)}catch(e){}}if(ac.state==='suspended')ac.resume();}
 function loadStems(){if(LOCAL){ensureAC();return Promise.resolve()}if(bufs)return Promise.resolve();if(loading)return loading;ensureAC();
  const ks=Object.keys(L),got={},tot={};const show=()=>{const g=Object.values(got).reduce((a,b)=>a+b,0),t=Object.values(tot).reduce((a,b)=>a+b,0);$('#load').textContent=t?`Loading the band… ${Math.round(g/1048576)} of ${Math.round(t/1048576)} MB`:'Loading the band…'};
- loading=Promise.all(ks.map(async k=>{const r=await fetch(`audio/${L[k][2]}.mp3`);tot[k]=+r.headers.get('Content-Length')||0;const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;got[k]=n;show()}const u=new Uint8Array(n);let o=0;for(const c of ch){u.set(c,o);o+=c.length}return[k,await ac.decodeAudioData(u.buffer)]})).then(r=>{bufs=Object.fromEntries(r);$('#load').textContent=''});
+ loading=Promise.all(ks.map(async k=>{const r=await fetch(`./${L[k][2]}.mp3`);tot[k]=+r.headers.get('Content-Length')||0;const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;got[k]=n;show()}const u=new Uint8Array(n);let o=0;for(const c of ch){u.set(c,o);o+=c.length}return[k,await ac.decodeAudioData(u.buffer)]})).then(r=>{bufs=Object.fromEntries(r);$('#load').textContent=''});
  return loading}
 function stopStems(){if(LOCAL){for(const k in els)els[k].pause();stemsOn=false;return}srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]}
 function setGains(){if(LOCAL)applyVol();else if(ac)for(const k in L)gains[k].gain.setTargetAtTime(on.has(k)?1:0,ac.currentTime,.06);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',on.has(c.dataset.k)))}
@@ -385,6 +431,7 @@ function setPlaying(p){playing=p;$('#snd').textContent=p?'Pause':'Play';document
 // sections
 function enter(el){const s=el.dataset.s;cur=s;$('#stage').dataset.s=s;document.body.classList.toggle('alive',s!=='s1');
  if(el.dataset.on)on=new Set(el.dataset.on.split(','));else on=new Set(Object.keys(L));
+ if(s!=='s8')setMambo(false);if(s==='s9')renderCard();
  const k=KEY[s];if(k!==ck&&!(ck&&SKIP[ck]===k&&(s==='s4'||s==='s7'))){const prev=ck;ck=k;startClip(prev!==null)}else setGains()}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)enter(e.target)},{rootMargin:'-48% 0px -48% 0px'});
 document.querySelectorAll('.step').forEach(s=>io.observe(s));
@@ -403,7 +450,7 @@ $('#ldr').classList.add('me');$('#tagL').textContent='You (lead)';
 document.querySelectorAll('.skip').forEach(b=>b.onclick=()=>{ck=b.dataset.go;saved=null;if(!playing)setPlaying(true);else startClip(false)});
 const SHORT={dr:'Drums',ba:'Bass',ot:'Horns',vo:'Voices'};
 $('#chips').innerHTML=Object.keys(L).map(k=>`<button class="chip" data-k="${k}" style="color:var(${L[k][1]})" aria-pressed="true">${SHORT[k]}</button>`).join('');
-$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;on.has(k)?on.delete(k):on.add(k);setGains()};
+$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;ST.mixed.add(k);on.has(k)?on.delete(k):on.add(k);setGains()};
 
 // drawing
 function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}return d}
@@ -423,6 +470,20 @@ function hips(t){const i=bIdx(t),f=i<0?0:(t-BEATS[i])/((BEATS[i+1]||BEATS[i]+.4)
  $('#knL').setAttribute('cx',kl[0]);$('#knL').setAttribute('cy',kl[1]);$('#knR').setAttribute('cx',kr[0]);$('#knR').setAttribute('cy',kr[1])}
 hips(0);
 
+const MI=BEATS.indexOf(MAMBO),ST={speeds:new Set(),mixed:new Set(),turn:0,song:false,mambo:false},SPN={'0.6':'Slow','0.8':'Medium','1':'Full'};
+let inMambo=false;
+function setMambo(v){if(v===inMambo)return;inMambo=v;$('#stage').classList.toggle('mambo',v);if(!v){tiles.forEach(t=>{t.style.background=t.dataset.bg});$('.screen').style.backgroundColor=''}}
+function cueFor(t,i){$('#cue').classList.remove('big');
+ if(t<30)return'Just count: 1-2, 1-2';if(t<160)return'March · soften the knees';
+ if(t<MAMBO){const left=MI-i;if(left>0&&left<=8){$('#cue').classList.add('big');return String(left)}return'Get ready… the mambo is coming'}
+ if(t<186)return'¡Mambo! Go all out';if(t<DUR-14)return i%8>=4?'Turn!':'Bigger steps · loose hips';return'All the way to the end!'}
+function renderCard(){const nm=$('#nm').value.trim();$('#dcName').textContent=nm||'A new dancer';
+ const sp=['0.6','0.8','1'].filter(r=>ST.speeds.has(+r)).map(r=>SPN[r]);
+ const rows=[['Role',role==='lead'?'Lead':'Follow'],['Speed',sp.length?sp.join(' · '):'Not yet'],['Layers',ST.mixed.size?'Mixed '+[...ST.mixed].map(k=>SHORT[k]).join(', '):'Heard all four'],['Turn',ST.turn>=8?'Practiced ✓':'Not yet'],['Mambo',ST.mambo?'Caught it ✓':'Not yet: play the full song']];
+ $('#dcRows').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ $('#dcDate').textContent=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+$('#nm').addEventListener('input',renderCard);
+$('#nearM').onclick=()=>{ck='full';rate=1;if(!playing){saved={k:'full',t:MAMBO-14};setPlaying(true)}else{saved=null;startClip(false,MAMBO-14)}};
 function showFeet(odd){const leftNow=role==='lead'?!odd:!!odd;
  $('#fL').classList.toggle('on',leftNow);$('#fR').classList.toggle('on',!leftNow);$('#fSay').innerHTML=`${leftNow?'Left':'Right'} · <b>${odd?2:1}</b>`}
 function onBeat(i){
@@ -433,7 +494,12 @@ function onBeat(i){
  $('#foll').style.transform=`rotate(${Math.floor(i/8)*360+(turning?(c8-3)*90:0)}deg)`;
  ['fl2','fr1'].forEach(id=>$('#'+id).classList.toggle('on',!odd));['fr2','fl1'].forEach(id=>$('#'+id).classList.toggle('on',!!odd));
  $('#tSay').textContent=turning?`Turn ${c8-3}`:`${c8+1}`;
- if(cur==='s8'&&!reduce)['lead2','follow2'].forEach((id,j)=>{const e=document.getElementById(id);if(e)e.style.transform=`rotate(${(odd^j?1:-1)*2.5}deg)`});
+ if(cur==='s7')ST.turn++;
+ if(cur==='s8'&&!reduce){const a=inMambo?7:2.5;['lead2','follow2'].forEach((id,j)=>{const e=document.getElementById(id);if(e)e.style.transform=`rotate(${(odd^j?1:-1)*a}deg)`});
+  if(inMambo){tiles.forEach((t,j)=>{t.style.background=`var(${TC[(j+i)%4]})`;t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),110)});
+   const sc=$('.screen');sc.style.backgroundColor=`color-mix(in srgb,var(${TC[i%4]}) 22%,transparent)`;setTimeout(()=>{sc.style.backgroundColor=''},150);
+   $('#mtag').classList.toggle('hit',!odd);
+   if(i%8===4){const f=$('#follow2');f.classList.remove('spin');void f.getBoundingClientRect();f.classList.add('spin')}}}
 }
 function frame(){
  if(playing){const t=songT(),c=CL[cur];
@@ -443,10 +509,11 @@ function frame(){
   if(cur==='s6')hips(t);
   if(mode==='stems'){for(const k in L){hist[k].push(on.has(k)?level(k):0);if(hist[k].length>140)hist[k].shift()}
    if(cur==='s3')drawLanes($('#lanes'),['dr','ba','ot','vo']);if(cur==='s4')drawLanes($('#vlane'),['vo'])}
-  if(cur==='s8'){$('#tlb').style.width=(t/DUR*100)+'%';$('#cue').textContent=t>184&&t<196?'Turn on the break!':t>=202?'Listen for “swing”':t<30?'Just count: 1-2, 1-2':'March · soften the knees'}}
+  if(ck==='dance'||ck==='brk')ST.speeds.add(rate);
+  if(cur==='s8'&&ck==='full'){ST.speeds.add(1);$('#tlb').style.width=(t/DUR*100)+'%';$('#cue').textContent=cueFor(t,i);setMambo(t>=MAMBO);if(t>=MAMBO+4)ST.mambo=true}}
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-mix.onended=()=>{if(ck==='full')setPlaying(false)};
+mix.onended=()=>{if(ck==='full'){ST.song=true;setPlaying(false);setMambo(false);$('#cue').classList.remove('big');$('#cue').textContent='That’s the song! Your dance card is next ↓'}};
 }
 </script>
 </body>
