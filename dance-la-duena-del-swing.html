@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dance La Dueña del Swing</title>
+<meta name="claude:search" content="An interactive scroll story that teaches you to hear and dance merengue using the song La Dueña del Swing. Readers press play, tap along to the beat, hear the drums, bass, horns and vocals one layer at a time, hear the call and response, then pick lead or follow and follow animated footprints for the basic step, hip motion and a partner turn. Styled like a black linocut album cover with bright lime, orange, blue and yellow tiles and clean modern type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b09;--ink:#f3efe2;--lime:#c6f432;--org:#ff8a2b;--blue:#5ec8f2;--yel:#ffd93b;--mute:#f3efe299;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:.45em}
+p{margin:0 0 1em}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.l-dr{color:var(--lime)}.l-ba{color:var(--org)}.l-ot{color:var(--blue)}.l-vo{color:var(--yel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-role="lead">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-sun" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M9 9l4 4M27 27l4 4M31 9l-4 4M13 27l-4 4"/></symbol>
+<symbol id="g-palm" viewBox="0 0 40 40"><path d="M21 36c-2-8-1-16 1-22M22 14c-5-4-11-4-15-1M22 14c4-5 10-6 14-4M22 14c-2-5-7-8-11-8M22 14c3 2 6 7 6 11"/></symbol>
+<symbol id="g-wave" viewBox="0 0 40 40"><path d="M4 16c4-5 8-5 12 0s8 5 12 0 6-4 8-2M4 27c4-5 8-5 12 0s8 5 12 0 6-4 8-2"/></symbol>
+<symbol id="g-star" viewBox="0 0 40 40"><path d="M20 5l3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/></symbol>
+<symbol id="g-drum" viewBox="0 0 40 40"><ellipse cx="11" cy="20" rx="4" ry="11"/><ellipse cx="29" cy="20" rx="4" ry="11"/><path d="M11 9h18M11 31h18M14 10l4 20 4-20 4 20"/></symbol>
+<symbol id="g-leaf" viewBox="0 0 40 40"><path d="M8 32C8 18 18 8 32 8c0 14-10 24-24 24zM8 32L26 14"/></symbol>
+<symbol id="foot" viewBox="0 0 60 120"><path d="M30 118c-12 0-17-10-16-24 1-11 4-20 3-34-1-13 2-24 13-24s15 12 14 24c-1 14 2 23 3 34 1 14-5 24-17 24z"/><circle cx="16" cy="22" r="5.5"/><circle cx="27" cy="13" r="6.5"/><circle cx="39" cy="14" r="5.5"/><circle cx="47" cy="22" r="4.5"/><circle cx="52" cy="31" r="3.8"/></symbol>
+</defs></svg>
+
+<style>
+.bglines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;fill:none;stroke:var(--ink);stroke-linecap:round}
+.bglines path{stroke-width:1.1;opacity:.13}
+.bglines .drift{stroke-dasharray:6 14;opacity:.2}
+body.alive .bglines .drift{animation:drift 9s linear infinite}
+body.alive .bglines .drift.b{animation-duration:14s;animation-direction:reverse}
+@keyframes drift{to{stroke-dashoffset:-400}}
+</style>
+<svg class="bglines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-20 180C220 120 380 300 600 240S900 90 1040 160"/>
+<path class="drift" d="M-20 420C180 520 420 360 640 450S880 600 1040 520"/>
+<path d="M-20 700C260 640 360 820 620 760S860 660 1040 740"/>
+<path class="drift b" d="M120 -20C160 260 40 520 180 760S260 940 220 1040"/>
+<path d="M860 -20C800 240 960 460 840 700S900 900 880 1040"/>
+<path d="M-20 900C300 860 600 980 1040 880"/>
+</svg>
+
+<style>
+.story{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-width:1320px;margin:auto;padding:0 max(16px,3vw)}
+.stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px 28px 22px 0}
+.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.tile{aspect-ratio:1;border-radius:5px;display:grid;place-items:center;transition:transform .12s,filter .12s}
+.tile svg{width:72%;height:72%;fill:none;stroke:#0b0b09;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile.pop{transform:scale(1.1);filter:brightness(1.18)}
+.screen{position:relative;flex:1;max-height:520px;min-height:250px;border:1.5px solid #f3efe233;border-radius:18px;overflow:hidden}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.stage[data-s=s1] .sc-s1,.stage[data-s=s2] .sc-s2,.stage[data-s=s3] .sc-lanes,.stage[data-s=s4] .sc-swing,.stage[data-s=s5] .sc-feet,.stage[data-s=s6] .sc-hips,.stage[data-s=s7] .sc-turn,.stage[data-s=s8] .sc-s8,.stage[data-s=div] .sc-div{opacity:1;visibility:visible}
+.toast{position:absolute;bottom:14px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:#0b0b09;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .3s,transform .3s;z-index:2;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sc-turn,.sc-feet,.sc-hips{padding-top:62px}
+.sc-div{text-align:center;align-content:center;gap:10px}
+.sc-div .big{font-size:clamp(52px,8vw,104px)}
+.sc-div .big em{font-style:normal;color:var(--me);transition:color .3s}
+.dfeet{display:flex;justify-content:center;gap:16px}
+.dfeet svg{width:clamp(34px,5vw,52px);aspect-ratio:1/2;fill:var(--me);stroke:none;transition:fill .3s}
+.dfeet svg:first-child{transform:scaleX(-1)}
+.sc-div .cap b{color:var(--me)}
+.cap{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){
+ .story{display:block}
+ .stage{height:56vh;min-height:330px;padding:10px 0;gap:8px;z-index:3;background:var(--bg);border-bottom:1.5px solid #f3efe233}
+ .tiles{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+ .screen{min-height:0}
+}
+</style>
+<main class="story">
+<aside class="stage" id="stage" data-s="s1" aria-label="Animated stage">
+  <div class="tiles" id="tTop"></div>
+  <div class="screen"><div class="toast" id="toast" aria-live="polite"></div>
+    <div class="scene sc-div"><div class="big">Now,<br><em>dance it.</em></div><div class="dfeet" aria-hidden="true"><svg><use href="#foot"/></svg><svg><use href="#foot"/></svg></div><div class="cap" style="position:static">Part 2 · You <b id="roleName">lead</b></div></div>
+
+<style>
+.art{width:min(100%,440px);height:100%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .fl{fill:var(--lime);stroke:none}.art .fo{fill:var(--org);stroke:none}.art .fb{fill:var(--blue);stroke:none}.art .fy{fill:var(--yel);stroke:none}.art .fk{fill:#0b0b09}.art .fi{fill:var(--ink);stroke:none}
+.art .thin{stroke-width:1.3}
+.sway{transform-box:fill-box;transform-origin:50% 100%;transition:transform .18s}
+.sc-s1 #lead{animation:sway 1.56s ease-in-out infinite}
+.sc-s1 #follow{animation:sway 1.56s ease-in-out -.78s infinite,bob .78s ease-in-out infinite}
+.sc-s1 .fronds{transform-box:view-box;transform-origin:74px 124px;animation:frond 3.1s ease-in-out infinite}
+.sc-s1 .sun{transform-box:view-box;transform-origin:282px 58px;animation:spin 24s linear infinite}
+.sc-s1 .twk{transform-box:fill-box;transform-origin:center;animation:twinkle 1.56s ease-in-out infinite}
+.sc-s1 .twk.b{animation-delay:-.78s}
+.sc-s1 .notes{animation:notes 1.56s ease-in-out infinite}
+.sc-s1 .zig{animation:zig 1.56s linear infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes frond{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.55);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+@keyframes notes{0%,100%{opacity:.2;translate:0 4px}50%{opacity:1;translate:0 -4px}}
+@keyframes zig{to{transform:translateX(-24px)}}
+</style>
+    <div class="scene sc-s1"><svg class="art" viewBox="0 0 340 320" aria-label="Two dancers drawn like a linocut print, under a sun beside a palm">
+      <g class="thin sun"><circle class="fy" cx="282" cy="58" r="24"/><circle cx="282" cy="58" r="31"/><path d="M282 14v8M282 94v8M238 58h8M318 58h8M251 27l6 6M307 83l6 6M313 27l-6 6M257 83l-6 6"/></g>
+      <path d="M268 140l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" class="fi twk"/><path d="M24 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="fi twk b"/><path d="M300 226l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" class="fy twk b"/>
+      <path d="M58 290c6-56-2-112 16-166"/><g class="fronds"><path class="fl" d="M74 124c-12-22-36-30-60-22 22 2 40 12 60 22z"/><path class="fo" d="M74 124c8-24 34-36 58-30-22 4-42 14-58 30z"/><path class="fb" d="M74 124c-2-24-16-42-36-50 14 14 26 30 36 50z"/><path class="fy" d="M74 124c18 0 32 14 36 34-10-14-22-24-36-34z"/></g>
+      <path class="thin" d="M66 160l10 4M64 190l10 4M62 220l11 4M61 250l11 4"/>
+      <g class="sway" id="lead">
+        <circle cx="150" cy="74" r="16"/><path class="fk" d="M136 68c2-14 26-18 30-2-8-6-20-6-30 2z" style="fill:var(--ink)"/>
+        <path class="fl" d="M134 98h32l-4 66h-24z"/><path class="thin" d="M138 112h24M138 126h24M139 140h22M140 154h20" style="stroke:#0b0b09"/>
+        <path d="M150 90v8M164 104c14-8 26-22 32-34M136 106c-8 14-4 30 10 36 14 4 34-2 50 6"/>
+        <path d="M140 164l-14 54-6 58M160 164l14 54 8 56"/><path d="M112 278h14M176 276h14" style="stroke-width:4"/>
+      </g>
+      <g class="sway" id="follow">
+        <circle cx="222" cy="86" r="14"/><path d="M234 80c10 2 14 12 8 20" /><circle class="fo" cx="244" cy="102" r="6"/>
+        <path d="M222 100v12M210 116c-6-16-8-32-12-46M234 120c8 8 10 18 6 28"/>
+        <path class="fb" d="M208 112h28l-2 30h-24z"/>
+        <path class="fo" d="M210 142c-30 34-38 78-22 120h68c10-42 0-86-24-120z"/>
+        <path class="thin" d="M196 190l10 8 10-8 10 8 10-8 10 8M190 222l12 8 12-8 12 8 12-8 12 8 6-4M186 252h74" style="stroke:#0b0b09"/>
+        <circle class="fy" cx="212" cy="172" r="3"/><circle class="fy" cx="232" cy="168" r="3"/><circle class="fy" cx="222" cy="206" r="3"/><circle class="fy" cx="242" cy="210" r="3"/>
+        <path d="M206 262l-6 22M240 262l6 22"/><path d="M194 285h10M242 285h10" style="stroke-width:4"/>
+      </g>
+      <path class="thin notes" d="M190 36c6 6 6 14 0 20M200 30c10 10 10 22 0 32"/>
+      <path d="M8 300h324"/><g class="thin"><path class="zig" d="M-28 300l12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12"/></g>
+    </svg></div>
+
+<style>
+.sc-lanes,.sc-swing{padding:16px}
+.sc-lanes{grid-template-rows:auto minmax(0,1fr);place-items:stretch;gap:10px}
+.sc-lanes canvas,.sc-swing canvas{width:100%;height:100%}
+.sc-lanes .chips{margin:0;gap:6px}
+.sc-lanes .chip{min-height:40px;padding:7px 14px;font-size:15px}
+.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;background:var(--lime);color:#0b0b09;font-weight:700;padding:12px 22px;min-height:48px;border:0;border-radius:999px;display:none}
+body:not(.playing) .stage:not([data-s=s1]):not([data-s=div]) .hint{display:block}
+#load{position:absolute;left:16px;top:12px;z-index:2;margin:0}
+</style>
+    <button class="hint" id="hint">▶ Press play</button><p class="load" id="load" aria-live="polite"></p>
+    <div class="scene sc-lanes"><div class="chips" id="chips" role="group" aria-label="Turn layers on and off"></div><canvas id="lanes" aria-label="Live levels of drums, bass, horns and vocals"></canvas></div>
+    <div class="scene sc-swing"><canvas id="vlane" aria-label="Live vocal level"></canvas></div>
+
+<style>
+.feet{display:flex;gap:clamp(18px,4vw,40px);align-items:flex-end}
+.feet svg{width:clamp(60px,10vw,104px);aspect-ratio:1/2;fill:none;stroke:var(--ink);stroke-width:2.2;transition:fill .1s,stroke .1s,transform .1s}
+.feet svg.l{transform:scaleX(-1)}
+.feet svg.on{fill:var(--me);stroke:var(--me)}
+.feet svg.l.on{transform:scaleX(-1) translateY(-8px)}.feet svg.r.on{transform:translateY(-8px)}
+.sc-feet{align-content:center;justify-items:center;gap:18px}
+.say{font-family:Outfit,sans-serif;font-weight:700;font-size:24px;text-align:center;min-height:1.3em}
+.say b{color:var(--me)}
+</style>
+    <div class="scene sc-feet"><div class="feet"><svg class="l" id="fL"><use href="#foot"/></svg><svg class="r" id="fR"><use href="#foot"/></svg></div><div class="say" id="fSay">Left · Right</div></div>
+
+<style>
+.body{width:min(100%,300px);height:100%;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.body .leg{stroke:var(--blue);stroke-width:15}
+.body .belt{stroke:var(--yel);stroke-width:7}
+.body .kn{fill:var(--lime);stroke:none}
+.body #up{transform-origin:100px 150px;transform-box:view-box}
+</style>
+    <div class="scene sc-hips"><svg class="body" viewBox="0 0 200 300" aria-label="A dancer whose hips sway as the knees bend">
+      <path id="legL" class="leg"/><path id="legR" class="leg"/>
+      <path id="shoeL" style="stroke-width:6"/><path id="shoeR" style="stroke-width:6"/>
+      <g id="up"><path d="M76 82h48l-6 66H82z" style="fill:var(--org);stroke:none"/><path d="M82 98h36M82 114h35M83 130h33" style="stroke:#0b0b09;stroke-width:1.4"/>
+        <path d="M100 70v12M78 88c-16 8-22 24-14 36 4 6 14 4 22-2M122 88c16 8 22 24 14 36-4 6-14 4-22-2"/>
+        <circle cx="100" cy="50" r="17"/><path d="M84 46c2-18 30-22 34-2-10-8-24-8-34 2z" style="fill:var(--ink)"/></g>
+      <path id="hip" class="belt"/><circle id="knL" class="kn" r="5"/><circle id="knR" class="kn" r="5"/>
+      <path d="M30 292h140"/></svg><div class="cap">Hips follow the knees</div></div>
+
+<style>
+.couple{width:min(100%,380px);height:100%}
+.couple svg{fill:none}
+.pair{transform-box:fill-box;transform-origin:center;transition:transform .32s ease-in-out}
+.couple use{stroke-width:2.4;opacity:.45}
+#ldr use{stroke:var(--lime)}#ldr use.on{fill:var(--lime)}#foll use{stroke:var(--org)}#foll use.on{fill:var(--org)}
+.couple .me use{opacity:1}
+.arrow{stroke:var(--yel);stroke-width:3;fill:none;opacity:0;transition:opacity .3s}
+.turning .arrow{opacity:1}
+.tag{font:700 13px "DM Sans",sans-serif;fill:var(--ink)}
+</style>
+    <div class="scene sc-turn"><svg class="couple" viewBox="0 0 260 320" aria-label="Footprints of two dancers; the follow turns under the lead's arm">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--yel)"/></marker></defs>
+      <path class="arrow" d="M70 84A62 62 0 1 0 130 22" marker-end="url(#ah)"/>
+      <g class="pair" id="foll"><use id="fl1" href="#foot" x="94" y="38" width="34" height="68" transform="rotate(180 111 72)"/><use id="fr1" href="#foot" x="134" y="38" width="34" height="68" transform="rotate(180 151 72)"/></g>
+      <text class="tag" id="tagF" x="130" y="128" text-anchor="middle">Follow</text>
+      <g class="pair" id="ldr"><use id="fl2" href="#foot" x="94" y="210" width="34" height="68" transform="translate(222 0) scale(-1 1)"/><use id="fr2" href="#foot" x="134" y="210" width="34" height="68"/></g>
+      <text class="tag" id="tagL" x="130" y="302" text-anchor="middle">Lead</text>
+      <text id="tSay" x="130" y="172" text-anchor="middle" fill="var(--yel)" font-family="Outfit, sans-serif" font-size="22" font-weight="700"></text>
+    </svg></div>
+
+<style>
+.sc-s8{grid-template-rows:1fr auto auto;gap:10px;padding:14px 18px}
+.sc-s8 .art{max-height:100%}
+.cue{font-family:Outfit,sans-serif;font-weight:700;font-size:20px;text-align:center;min-height:1.3em;color:var(--yel)}
+.tl{position:relative;width:100%;height:10px;border-radius:5px;background:#f3efe222}
+.tl b{position:absolute;inset:0 auto 0 0;width:0;background:var(--lime);border-radius:5px}
+.tl i{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px}
+.speed{position:absolute;top:12px;right:12px;z-index:2;display:none;gap:4px;background:#0b0b09cc;border:1.5px solid #f3efe233;border-radius:999px;padding:4px}
+.stage[data-s=s5] .speed,.stage[data-s=s6] .speed,.stage[data-s=s7] .speed{display:flex}
+.speed button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px;color:var(--ink)}
+.speed button[aria-pressed=true]{background:var(--lime);color:#0b0b09}
+</style>
+    <div class="scene sc-s8"><svg class="art" viewBox="0 0 340 320" aria-hidden="true"></svg><div class="cue" id="cue"></div><div class="tl" id="tl"><b id="tlb"></b></div></div>
+    <div class="speed" id="speed" role="group" aria-label="Song speed"><button data-r=".6" aria-pressed="false">Slow</button><button data-r=".8" aria-pressed="false">Medium</button><button data-r="1" aria-pressed="true">Full</button></div>
+  </div>
+  <div class="tiles" id="tBot"></div>
+</aside>
+
+<style>
+.steps{padding:0 0 30vh}
+.step{min-height:100vh;display:flex;align-items:center;padding:24px 0}
+.step.sub{min-height:72vh}
+.step.div{min-height:120vh}
+.div h2{font-size:clamp(40px,5vw,60px)}
+.card{max-width:34em}
+.kick{font-size:15px;font-weight:700;color:var(--lime);margin-bottom:10px}
+h1{font-size:clamp(44px,6.4vw,82px);margin-bottom:.35em}
+h1 em{font-style:normal;color:var(--lime)}
+.lede{font-size:clamp(18px,1.8vw,21px)}
+.btn{border:0;border-radius:999px;background:var(--lime);color:#0b0b09;font-weight:700;padding:14px 26px;min-height:50px;font-size:17px}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.pad{flex:1 1 200px;min-height:84px;border-radius:18px;border:0;font-family:Outfit,sans-serif;font-weight:700;font-size:22px;color:#0b0b09;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pad:active{transform:scale(.97)}
+.fb{font-weight:700;min-height:1.6em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border-radius:999px;border:1.5px solid currentColor;background:none;padding:9px 16px;min-height:44px;font-weight:700;opacity:.4}
+.chip[aria-pressed=true]{opacity:1;background:color-mix(in srgb,currentColor 16%,transparent)}
+.note{font-size:14px;color:var(--mute)}
+body[data-role=lead]{--me:var(--lime)}body[data-role=follow]{--me:var(--org)}
+body[data-role=lead] .r-follow,body[data-role=follow] .r-lead{display:none}
+.skip{margin:4px 0 14px}
+#roles .btn[aria-pressed=false]{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+#roles .btn[aria-pressed=true]{background:var(--lime);color:#0b0b09;border:1.5px solid var(--lime)}
+#roles .btn[data-role=follow][aria-pressed=true]{background:var(--org);border-color:var(--org)}
+.load{font-size:14px;color:var(--mute);min-height:1.4em}
+@media(max-width:820px){.steps{padding-top:4vh}.step{min-height:86vh}.step.sub{min-height:64vh}.step.div{min-height:100vh}.card{background:var(--bg);padding:6px 0}}
+</style>
+<div class="steps">
+
+<section class="step" data-s="s1"><div class="card">
+  <div class="kick">Los Hermanos Rosario · “La Dueña del Swing”</div>
+  <h1>Learn to <em>hear</em> it.<br>Learn to dance.</h1>
+  <div class="row"><button class="btn" id="start">Press play</button></div>
+</div></section>
+
+<section class="step" data-s="s3" data-on="dr"><div class="card">
+  <div class="kick">Part 1 · Hear it</div>
+  <h2>The <span class="l-dr">drums</span></h2>
+  <p>The güira scrapes. The tambora answers.</p>
+</div></section>
+<section class="step sub" data-s="s3" data-on="dr,ba"><div class="card">
+  <h2>+ <span class="l-ba">Bass</span></h2>
+  <p>Feel it land on the 1.</p>
+</div></section>
+<section class="step sub" data-s="s3" data-on="dr,ba,ot"><div class="card">
+  <h2>+ <span class="l-ot">Horns, sax, piano</span></h2>
+  <p>The shine on top.</p>
+</div></section>
+<section class="step sub" data-s="s3" data-on="dr,ba,ot,vo"><div class="card">
+  <h2>+ <span class="l-vo">Voices</span></h2>
+  <p>The whole song. Use the buttons to turn any layer on or off.</p>
+</div></section>
+
+<section class="step" data-s="s4" data-on="vo"><div class="card">
+  <h2>Call and <span class="l-vo">response</span></h2>
+  <p>The singer calls. The group answers: <strong>swing</strong>.</p>
+  <button class="btn alt skip" data-go="chorus">Skip to the chorus ⏭</button>
+</div></section>
+<section class="step sub" data-s="s4" data-on="dr,ba,ot,vo"><div class="card">
+  <h2>Now with the band</h2>
+  <p>The answer always lands in the same spot. Feel it?</p>
+</div></section>
+
+<section class="step div" data-s="div"><div class="card">
+  <div class="kick">Part 2 · Dance it</div>
+  <h2>Stand up.</h2>
+  <p>Are you leading or following?</p>
+  <div class="row" id="roles"><button class="btn" data-role="lead" aria-pressed="true">I'll lead</button><button class="btn alt" data-role="follow" aria-pressed="false">I'll follow</button></div>
+  <p class="note">You can switch anytime.</p>
+</div></section>
+
+<section class="step" data-s="s5"><div class="card">
+  <h2>March in place</h2>
+  <p>Small steps. One per beat. Feet close together.</p>
+  <p>Start with your <strong class="startfoot">left</strong> foot.</p>
+</div></section>
+
+<section class="step" data-s="s6"><div class="card">
+  <h2>Bend your knees</h2>
+  <p>Keep marching. Let each knee bend as you step.</p>
+  <p>The hips move on their own. Don't push them.</p>
+</div></section>
+
+<section class="step" data-s="s7"><div class="card">
+  <h2>Add a turn</h2>
+  <button class="btn alt skip" data-go="brk">Skip to the break ⏭</button>
+  <p class="r-lead">Hold hands. Lift your left hand. Your partner turns under it in 4 steps. Keep marching.</p>
+  <p class="r-follow">Hold hands. When your partner lifts their hand, turn under it to your right in 4 steps. Keep marching.</p>
+</div></section>
+
+<section class="step" data-s="s8"><div class="card">
+  <h2>Dance the whole song</h2>
+  <div class="row"><button class="btn" id="full">Play from the top</button></div>
+  <p>Follow the cues.</p>
+  <p class="note">By: Rosa I. Paula · Contact: <a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></p>
+</div></section>
+</div>
+</main>
+
+<style>
+.snd{position:fixed;right:16px;bottom:16px;z-index:5;background:var(--ink);color:#0b0b09;border:0;border-radius:999px;padding:12px 20px;font-weight:700;min-height:48px}
+</style>
+<button class="snd" id="snd">Play</button>
+
+<script>
+{
+const BEATS=[3.48,3.85,4.25,4.64,5.02,5.41,5.8,6.2,6.57,6.94,7.34,7.73,8.13,8.5,8.89,9.29,9.66,10.05,10.45,10.84,11.24,11.63,12.01,12.4,12.79,13.17,13.56,13.93,14.33,14.7,15.09,15.49,15.86,16.25,16.65,17.02,17.41,17.79,18.18,18.58,18.97,19.34,19.74,20.13,20.5,20.9,21.29,21.66,22.06,22.43,22.82,23.22,23.59,23.99,24.36,24.75,25.15,25.52,25.91,26.31,26.68,27.07,27.47,27.86,28.23,28.63,29.02,29.42,29.79,30.19,30.58,30.95,31.35,31.74,32.14,32.53,32.9,33.27,33.67,34.06,34.46,34.85,35.23,35.62,35.99,36.39,36.76,37.15,37.52,37.92,38.31,38.71,39.08,39.47,39.87,40.26,40.63,41.03,41.42,41.8,42.19,42.59,42.96,43.33,43.72,44.12,44.51,44.88,45.28,45.67,46.05,46.44,46.84,47.21,47.6,48,48.37,48.76,49.16,49.55,49.92,50.32,50.69,51.08,51.48,51.87,52.24,52.64,53.01,53.41,53.8,54.17,54.57,54.96,55.33,55.73,56.1,56.49,56.89,57.26,57.66,58.05,58.45,58.82,59.21,59.61,59.98,60.37,60.74,61.14,61.51,61.9,62.3,62.69,63.09,63.48,63.85,64.25,64.64,65.02,65.41,65.81,66.18,66.57,66.94,67.34,67.73,68.1,68.5,68.89,69.27,69.66,70.06,70.43,70.82,71.22,71.61,71.98,72.38,72.75,73.14,73.51,73.91,74.3,74.67,75.07,75.47,75.84,76.23,76.63,77,77.39,77.79,78.18,78.55,78.95,79.34,79.71,80.11,80.48,80.88,81.25,81.64,82.04,82.43,82.8,83.2,83.59,83.99,84.36,84.75,85.12,85.52,85.89,86.28,86.68,87.08,87.45,87.84,88.24,88.61,89,89.4,89.77,90.16,90.56,90.93,91.32,91.7,92.09,92.48,92.88,93.25,93.65,94.04,94.41,94.81,95.18,95.57,95.97,96.34,96.73,97.13,97.52,97.89,98.29,98.69,99.06,99.45,99.85,100.22,100.61,101.01,101.38,101.77,102.17,102.54,102.93,103.33,103.7,104.09,104.49,104.86,105.26,105.65,106.02,106.42,106.79,107.18,107.56,107.95,108.34,108.72,109.11,109.5,109.88,110.27,110.67,111.06,111.46,111.85,112.22,112.62,112.99,113.38,113.75,114.13,114.52,114.92,115.29,115.68,116.08,116.47,116.84,117.24,117.63,118.03,118.4,118.79,119.19,119.58,119.95,120.35,120.72,121.11,121.51,121.88,122.28,122.67,123.04,123.44,123.81,124.2,124.6,124.99,125.36,125.76,126.13,126.53,126.92,127.31,127.69,128.08,128.48,128.85,129.24,129.64,130.03,130.4,130.8,131.17,131.56,131.96,132.33,132.72,133.12,133.49,133.89,134.28,134.68,135.05,135.44,135.84,136.23,136.6,136.97,137.37,137.74,138.14,138.51,138.9,139.3,139.67,140.06,140.46,140.85,141.22,141.62,142.01,142.38,142.78,143.17,143.55,143.94,144.34,144.71,145.1,145.5,145.87,146.26,146.66,147.05,147.42,147.82,148.19,148.58,148.98,149.35,149.75,150.12,150.51,150.88,151.28,151.67,152.07,152.44,152.83,153.23,153.62,154,154.39,154.78,155.18,155.57,155.94,156.32,156.71,157.11,157.5,157.9,158.27,158.66,159.06,159.45,159.82,160.19,160.57,160.96,161.35,161.73,162.12,162.49,162.89,163.28,163.68,164.07,164.47,164.84,165.23,165.63,166.02,166.39,166.79,167.18,167.56,167.95,168.34,168.72,169.09,169.48,169.88,170.27,170.64,171.04,171.41,171.8,172.2,172.59,172.97,173.36,173.75,174.13,174.52,174.92,175.29,175.68,176.08,176.45,176.84,177.22,177.61,178,178.38,178.77,179.14,179.54,179.93,180.3,180.7,181.09,181.46,181.86,182.25,182.62,183.02,183.39,183.79,184.18,184.55,184.95,185.34,185.71,186.11,186.5,186.9,187.29,187.66,188.06,188.45,188.85,189.22,189.61,189.99,190.38,190.78,191.15,191.54,191.94,192.31,192.7,193.1,193.47,193.86,194.24,194.63,195.02,195.42,195.79,196.19,196.58,196.95,197.35,197.74,198.11,198.51,198.9,199.27,199.65,200.04,200.41,200.81,201.2,201.6,201.97,202.36,202.76,203.13,203.52,203.92,204.31,204.68,205.08,205.47,205.87,206.24,206.63,207.01,207.4,207.77,208.17,208.56,208.96,209.33,209.72,210.12,210.51,210.91,211.28,211.67,212.04,212.44,212.81,213.21,213.58,213.97,214.37,214.74,215.13,215.53,215.92,216.32,216.71,217.08,217.48,217.87,218.24,218.64,219.03,219.41,219.8,220.19,220.59,220.98,221.36,221.73,222.1,222.47,222.87,223.26,223.66,224.03,224.42,224.82,225.19,225.58,225.98,226.35,226.74,227.11,227.51,227.9,228.28,228.67,229.06,229.46,229.85,230.25,230.62,231.01,231.41,231.81,232.2,232.57,232.94,233.34,233.73,234.1,234.5,234.87,235.26,235.66,236.03,236.43,236.82,237.19,237.59,237.98,238.35,238.75,239.14,239.51,239.91,240.3,240.68,241.07,241.46,241.84,242.23,242.62,243,243.39,243.79,244.16,244.55,244.95,245.32,245.71,246.11,246.48,246.88,247.25,247.64,248.04,248.43,248.8,249.2,249.59,249.96,250.36,250.75,251.12,251.52,251.89,252.28,252.68,253.05,253.45,253.84,254.24,254.61,255,255.4,255.77,256.16,256.53,256.93,257.32,257.72,258.09,258.49,258.86];
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L={dr:['Drums','--lime','drums'],ba:['Bass','--org','bass'],ot:['Horns, sax, piano','--blue','other'],vo:['Voices','--yel','vocals']};
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue(L[k][1]).trim();
+
+// tiles
+const TC=['--lime','--org','--blue','--yel'],TG=['sun','palm','wave','star','drum','leaf'];
+const mk=(off)=>Array.from({length:10},(_,i)=>`<div class="tile" style="background:var(${TC[(i+off)%4]})"><svg><use href="#g-${TG[(i*5+off)%6]}"/></svg></div>`).join('');
+$('#tTop').innerHTML=mk(0);$('#tBot').innerHTML=mk(2);
+const tiles=[...document.querySelectorAll('.tile')];
+// copy still art into final scene
+$('.sc-s8 .art').innerHTML=$('.sc-s1 .art').innerHTML.replace('id="lead"','id="lead2"').replace('id="follow"','id="follow2"');
+// timeline markers
+const mix=new Audio('audio/mix.mp3');mix.preload='auto';mix.preservesPitch=true;
+const DUR=262;
+[[184,'--yel'],[202,'--blue']].forEach(([t,c])=>$('#tl').insertAdjacentHTML('beforeend',`<i style="left:${t/DUR*100}%;background:var(${c})"></i>`));
+
+const bIdx=t=>{let lo=0,hi=BEATS.length-1;if(t<BEATS[0])return -1;while(lo<hi){const m=(lo+hi+1)>>1;BEATS[m]<=t?lo=m:hi=m-1}return lo};
+const bA=t=>BEATS[Math.max(0,bIdx(t-.001)+1)];
+const clip=(a,n)=>{const s=bA(a),i=BEATS.indexOf(s);return{a:s,b:BEATS[Math.min(BEATS.length-1,i+n)]}};
+const T0=3.1,END=BEATS[BEATS.length-1];
+const CLIPS={intro:{a:T0,b:END},hear:{a:T0,b:END,st:1,cont:1},chorus:{...clip(202,80),st:1,msg:'Skipping ahead to the chorus'},dance:{a:T0,b:END},brk:{...clip(176,48),msg:'Skipping ahead to the break'},full:{a:T0,b:DUR,full:1}};
+const KEY={s1:null,s3:'hear',s4:'hear',div:null,s5:'dance',s6:'dance',s7:'dance',s8:'full'};
+const SKIP={chorus:'hear',brk:'dance'};
+let ck=null;const CL=new Proxy({},{get:()=>CLIPS[ck]||{a:0,b:1}});
+
+let ac=null,master=null,msrc=null,bufs=null,loading=null,gains={},ans={},srcs=[],stemT0=0,mode='mix',cur='s1',on=new Set(['dr','ba','ot','vo']),playing=false,rate=1,lastB=-2,hist={dr:[],ba:[],ot:[],vo:[]};
+// Opened from a downloaded folder (file://): browsers block Web Audio from reading local files, so play plain <audio> elements instead.
+const LOCAL=location.protocol==='file:',ENV={"dr": "0000000000000000000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055100000000000054311111365144215510021154135322943112055005210540000225202631463110315710731155100212540642166321031640053115300021371054215521112065035211651002036305431551100207512521054001202540632166311210551573115301120461074315511021154034213510002055113110441002116402210452000205410210154100112410121045101020652011004511011174022104531002065101100551001106401100163000106620110055110211650110036301020563000005511021075011104631102055001100441001115401110363111205630211044110211540111025400020551011015410021574052105620002046102100351101125504210463010203510321044100212640521156101120551131005421021163032106510002155012111640003166301110561010217501210164100215630211056111121740121056310031663031104611121165121103631003146112110440002126300000261000443410461045200001740000024210021440031104620021153002104530002046105210650002136201100461000206401100054000214530111025200030651031106400020581001003510012045124301630002146100100542101114512211174000104410100085211000000000000000000000000008521004252056323510002144105531553110204402642152000204400642154421030540373236400021553064226653122075037312640003057107321764212227305621571100308401842296521213740652135300020653073317652112166147423640012066207521756213226308411441002207402731464421207610842154000020640154217541121462084213510112054025423653212156306421361012208404521275511315500832143101211640442146531131561063217400121372033223543102145035211641010235201211253000313620110054001211540001026310020651001004400100143001004410003524104610440000002000000152000203510000034000213520000044100021440000015300020361000004410002154001000440002125300000341000205500210154000203530111044100021550011104400020152013224511122044001111440002035104000452222732325432452120642010432154221020550011005300020351011105411021064000004410002065300000561002204310000753000203420000055110311840000035200020441000006400021354000004520002045100001742102066200000541000204400000263110316510000055000220430000044100000450000005400011100000000340000226403111441000206215421465100106730732164101203730453154421020750394227410021863041105411001085109421861001147302521762100109615731175101117740331027400031852031006500121574023216654213086104110651013127304210352000208400000162001215820211133100110640541146100120851032216500001185153113540002078214221551001217616310274111208640432255106120640541129210721872082215431012044056314720003054304322343212116407621563000208410432264211210950742145201020851000106411100000000000000000000000000233210217210221462000316430111066211211630422164100020220012116342121651022107510002173000115541103265201221652001305410221244100217630001045200020751011105410022762001105410003064001112420002066201110640000214300000332000003320000034100111110000065200010351063107400011153044312410002064016412630002135202531553100206401532453000216530121155100020550010005300112371000006520000000000000440000000000000351000000000000043000000000000025200000000000004410000000001003621011000000000541176248416731651110115503210661000205400653154311114720252154000020550044316421001154023112530002036203322451000105510000044100201530000014200000000000014200000000000003300000000000001520000000000000431000000000000154100000000122164111112631111057321111881110009521111174167312620001065108321651002117504831551000206510754464721214820673155110020841583226310021762093216510122495048325965203185109421731102239308631561000309510852184001223840664258731130851095216410021294085326620003074138421530002174207533545210208405952255100218340564256531020751073214510021374035432441102065206321561002176401432353110207520832134000211440233265321011451063218510031254034322422103185003213541002177301111241102206402420184200208520221013110000000000000000000000000003321101145146215740002166300111753112116414521452100207500233273421216530863165110020441054218452102553065216521002074002222754111226208631543100204400432255521213650863155100030540073228552121563073226510002074000001630000046210000552111111000000075111121751652145300020662022106411031553111007411011465001216521002185101101852102138411331752100306610110084100213831000033100000000000002200000000000000330000000000000241000000000000034000000000000015200000000000003300111000000002510251044004401531101065312114540001045104421440000106400111142000104530222143000020540011035100020451053215300011283022113510002145001100330000000000022042000000000000025100000000010103300000000020002410000000001000240000000001121341000004300000143101111000000055210010762172124400110664072106620010055064114720001075105221442110116407621264000207520621055001100851673135200020852074226542111274166315441112086308421751112067507731464110207720742185521116540473285321020861094215400011154064211530001035027322642101025207531450000205501743774210206520832185100020871385429421110554094328830021286145327641101175303211841100248611221754200117410001075210021751143175200010761000109610011666113228451001185301111852101118400000454000004610000044100000000000000000000000000000000000000000000000000000000000", "ba": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001222222222222222222222211100000033322211111111111111100000000023222222222222222222210000000002322222222222222121113331000000000002321000253100002431000044100000441000004310000453000024200000221000002310000064100000542000035310000343100005510000044200002541000025420000553000045431000463100000542000066310000542000045520000254100006531000264310005541000054310002652000045310000540000002000000351000003320000053000002631000035100000353100004510000044310003541000005420000453000003431000065200000441000045300000542000035410000043100005530000034310002543000014410000453000005431000054200000542000055410000444100026552100254200004510000043100004431000044310000453000014420000352000005410000064000000431000036300000144100005520000055310004641000044420000653000005420000554100005431000455200000552000065410000553100006520000054200005641000045420001653000026541000566511005553000366632254466556535653100010000004655321476510003665210077521000653100066520000443110007641000365210004653100067664100676511076653100244300006664110445420003665210057631000666320036621000455410005662100045520002664100035553100000000008766655475553104666666456510002531000056100000652000005200000063100003521000056200001442000036410000153100005510000045200002751000005410000565100005541000375200001542000066410000543100036520000055200006662000055410004763000016540000666410006652000466200004541000076410000653100066410000553000017631000454100006652000045310002763100007420000765200004541000176310004753100066510000554100007531000465200006641000364310005764100046420000666200006541000376410005653100076520004653100066521000476400008676521566652115555314646674677566520000000000056642104874100057752103875210057663000578410006653100377620005653100076531000767631058764100777652105664100077642103765200056763101876310046663100865210008665200067751000655410047741000654100007776554255432323652100056677765772000026310000372000005520000065200004762000005200000665666556000000053100006500000056200000552000036310000051000006556666463000004421000056100000651100006410000453100004520000266566654861000046565553674100005553100075631104541100000000000456777637620000442000005510000031000004510000054000000441000058100000553100017500000064200004720000036310000561000005410000276100004641000088300000752100039720000274200007831000085200006882000037520000785100007741000397200003741000088310000676655568721000453100038720000065200005621000022100003841000001100000573000003631000085100000641620044332333756543327899721342232116444443277200001541000057300000862000005410000474100003631000077300000562000058510000176665546552000000000005988766428754432455767646510000044200004530000035100000641000045300000632000006510000464100003520000055300002651000016410000663100005420000285100000631000066200000463100007510000064200005631000045200004652000006410000664100007666665565630004653000045531000000000017564100587310006531000276200005631000056410004651000046310000664100004521000363100000553000055410000453100007676666565444211455566530000000344555554443222234555555310000033344454322111113344444432000001334444333322222234343434333333222222221000000665200018620000264100006641000087310000664100047510000375100006763000067520003975100057741000877210006641000798888888621000054556630000000034455556433332223445566663100000455667554322221434555554100000444555555200000056631000565210046564110000000002553000076200000552100046410000662000005520000474100004631000166100000453100057400000554100028610000064100007620000054200004751000026410000763000005541000387200000652000077310000553100027630000464200007762000056410004862000026510000752000026410000564100002520000272000000521000066200000252000009510000055200002862000028310000883000007410000584100005631000289898899998500027899986784100002520000694100006721000067310002862000007410000775100007731000076100000762000097410000000000059766553485433223655566558400000742000056200000442000006520000652000004520000045200000541000065300000653100004420000054200003530000045200000551000006530000065200000652000055300000542000036310000453100004520000253100003531000034310000645210015541000345310000000000035441000552000025410000451000005410000153100005510000243100002630000025310000551000004541000154100000542000036400000553000034345520000000003334444533432222233333331110000333333322211111123344344300000033344444434322222222233333333332222221100000005441000035100000653100066410000762000005521000386200004752000067510000674200038741000586510007862100066510006878777777510000334444200000000034444555343211113345455554211112344445443221111233344333321000134445554210000045410005554100075652100000000025531000675100016420000564100006731000055210004751000015310000763000005531000177310001652000067410000263100048620000465200006751000065310005651000036530000675100005631000687200002641000077500000653100027610000452000006666666542223212444444422221111222222232231111222211110000000031000000000000022000000010000000000000022100000100000034100001431000004300000462000003410000265000003431000036100000552000007510000364100006620000054100001550000025310000463000002541000155310000541000045410000000000000000000000000000000000000000000000000000000000", "ot": "0000000000000000000000000000000000000000000000000000000000000000012213221332133223322334322333213321332233214311222222321223322332132223211322233223343233432232224322332243222222333212233223321321133213222333343432223321443265433322233331235343333332244333333443233345433334443232226543432344324434343346643333333433233435422444543323543433322354334334543333245424475333233236432333344324323343337542222222643232223322343343333644222333343223233432334433324464443323246322111221122216432647222212227632222122211111654264722111222765312223221111184335373222111157322111222111117532647321221228743233321111221843252522221222674321111111111086425373211333268432212222222337531445211112218843322122211211744333521111222653211111211222264335541111122254323221211122115432334342212226522122222111111643143532222221543310002211111154213342212112284322333211112227322444222212226532110111012213742245422122222753211222223323474334442211121185432211221111175333423222112248532111122111115432663211854632763274321100100011166311112232254322222332233347433355333233335431221332111106643235321223224854211112111111474233542111221295222212321121156434332112222226432212333323227643434433332325532222222111111432132221111120022014444432122221222234321132223332333243212222233114321221211221132223221223323212433211222222223333431344433332243433323233322323343223322332223322323222332233334322332323212333222222243223333433223322222344322222333222323332233333232223354433222222111122111211111111111112222222111112221111121111122212222222112232332111113212122112222213321111122111111322111212121123222113332111111253221211111122122211111111111125321112121223435543222222223434543334321122222954322222211111885434542211122295321111864274357435842119576328632864211143100112874321232222963211123322222674354653333222595321112221111176436463112222259521110232111127743556422112112753211145311211753253321233322574222224322222274223243322222237422221232132111111854311221102421353233332311554443222212332484212111211111075434352112222157422221232222119543636222222224842222123211111864333632221322963322223321111086436373222222286322111221111129543345222222227733222144222212964333522221221853212112211121464346432211853211139433211100000000953332322225842222222211213433332233321122543212134331112343233432122122233322223332122244332222212212214222112265212213432346532321222433232223331222553333222332222284432223334222156544432232212227632232243322226644322222111212853222234332333663354641132223354223212322133266436574335334327542432443224436633658433423342643333233322343343365862343344476442222222244345315663323333324321432343324434422445323424432432343344433322643255634243334253223223432234375446542211110000001210121023102444752222222223732111112111211664333522222221422122223321222284436331221222255322221332122238643333122122226532322222112222744344522222222852222112211221285334441111122275222222332121148423443121212225422121122211110000143211103221110143221110000000011122211112221211111322111121211134332222222101111222112102222113332111221211111133322322342233322221233484211112322232122215952222110000112853321111101111275321211100111177422221111112146531111111112327542222110112232544432222122111322332112112111323322212336432211144323322333232332111232332211113332222232213342222123336421111332223223222446321111222942210023211211322156322110000112239422111110121118643211110001125643211110002211653222221100122333212221000001112111101322110111122110000012223432222222212112211222111112321112232223222211122133442121211252122321221122222223332222112332222312222122322222443222223223323324222222222222233222222222222233322322232222234432322233333333343322223213322432222223332323332112112221222343223333432444333433433422233233322433332224343233344344223323532233334323664322323325421332243224434533456532433444355433223312433653344542232334354324323432243345334565323234337432332353233338654558532423343643333234223433555478532111110000013311421242125556632223232212221222221111117543534322222222321222133312222644322212222222111123222211111142242211121232222212222332122215332222122213222221121122211111432211112121232221112222321111123211111112122111111221221111112322111111111111111111110000000000011222111122122211111111122143111253221123266321101321133227322553222112327632111243223323532246322111221663211124321322332249443211000012247742111111122211943332211001121674222111001100186321111100112348421111210211328643322222222227843773398397546732211112246322100222112213321227522111325842111133212221542234543211232383221113422232144325352222122265322111342123213222753222110000011473211111100100145432111111111117533222111010106632211111101111642211110003222553211114222111463321111111100146333222222244334222332122255333322234222124332322333211115531544322421112432233234432211443332222343222233333324443222133225444323222223323432444322223343332332423323323342233333322333343322332222333243224432322234334324322332233333322222223322214766544545544432443454434543433344632444443543233224432443232246653334444333323432433244334333777533434457654333243324335653476743433443964243335443433464337774344333387323323644233346435765434333339633332244324332332696332119974221397532211000000000000000000000000000000000000000000000000000000", "vo": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000253200000000000000344434441133321000000000000013553101223762234100056331001333332210000000022024100000003344124311000000011133444423100000000000000004434110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000131335333656131115652443432100000000465663115545531233334431111011143106411433455543434343100000016555654332213331443445521101111232244431101355223221100000000024344521344333112333334200001101110232123233333332322210000011244434333310111133343231003531365346663111256734444443100100013432763532166654553116633224423553376554222422366534311011101155117655311456643411045200013111222443212113441332210000000000243274322103554344321264112232133224322210111113232211111101113201443231013552332111100000004654466355426543555444554210000045536657531784225597324200000003533433331123444433344431024526431475465545421465442110000002376446305642431134433455211000036645631243424454543531000004683521462134425552343276115411653355256512347635531145454322211000000000000000000000006411100000011112223444544333334886777687776688553212100573155522965753111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023333744486535224665444543221000000057546411563763123333364101100015411721353455564333433310000003665665454212332135444651000121113114332110145412321100000000003434431155343211433333211000000210142113212232233221110000000124433433321000001112231000000046442443634464424443434432100001555255575415941137743421000000255346435410334344343223311235255313744673554224763222100000126666631254126321343333432110000466445212443234354534410000288727214941385235734432751153037546733653133387557311344311002320133497535858322142111111000454447566455565321114512111000045452877111276631111252111000005984444566527962111133211110000252146545963665511113321110000056534767846675421111331010000016553399821037664211154111000003987445665535987531215542211145332112342100000000000000000000000001135741575531000000000000000046433453114452134655544332111100000000002534975856668873411110000000001753543046100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000671188745997545544421110220000000198615953167613785166531100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000430135103533663322121100000000000000000000000000000000000000000000000000000000000000000000000000000000000262117445963486763111121111000002454276664447441000165110000001698334444425973211145411111000155434974110375521012442111110036311433598334553211144322211000254247656544555311126522211100046442877221476521112663221110119635456752147963112365433113754421166543111100112136432355331034442444484273567684753315532113454477664753973222444433442112444233332110000343243332444310344433333110001454543321100000255224422110000245655443211000036422453211000014465433311100003543125321100002445454332110000000676886311111111211332222432102444343321100000111244233454200344333332110000013113222234311034433443211100003321443232543113544344421000013456432211001003552233320000002654443321100001554336522111000344434223110000144621342211100000000477432113443321144432100000000000000000000002533773344665821365211101000000057546456110246542100036445444212100000000006632114531254445422221010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002741675145332100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000541043238853464731101431000000013332655644336541001331111100026322388511046551000175321210001857334456433987511137423221110053214433596246664111543211000014431466653333666311145322111001643227872211566621125422211000384355646421799732112876433136543111466431111001222255422455311345535558784635698475533324421034533545421111113333545434541114452434321100002332464332543112456334443111013345443322111003654224431111000446665432211111156632443321222135654533211100013663234322100003466544431110100000000000010000001112233235431114452434769845311222453433553102445445733654135344255435555325777554442111000011115322235521134434554311000245545443111111045631353321000025674655421100003554217542210001345543442110029956753764221111100001165433314743321144321100000000000000000000000001841111000000001112334554554444345588866677566457765676443111100011000068625643211011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000015761175543786865422111000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"};
+let els={},mv=1,stemsOn=false;
+function applyVol(){if(!LOCAL)return;mix.volume=mv;for(const k in els)els[k].volume=on.has(k)?mv:0}
+function ramp(to,ms){if(!LOCAL)return Promise.resolve();const from=mv,t0=performance.now();return new Promise(r=>{const f=()=>{const p=Math.min(1,(performance.now()-t0)/ms);mv=from+(to-from)*p;applyVol();p<1?requestAnimationFrame(f):r()};f()})}
+function ensureAC(){
+ if(LOCAL){if(!els.dr)for(const k in L){const a=new Audio(`audio/${L[k][2]}.mp3`);a.preload='auto';els[k]=a}return}
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);for(const k in L){const g=ac.createGain(),a=ac.createAnalyser();a.fftSize=1024;g.connect(a);a.connect(master);gains[k]=g;ans[k]=a}try{msrc=ac.createMediaElementSource(mix);msrc.connect(master)}catch(e){}}if(ac.state==='suspended')ac.resume();}
+function loadStems(){if(LOCAL){ensureAC();return Promise.resolve()}if(bufs)return Promise.resolve();if(loading)return loading;ensureAC();
+ const ks=Object.keys(L),got={},tot={};const show=()=>{const g=Object.values(got).reduce((a,b)=>a+b,0),t=Object.values(tot).reduce((a,b)=>a+b,0);$('#load').textContent=t?`Loading the band… ${Math.round(g/1048576)} of ${Math.round(t/1048576)} MB`:'Loading the band…'};
+ loading=Promise.all(ks.map(async k=>{const r=await fetch(`audio/${L[k][2]}.mp3`);tot[k]=+r.headers.get('Content-Length')||0;const rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;got[k]=n;show()}const u=new Uint8Array(n);let o=0;for(const c of ch){u.set(c,o);o+=c.length}return[k,await ac.decodeAudioData(u.buffer)]})).then(r=>{bufs=Object.fromEntries(r);$('#load').textContent=''});
+ return loading}
+function stopStems(){if(LOCAL){for(const k in els)els[k].pause();stemsOn=false;return}srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]}
+function setGains(){if(LOCAL)applyVol();else if(ac)for(const k in L)gains[k].gain.setTargetAtTime(on.has(k)?1:0,ac.currentTime,.06);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',on.has(c.dataset.k)))}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const busy=()=>LOCAL?stemsOn||!mix.paused:!!(srcs.length||!mix.paused);
+let gen=0;
+async function startClip(jump,from){
+ const my=++gen,prevT=songT(),wasPlaying=busy();
+ if(wasPlaying){if(LOCAL)await ramp(0,400);else{master.gain.setTargetAtTime(0,ac.currentTime,.12);await sleep(450)}if(my!==gen)return}
+ stopStems();mix.pause();if(!playing||!ck)return;
+ const c=CLIPS[ck];if(jump&&c.msg)toast(c.msg);if(from==null&&c.cont&&wasPlaying&&prevT>=c.a)from=Math.min(c.b-1,prevT+.45);if(from==null)from=c.a;
+ if(LOCAL){mv=0;applyVol();ramp(1,500)}else{master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(0,ac.currentTime);master.gain.setTargetAtTime(1,ac.currentTime+.05,.15)}
+ if(c.st){mode='stems';await loadStems();if(!playing||my!==gen)return;
+  if(LOCAL){for(const k in els){els[k].currentTime=from;els[k].play().catch(()=>{})}stemsOn=true;setGains()}
+  else{const t=ac.currentTime+.05;stemT0=t-(from-c.a);for(const k in L){const s=ac.createBufferSource();s.buffer=bufs[k];s.loop=true;s.loopStart=c.a;s.loopEnd=c.b;s.connect(gains[k]);s.start(t,from);srcs.push(s)}setGains()}}
+ else{mode='mix';mix.playbackRate=(ck==='dance'||ck==='brk')?rate:1;if(mix.readyState>=1)mix.currentTime=from;else mix.addEventListener('loadedmetadata',()=>{mix.currentTime=from},{once:true});try{await mix.play()}catch(e){}}
+}
+function songT(){const c=CL[cur];if(mode==='stems'){if(LOCAL&&els.dr)return els.dr.currentTime;if(ac&&srcs.length){const L2=c.b-c.a,e=ac.currentTime-stemT0;return e<0?c.a:c.a+(e%L2)}}return mix.currentTime}
+let saved=null;
+function setPlaying(p){playing=p;$('#snd').textContent=p?'Pause':'Play';document.body.classList.toggle('playing',p);
+ if(!p){if(ck)saved={k:ck,t:songT()};gen++;stopStems();mix.pause();return}
+ ensureAC();if(!ck)ck=KEY[cur]||(cur==='div'?'dance':'hear');loadStems();
+ const from=saved&&saved.k===ck?saved.t:null;saved=null;startClip(false,from)}
+
+// sections
+function enter(el){const s=el.dataset.s;cur=s;$('#stage').dataset.s=s;document.body.classList.toggle('alive',s!=='s1');
+ if(el.dataset.on)on=new Set(el.dataset.on.split(','));else on=new Set(Object.keys(L));
+ const k=KEY[s];if(k!==ck&&!(ck&&SKIP[ck]===k&&(s==='s4'||s==='s7'))){const prev=ck;ck=k;startClip(prev!==null)}else setGains()}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)enter(e.target)},{rootMargin:'-48% 0px -48% 0px'});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+
+// controls
+function go(){ck='hear';saved=null;on=new Set(['dr']);if(!playing)setPlaying(true);else startClip(false,T0);document.querySelector('[data-s=s3]').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+$('#start').onclick=go;
+$('#snd').onclick=()=>{if(cur==='s1'&&!playing)go();else setPlaying(!playing)};
+$('#hint').onclick=()=>setPlaying(true);
+$('#full').onclick=()=>{ck='full';saved=null;rate=1;if(!playing)setPlaying(true);else startClip(false,T0)};
+$('#speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;$('#speed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(ck==='dance'||ck==='brk')mix.playbackRate=rate;if(!playing)setPlaying(true)};
+let role='lead';
+$('#roles').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.role;document.body.dataset.role=role;$('#roles').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('.startfoot').textContent=role==='lead'?'left':'right';$('#roleName').textContent=role;showFeet(0);$('#ldr').classList.toggle('me',role==='lead');$('#foll').classList.toggle('me',role==='follow');$('#tagL').textContent=role==='lead'?'You (lead)':'Lead';$('#tagF').textContent=role==='follow'?'You (follow)':'Follow'};
+$('#ldr').classList.add('me');$('#tagL').textContent='You (lead)';
+document.querySelectorAll('.skip').forEach(b=>b.onclick=()=>{ck=b.dataset.go;saved=null;if(!playing)setPlaying(true);else startClip(false)});
+const SHORT={dr:'Drums',ba:'Bass',ot:'Horns',vo:'Voices'};
+$('#chips').innerHTML=Object.keys(L).map(k=>`<button class="chip" data-k="${k}" style="color:var(${L[k][1]})" aria-pressed="true">${SHORT[k]}</button>`).join('');
+$('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;on.has(k)?on.delete(k):on.add(k);setGains()};
+
+// drawing
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}return d}
+const buf=new Float32Array(1024);
+function level(k){if(mode!=='stems')return 0;if(LOCAL){const e=ENV[k]||'',i=Math.floor(songT()*20);return(+e[i]||0)/9*.85}if(!ans[k])return 0;ans[k].getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i+=4)s+=buf[i]*buf[i];return Math.min(1,Math.sqrt(s/256)*3.2)}
+function drawLanes(cv,keys){const d=fit(cv),c=cv.getContext('2d'),W=cv.width,H=cv.height,n=keys.length,lh=H/n;c.clearRect(0,0,W,H);c.font=`700 ${14*d}px "DM Sans",sans-serif`;
+ keys.forEach((k,j)=>{const h=hist[k],y=lh*j+lh/2,cl=col(k),N=140,step=W/N;c.fillStyle=cl;c.globalAlpha=on.has(k)?1:.25;
+  for(let i=0;i<h.length;i++){const a=h[i]*lh*.42;c.fillRect(W-(h.length-i)*step,y-a,Math.max(1,step-2*d),a*2||1*d)}
+  c.globalAlpha=1;c.fillStyle='#f3efe2';c.fillText(L[k][0],8*d,lh*j+20*d)})}
+
+function hips(t){const i=bIdx(t),f=i<0?0:(t-BEATS[i])/((BEATS[i+1]||BEATS[i]+.4)-BEATS[i]),x=Math.cos(Math.PI*(Math.max(i,0)+f)),tilt=x*8*Math.PI/180;
+ const hx=100,hy=158,dx=Math.cos(tilt)*24,dy=Math.sin(tilt)*24,lh=[hx-dx,hy+dy],rh=[hx+dx,hy-dy];
+ $('#hip').setAttribute('d',`M${lh[0]-4} ${lh[1]} L${rh[0]+4} ${rh[1]}`);$('#up').style.transform=`rotate(${-x*2.5}deg)`;
+ const leg=(h,foot,b,side)=>{const kx=(h[0]+foot)/2+side*b*14,ky=(h[1]+278)/2-b*5;return[[kx,ky],`M${h[0]} ${h[1]} L${kx} ${ky} L${foot} 278`]};
+ const bl=Math.max(0,-x),br=Math.max(0,x),[kl,pl]=leg(lh,80,bl,1),[kr,pr]=leg(rh,120,br,-1);
+ $('#legL').setAttribute('d',pl);$('#legR').setAttribute('d',pr);$('#shoeL').setAttribute('d',`M${80-12} ${286-bl*4} h14`);$('#shoeR').setAttribute('d',`M${120-2} ${286-br*4} h14`);
+ $('#knL').setAttribute('cx',kl[0]);$('#knL').setAttribute('cy',kl[1]);$('#knR').setAttribute('cx',kr[0]);$('#knR').setAttribute('cy',kr[1])}
+hips(0);
+
+function showFeet(odd){const leftNow=role==='lead'?!odd:!!odd;
+ $('#fL').classList.toggle('on',leftNow);$('#fR').classList.toggle('on',!leftNow);$('#fSay').innerHTML=`${leftNow?'Left':'Right'} · <b>${odd?2:1}</b>`}
+function onBeat(i){
+ if(cur!=='s1'&&!reduce)for(let j=i%3;j<tiles.length;j+=3)tiles[j].classList.add('pop'),setTimeout(()=>tiles[j].classList.remove('pop'),110);
+ const odd=i%2;
+ showFeet(odd);
+ const c8=i%8,turning=c8>=4;$('.sc-turn').classList.toggle('turning',turning);
+ $('#foll').style.transform=`rotate(${Math.floor(i/8)*360+(turning?(c8-3)*90:0)}deg)`;
+ ['fl2','fr1'].forEach(id=>$('#'+id).classList.toggle('on',!odd));['fr2','fl1'].forEach(id=>$('#'+id).classList.toggle('on',!!odd));
+ $('#tSay').textContent=turning?`Turn ${c8-3}`:`${c8+1}`;
+ if(cur==='s8'&&!reduce)['lead2','follow2'].forEach((id,j)=>{const e=document.getElementById(id);if(e)e.style.transform=`rotate(${(odd^j?1:-1)*2.5}deg)`});
+}
+function frame(){
+ if(playing){const t=songT(),c=CL[cur];
+  if(mode==='mix'&&!c.full&&t>=c.b){mix.currentTime=c.a}
+  if(LOCAL&&mode==='stems'&&stemsOn){if(t>=c.b)for(const k in els)els[k].currentTime=c.a;else for(const k in els)if(k!=='dr'&&Math.abs(els[k].currentTime-t)>.07)els[k].currentTime=t}
+  const i=bIdx(t);if(i!==lastB&&i>=0){lastB=i;onBeat(i)}
+  if(cur==='s6')hips(t);
+  if(mode==='stems'){for(const k in L){hist[k].push(on.has(k)?level(k):0);if(hist[k].length>140)hist[k].shift()}
+   if(cur==='s3')drawLanes($('#lanes'),['dr','ba','ot','vo']);if(cur==='s4')drawLanes($('#vlane'),['vo'])}
+  if(cur==='s8'){$('#tlb').style.width=(t/DUR*100)+'%';$('#cue').textContent=t>184&&t<196?'Turn on the break!':t>=202?'Listen for “swing”':t<30?'Just count: 1-2, 1-2':'March · soften the knees'}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+mix.onended=()=>{if(ck==='full')setPlaying(false)};
+}
+</script>
+</body>
+</html>
