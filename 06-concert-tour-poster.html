@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosa I. Paula — 06 Concert Tour Poster</title>
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eceae5;
+      --surface: #ffffff;
+      --text: #1b1c1d;
+      --border: #dcd7ce;
+      --accent: #c52828;
+      --muted: #78756f;
+      --code-bg: #f4f2ee;
+      --code-border: #dcd7ce;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background: linear-gradient(135deg, #eceae5, #e4e1db, #f3f1ec, #eceae5);
+      background-size: 400% 400%;
+      animation: ambientShift 24s ease infinite;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Left Sidebar: Pinned & Proportional */
+    aside.sidebar {
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: rgba(236, 234, 229, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .sidebar-top h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .sidebar-top h1 a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .sidebar-top h1 a:hover {
+      color: var(--accent);
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .sidebar-bottom a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .sidebar-bottom a:hover {
+      color: var(--accent);
+    }
+
+    main.main-content {
+      padding: 2.5rem 2.5rem 5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    /* Page Header */
+    .page-header {
+      width: 100%;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--text);
+    }
+
+    .page-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-top: 0.75rem;
+    }
+
+    /* White card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    }
+
+    /* Final poster */
+    .final-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .final-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .final-image:hover {
+      transform: scale(1.01);
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0.75rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .meta-row:first-child {
+      padding-top: 0;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-size: 14px;
+      color: #313233;
+    }
+
+    .meta-note {
+      margin-top: 1.25rem;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Process rows */
+    .process-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      align-items: baseline;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .step-row:first-child {
+      padding-top: 0.25rem;
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+
+    .step-row:hover {
+      transform: translateX(4px);
+    }
+
+    .step-number {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .step-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .step-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .step-file {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 1px 7px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #313233;
+    }
+
+    .step-images {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .step-images figure {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .thumb {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      cursor: zoom-in;
+      transition: border-color 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .thumb.contain {
+      object-fit: contain;
+    }
+
+    .thumb:hover {
+      border-color: var(--accent);
+    }
+
+    figcaption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .step-label-final {
+      color: var(--accent);
+    }
+
+    /* Reflection */
+    .reflection p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #313233;
+    }
+
+    .reflection p + p {
+      margin-top: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 28, 29, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 100;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .lightbox-close:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 1100px) {
+      .final-card {
+        grid-template-columns: 1fr;
+      }
+      .step-body {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .step-images {
+        max-width: 420px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        border-left: none;
+        border-right: none;
+      }
+
+      aside.sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 2.25rem 1.5rem;
+        gap: 2rem;
+      }
+
+      .sidebar-top h1 {
+        white-space: normal;
+      }
+
+      main.main-content {
+        padding: 2rem 1.5rem 4rem 1.5rem;
+      }
+
+      .card {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .step-row {
+        grid-template-columns: 36px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Left Rail: Static / Sticky Info -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1><a href="index.html">ROSA I. PAULA</a></h1>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div>ART 3041 · Fall 2026</div>
+        <div><a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Top Underlined Heading -->
+      <header class="page-header">
+        <h2 class="page-title">06 CONCERT TOUR POSTER</h2>
+      </header>
+
+      <!-- Final Poster -->
+      <section class="card final-card" aria-label="Final poster">
+        <img class="final-image zoomable" src="images/06-final-poster.jpg" alt="Final AI-generated tour poster for Dalvin La Melodia, La Bachata Volvió 2026 US Tour, with the artist playing guitar in front of a painted American flag">
+
+        <div>
+          <div class="meta-list">
+            <div class="meta-row">
+              <span class="meta-label">Artist</span>
+              <span class="meta-value">Dalvin La Melodia</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Tour</span>
+              <span class="meta-value">La Bachata Volvió — 2026 US Tour</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Tool</span>
+              <span class="meta-value">Google Gemini (image generation)</span>
+            </div>
+          </div>
+          <p class="meta-note">Student concept poster. Dates and venues are AI-generated, not real.</p>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <h3 class="section-title">Process</h3>
+
+      <section class="card process-card" aria-label="Process steps">
+
+        <div class="step-row">
+          <span class="step-number">01</span>
+          <div class="step-body">
+            <div class="step-text">
+              <span class="step-title">Sketch</span>
+              <span class="step-file">sketch-tour-poster.pdf</span>
+              <p class="step-desc">Layout on paper: United Palace behind, the artist in the center, his name along the bottom.</p>
+            </div>
+            <div class="step-images">
+              <figure>
+                <img class="thumb contain zoomable" src="images/06-sketch.jpg" alt="Hand-drawn layout sketch of the tour poster">
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <span class="step-number">02</span>
+          <div class="step-body">
+            <div class="step-text">
+              <span class="step-title">First Prompt</span>
+              <span class="step-file">first-prompt.jpeg</span>
+              <p class="step-desc">Clean layout, but Gemini invented a generic man instead of the artist.</p>
+            </div>
+            <div class="step-images">
+              <figure>
+                <img class="thumb zoomable" src="images/06-first-prompt.jpg" alt="First Gemini result: a generic man with a guitar in front of red and cream stripes">
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <span class="step-number">03</span>
+          <div class="step-body">
+            <div class="step-text">
+              <span class="step-title">Trial &amp; Error</span>
+              <span class="step-file">trial-error.jpeg</span>
+              <p class="step-desc">Closer to the artist, but the dates and venues came out garbled.</p>
+            </div>
+            <div class="step-images">
+              <figure>
+                <img class="thumb zoomable" src="images/06-trial-error.jpg" alt="Trial version with the artist in front of a dark flag and a two-column date list">
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <span class="step-number">04</span>
+          <div class="step-body">
+            <div class="step-text">
+              <span class="step-title">Reference Images</span>
+              <span class="step-file">waving flag.jpg</span>
+              <span class="step-file">images-1.jpg</span>
+              <p class="step-desc">Images I found on Google and gave Gemini for the flag texture and the artist's look.</p>
+            </div>
+            <div class="step-images">
+              <figure>
+                <img class="thumb zoomable" src="images/06-ref-flag.jpg" alt="Reference image: painted waving American flag">
+                <figcaption>Flag texture</figcaption>
+              </figure>
+              <figure>
+                <img class="thumb zoomable" src="images/06-ref-artist.jpg" alt="Reference photo of the artist in sunglasses against an orange background">
+                <figcaption>Artist reference</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <span class="step-number">05</span>
+          <div class="step-body">
+            <div class="step-text">
+              <span class="step-title step-label-final">Last Prompt — Final</span>
+              <span class="step-file">last-prompt.jpeg</span>
+              <p class="step-desc">Name moved to the top as the headline, with the painted flag behind him.</p>
+            </div>
+            <div class="step-images">
+              <figure>
+                <img class="thumb zoomable" src="images/06-final-poster.jpg" alt="Final poster thumbnail">
+              </figure>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Reflection -->
+      <h3 class="section-title">Reflection</h3>
+
+      <section class="card reflection" aria-label="Reflection">
+        <p>Gemini needed reference images to get the artist right, and small text like tour dates is still its weak spot.</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button">Close ✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      var big = document.getElementById('lightbox-img');
+
+      function open(img) {
+        big.src = img.src;
+        big.alt = img.alt;
+        box.classList.add('open');
+        box.setAttribute('aria-hidden', 'false');
+      }
+
+      function close() {
+        box.classList.remove('open');
+        box.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.zoomable').forEach(function (img) {
+        img.addEventListener('click', function () { open(img); });
+      });
+
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') close();
+      });
+    })();
+  </script>
+
+</body>
+</html>
