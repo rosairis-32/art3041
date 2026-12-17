@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosa I. Paula — 08 SSEP Mission Patch Generator Pt 1</title>
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #eceae5;
+      --surface: #ffffff;
+      --text: #1b1c1d;
+      --border: #dcd7ce;
+      --accent: #c52828;
+      --muted: #78756f;
+      --code-bg: #f4f2ee;
+      --code-border: #dcd7ce;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background: linear-gradient(135deg, #eceae5, #e4e1db, #f3f1ec, #eceae5);
+      background-size: 400% 400%;
+      animation: ambientShift 24s ease infinite;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Left Sidebar: Pinned & Proportional */
+    aside.sidebar {
+      padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: rgba(236, 234, 229, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .sidebar-top h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sidebar-top h1 a { color: inherit; text-decoration: none; transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    .sidebar-top h1 a:hover { color: var(--accent); }
+
+    .sidebar-nav {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-nav a {
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1), padding-left 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .sidebar-nav a:first-child { border-top: 1px solid var(--border); }
+    .sidebar-nav a:hover { color: var(--accent); padding-left: 4px; }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .sidebar-bottom a { color: var(--text); text-decoration: none; transition: color 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    .sidebar-bottom a:hover { color: var(--accent); }
+
+    main.main-content {
+      padding: 2.5rem 2.5rem 5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    /* Page header: underlined title across the top */
+    .page-header {
+      width: 100%;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--text);
+    }
+
+    .page-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Framed white card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    }
+
+    .card h3 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .prose { display: flex; flex-direction: column; gap: 1rem; }
+    .prose p { font-size: 14px; line-height: 1.6; color: #313233; max-width: 68ch; }
+
+    /* Final patch */
+    .final-patch-img { display: block; width: 3.5in; max-width: 100%; margin: 0 auto; }
+    .todo-box {
+      border: 1px dashed var(--accent);
+      background: var(--code-bg);
+      padding: 1rem 1.25rem;
+      font-size: 14px;
+    }
+    .todo-box code, .badge {
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .disclosure {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .disclosure h4 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
+    }
+    .disclosure p { font-size: 14px; line-height: 1.6; color: #313233; }
+
+    /* Generator list: matches the index work list */
+    .project-list { display: flex; flex-direction: column; }
+
+    .project-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .project-item:first-child { border-top: 1px solid var(--border); }
+    .project-item:hover { padding-left: 0.9rem; padding-right: 0.9rem; color: var(--accent); }
+
+    .project-text { display: flex; flex-direction: column; gap: 0.2rem; }
+    .project-title { font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; }
+    .project-desc { font-size: 13px; color: var(--muted); }
+
+    .project-action {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .project-item:hover .project-action { color: var(--accent); transform: translateX(4px); }
+
+    .earlier-links { margin-top: 1rem; font-size: 13px; color: var(--muted); }
+    .earlier-links a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); transition: color 0.2s ease, border-color 0.2s ease; }
+    .earlier-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Specimen sheets */
+    .specimen-figure { margin: 0; background: var(--surface); border: 1px solid var(--border); padding: 0.75rem; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02); }
+    .specimen-figure + .specimen-figure { margin-top: 1.25rem; }
+    .specimen-figure img { display: block; width: 100%; height: auto; }
+    .specimen-figure figcaption { font-size: 13px; color: var(--muted); padding: 0.65rem 0.25rem 0.1rem; }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; border-left: none; border-right: none; }
+      aside.sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 2.25rem 1.5rem;
+        gap: 2rem;
+      }
+      .sidebar-top h1 { white-space: normal; }
+      main.main-content { padding: 2rem 1.5rem 4rem 1.5rem; }
+      .card { padding: 1.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Left Rail: Static / Sticky Info -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1><a href="index.html">ROSA I. PAULA</a></h1>
+        <nav class="sidebar-nav" aria-label="On this page">
+          <a href="index.html">← All Work</a>
+          <a href="#statement">Statement</a>
+          <a href="#final-patch">Final Patch</a>
+          <a href="#generators">Generators</a>
+          <a href="#range">24 Seeds</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div>ART 3041 · Fall 2026</div>
+        <div><a href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <header class="page-header">
+        <h2 class="page-title">08 SSEP Mission Patch Generator Pt 1</h2>
+      </header>
+
+      <section class="card" id="statement">
+        <h3>Bridging Vector Design, Mascots, &amp; Microgravity Through Generative Code</h3>
+        <div class="prose">
+          <p>I directed Gemini to build a custom, browser-based generator—a tool to bridge vector design directly with code. At first, the drafts felt stiff and overly masculine, weighed down by a clunky interface that leaned far too hard into generic AI aesthetics. But during class, a fellow student sparked a shift, inspiring a complete visual change in the dashboard.</p>
+          <p>The motifs themselves drew life from our classroom exercises and the spirit of the Bearcat mascot. My favorite remains the design with the certified page; it carries the weight and pride of official documents. In one iteration somehow I created a version where the bearcat looks as aggressive as the actual logo. I keep this one in mind if I decide to submit to the competition.</p>
+          <p>Ultimately, I made this patch to celebrate equal access to exploration. By launching our Bearcat into orbit, the design declares that groundbreaking discovery belongs to every curious mind, lifting Baruch’s civic roots straight into the cosmos.</p>
+          <p>I plan to keep refining the patch. Working with AI has become an exciting part of the process, giving me a clearer, sharper way to translate how I think and communicate.</p>
+        </div>
+      </section>
+
+      <section class="card" id="final-patch">
+        <h3>Final Patch</h3>
+        <!-- Save the final patch as final-patch.png next to this page. The dashed box disappears once it loads. -->
+        <img class="final-patch-img" src="final-patch.png" alt="Rosa I. Paula, final SSEP mission patch"
+             onerror="this.style.display='none'; document.getElementById('finalPatchTodo').style.display='block';">
+        <div id="finalPatchTodo" class="todo-box" style="display:none;">
+          <strong>To do:</strong> add <code>final-patch.png</code> to this folder.
+        </div>
+
+        <div class="disclosure">
+          <h4>A.I. Disclosure</h4>
+          <p>I used Gemini to begin the project and Claude to finalize it after submission.</p>
+        </div>
+      </section>
+
+      <section id="generators">
+        <h3 class="section-title">Generators</h3>
+        <div class="project-list">
+          <a href="ssep-mission-patch-generator-final.html" class="project-item" target="_blank" rel="noopener noreferrer">
+            <span class="project-text">
+              <span class="project-title">Mission Patch Generator</span>
+              <span class="project-desc">The science-officer Bearcat stays fixed. Frames, layouts, orbits and text change with every seed.</span>
+            </span>
+            <span class="project-action">Open</span>
+          </a>
+          <a href="ssep-mission-patch-generator-final-funny.html" class="project-item" target="_blank" rel="noopener noreferrer">
+            <span class="project-text">
+              <span class="project-title">Athletic Bearcat Generator</span>
+              <span class="project-desc">The same system with the fiercer Bearcat in Athletic Blue.</span>
+            </span>
+            <span class="project-action">Open</span>
+          </a>
+        </div>
+        <p class="earlier-links">Earlier versions:
+          <a href="ssep-mission-patch-generator-one.html" target="_blank" rel="noopener noreferrer">Version 1</a> ·
+          <a href="ssep-mission-patch-generator.html" target="_blank" rel="noopener noreferrer">Version 2</a>
+        </p>
+      </section>
+
+      <section id="range">
+        <h3 class="section-title">24 Seeds, One Identity</h3>
+        <figure class="specimen-figure">
+          <img src="specimen-sheet.jpg" alt="24 generated variants of the Baruch SSEP mission patch" loading="lazy">
+          <figcaption>Each patch can be recreated from its seed number.</figcaption>
+        </figure>
+        <figure class="specimen-figure">
+          <img src="specimen-sheet-mascot.jpg" alt="24 generated variants of the mascot edition patch" loading="lazy">
+          <figcaption>Mascot edition</figcaption>
+        </figure>
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

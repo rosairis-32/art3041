@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ART 3041 · Fall 2026 · ROSA I. PAULA · A.I. FOR DESIGNERS — SSEP MISSION PATCH GENERATOR</title>
+  <title>SSEP Mission Patch Generator · Rosa I. Paula</title>
 
   <!-- Typography: Cinzel, Plus Jakarta Sans, Anton, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,6 @@
 
   <style>
     :root {
-      /* Warm, feminine, and high-contrast tactile palette */
       --bg-cream: #FAF6F0;
       --bg-card: #FFFFFF;
       --bg-sidebar: #FFFDF9;
@@ -52,12 +51,12 @@
       flex-direction: column;
     }
 
-    /* Top Academic Header Banner */
+    /* Academic Header */
     header.app-header {
-      background: rgba(255, 253, 249, 0.94);
+      background: rgba(255, 253, 249, 0.95);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-warm);
-      padding: 0.9rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -107,7 +106,7 @@
     }
 
     .brand-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -117,15 +116,16 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
-    /* Main Workspace Layout */
+    /* Workspace */
     .app-workspace {
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: 460px 1fr;
       flex: 1;
-      max-width: 1650px;
+      max-width: 1760px;
       width: 100%;
       margin: 0 auto;
     }
@@ -134,12 +134,12 @@
     aside.control-panel {
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border-warm);
-      padding: 1.5rem 1.6rem;
+      padding: 1.4rem 1.6rem;
       overflow-y: auto;
       max-height: calc(100vh - 75px);
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
     .control-group {
@@ -204,7 +204,7 @@
     .field-label .sub {
       font-weight: 500;
       color: var(--rose-accent);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-family: 'Space Grotesk', monospace;
     }
 
@@ -274,6 +274,102 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    /* Universal Vision Upload */
+    .upload-zone {
+      border: 2px dashed var(--rose-accent);
+      background: var(--rose-soft);
+      border-radius: var(--radius-sm);
+      padding: 1rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      background: #F8DFDF;
+      border-color: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-preview-card {
+      display: none;
+      background: #FFFDF9;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .upload-preview-card.visible {
+      display: flex;
+    }
+
+    .preview-header-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .preview-thumb-img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: #111;
+    }
+
+    .extracted-palette-swatches {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .color-chip {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-chip:hover {
+      transform: scale(1.2);
+    }
+
+    .vision-tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .vision-tag {
+      font-size: 0.68rem;
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      color: var(--terracotta);
     }
 
     /* Form Inputs */
@@ -379,21 +475,22 @@
       transform: translateX(20px);
     }
 
-    /* Button Styles */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.68rem 1.15rem;
+      gap: 0.45rem;
+      padding: 0.65rem 1.05rem;
       border-radius: var(--radius-sm);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
       border: none;
       transition: all 0.2s ease;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -404,6 +501,17 @@
 
     .btn-primary:hover {
       box-shadow: 0 6px 20px rgba(217, 107, 107, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-illustrator {
+      background: linear-gradient(135deg, #FF7700, #E05300);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(224, 83, 0, 0.25);
+    }
+
+    .btn-illustrator:hover {
+      box-shadow: 0 6px 20px rgba(224, 83, 0, 0.4);
       transform: translateY(-1px);
     }
 
@@ -419,9 +527,21 @@
       color: var(--rose-accent);
     }
 
-    /* Right Preview Stage */
+    /* Animation Play/Pause Header Button */
+    .btn-anim-play {
+      background: #2D2323;
+      color: #FFFFFF;
+      gap: 0.45rem;
+    }
+
+    .btn-anim-play.playing {
+      background: var(--terracotta);
+      box-shadow: 0 0 14px rgba(184, 93, 67, 0.45);
+    }
+
+    /* Preview Stage */
     main.preview-stage {
-      padding: 2.5rem;
+      padding: 2.2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -433,11 +553,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.35rem;
       width: 100%;
     }
 
-    /* 3.5in x 3.5in Card Frame */
     .patch-frame-container {
       position: relative;
       background: #FFFFFF;
@@ -490,40 +609,272 @@
       filter: drop-shadow(0 8px 24px rgba(0,0,0,0.18));
     }
 
-    .stage-toolbar {
+    /* ========================================================
+       NEW: EXACT SCREENSHOT OPTIONS TOOLBAR & ACTIONS
+       [ Explore Variants (x9) ]
+       [ SVG ] [ PNG ] [ 2x v ] [ Copy ]
+       ======================================================== */
+    .screenshot-toolbar-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 460px;
+      align-items: center;
+    }
+
+    .btn-explore-variants {
+      width: 100%;
+      background: #F4EFEA;
+      color: #1A1A1A;
+      border: 1.5px solid #2D2323;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-explore-variants:hover {
+      background: #EDE4DC;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .btn-explore-variants:active {
+      transform: translateY(0);
+    }
+
+    .quick-export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 0.45rem;
+      width: 100%;
+    }
+
+    .btn-action-dark {
+      background: #181615;
+      color: #FFFFFF;
+      border: 1.5px solid #181615;
+      border-radius: 6px;
+      padding: 0.65rem 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-action-dark:hover {
+      background: #332E2C;
+      border-color: #332E2C;
+      transform: translateY(-1px);
+    }
+
+    .select-scale-light {
+      background: #FAF6F0;
+      color: #2D2323;
+      border: 1.5px solid #D8CCC4;
+      border-radius: 6px;
+      padding: 0.65rem 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .select-scale-light:focus {
+      border-color: #2D2323;
+    }
+
+    .btn-action-light {
+      background: #FAF6F0;
+      color: #2D2323;
+      border: 1.5px solid #2D2323;
+      border-radius: 6px;
+      padding: 0.65rem 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-action-light:hover {
+      background: #F0E6DD;
+      transform: translateY(-1px);
+    }
+
+    /* Animation Export Strip */
+    .anim-export-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       background: #FFFFFF;
-      padding: 0.5rem 0.9rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border-warm);
       box-shadow: var(--shadow-soft);
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .mode-pill {
-      font-size: 0.78rem;
+    .anim-pill-btn {
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.4rem 0.9rem;
+      padding: 0.35rem 0.8rem;
       border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: #FFFDF9;
+      color: var(--text-main);
       cursor: pointer;
-      color: var(--text-muted);
-      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
     }
 
-    .mode-pill.active {
+    .anim-pill-btn:hover {
+      border-color: var(--rose-accent);
+      color: var(--rose-accent);
+      background: var(--rose-soft);
+    }
+
+    .anim-pill-btn.active {
       background: var(--rose-accent);
       color: #FFFFFF;
+      border-color: var(--rose-accent);
     }
 
-    .export-note {
+    /* ========================================================
+       MODAL: 3x3 EXPLORE VARIANTS GRID MATRIX
+       ======================================================== */
+    .variants-modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(26, 21, 20, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .variants-modal-backdrop.open {
+      display: flex;
+    }
+
+    .variants-modal-card {
+      background: #FFFDF9;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      max-width: 980px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .variants-modal-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .variants-modal-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .variants-grid-container {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      background: #FAF6F0;
+    }
+
+    .variant-card-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .variant-card-item:hover {
+      border-color: var(--rose-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(184, 93, 67, 0.18);
+    }
+
+    .variant-thumb-svg {
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .variant-thumb-svg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .variant-card-label {
       font-size: 0.76rem;
-      color: var(--text-subtle);
+      font-weight: 700;
+      color: var(--text-main);
       text-align: center;
-      font-family: 'Space Grotesk', monospace;
+      line-height: 1.2;
     }
 
-    /* Toast Notification */
+    .variant-card-sub {
+      font-size: 0.68rem;
+      font-family: 'Space Grotesk', monospace;
+      color: var(--terracotta);
+    }
+
+    /* Toast */
     .toast-msg {
       position: fixed;
       bottom: 24px;
@@ -531,13 +882,13 @@
       transform: translateX(-50%) translateY(100px);
       background: var(--text-main);
       color: #FFFFFF;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      z-index: 999;
+      z-index: 1200;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -557,35 +908,72 @@
         border-bottom: 1px solid var(--border-warm);
       }
       .patch-view {
-        width: 340px;
-        height: 340px;
+        width: 330px;
+        height: 330px;
+      }
+      .variants-grid-container {
+        grid-template-columns: 1fr;
       }
     }
+    /* ===== Generative System v4 ===== */
+    .gen-panel { border: 1.5px solid var(--rose-accent); }
+    .gen-seed-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem; align-items: center; }
+    .gen-seed-row input { font-family: 'Space Grotesk', monospace; font-weight: 700; letter-spacing: 0.05em; }
+    .gen-generate { padding: 0.55rem 0.9rem; }
+    .gen-summary { font-family: 'Space Grotesk', monospace; font-size: 0.74rem; font-weight: 700; color: var(--terracotta);
+      background: var(--rose-soft); border-radius: 6px; padding: 0.35rem 0.6rem; }
+    .gen-hint { font-size: 0.72rem; color: var(--text-subtle); line-height: 1.35; }
+    .gen-layer { display: flex; flex-direction: column; gap: 0.45rem; padding-top: 0.7rem; border-top: 1px dashed var(--border-warm); }
+    .gen-layer-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--text-main); }
+    .gen-layer-head .sub { font-family: 'Space Grotesk', monospace; color: var(--rose-accent); font-weight: 600; margin-left: 0.3rem; }
+    .gen-inline { display: flex; gap: 0.45rem; align-items: center; }
+    .gen-inline select { flex: 1; min-width: 0; }
+    .gen-small-btn { white-space: nowrap; padding: 4px 8px !important; font-size: 0.72rem !important; }
+    .gen-keep { flex-direction: row; gap: 1rem; }
+    .gen-keep .gen-layer-head { flex: 1; gap: 0.5rem; }
+    .lock-btn { width: 28px; height: 24px; border-radius: 6px; border: 1px solid var(--border-warm); background: #FFFFFF;
+      color: var(--text-subtle); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; flex-shrink: 0; }
+    .lock-btn:hover { border-color: var(--rose-accent); color: var(--rose-accent); }
+    .lock-btn .ic-locked { display: none; }
+    .lock-btn.locked { background: var(--text-main); border-color: var(--text-main); color: #FFFFFF; }
+    .lock-btn.locked .ic-locked { display: inline; }
+    .lock-btn.locked .ic-open { display: none; }
+
+    .brand-title h1 span.badge.badge-alt { background: #F4EFEA; color: var(--terracotta); }
+    .brand-email { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-decoration: none; }
+    .brand-email:hover { color: var(--rose-accent); text-decoration: underline; }
+
   </style>
 </head>
 
 <body>
 
-  <!-- Academic Top Banner with Requested Title -->
+  <!-- Academic Top Banner -->
   <header class="app-header">
     <div class="brand-title">
-      <div class="brand-kicker">ART 3041 · Fall 2026</div>
       <h1>
-        ROSA I. PAULA 
-        <span class="badge">A.I. For Designers</span>
+        ROSA I. PAULA
+        <span class="badge">A.I. for Designers</span>
+        <span class="badge badge-alt">ART 3041 · Fall 2026</span>
+        <span class="badge badge-alt">Patch Generator</span>
       </h1>
-      <div class="brand-subtitle">A.I. FOR DESIGNERS — SSEP MISSION PATCH GENERATOR</div>
+      <a class="brand-email" href="mailto:rosa.paula41@login.cuny.edu">rosa.paula41@login.cuny.edu</a>
     </div>
     
     <div class="header-actions">
-      <button id="btnRandomize" class="btn btn-secondary" title="Randomize Patch Parameters">
+      <!-- Live Animation Play/Pause Toggle -->
+      <button id="btnPlayPauseAnim" class="btn btn-anim-play" title="Toggle Motion Animation">
+        <svg id="iconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg id="iconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <span id="labelPlayState">Animate Patch</span>
+      </button>
+
+      <button id="btnRandomize" class="btn btn-secondary" title="Randomize across all motifs & frames">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.19"/></svg>
         Randomize
       </button>
-      <button id="btnExportPNG" class="btn btn-primary" title="Export 1400x1400 PNG">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Export PNG (1400&times;1400)
-      </button>
+      
+
     </div>
   </header>
 
@@ -595,7 +983,7 @@
     <!-- Left Controls Sidebar -->
     <aside class="control-panel">
 
-      <!-- Small-Scale Recognizability Check (From ssep_mission_patch_generator) -->
+      <!-- Small-Scale Recognizability Check -->
       <div class="mini-check-card">
         <div class="mini-header">
           <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--terracotta);">Small-Scale Recognizability</span>
@@ -606,9 +994,7 @@
           </div>
         </div>
         <div class="mini-viewport-container">
-          <div id="miniPatchView" class="mini-frame">
-            <!-- Synced clone rendered here -->
-          </div>
+          <div id="miniPatchView" class="mini-frame"></div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-subtle); font-family:'Space Grotesk', monospace;">
           <span>Spacesuit Distance Check</span>
@@ -616,7 +1002,199 @@
         </div>
       </div>
 
-      <!-- 1. Emblem Shape & Architecture -->
+      <!-- ANIMATION CONTROLS SECTION -->
+      <!-- GENERATIVE SYSTEM v4 -->
+      <div class="control-group gen-panel" id="groupGenerative">
+        <div class="group-header">
+          <span class="group-title">Generative System</span>
+          <span class="sub" style="font-size:0.72rem; color:var(--terracotta); font-weight:700;">Seeded · Lockable</span>
+        </div>
+
+        <div class="gen-seed-row">
+          <label class="field-label" for="inputSeed" style="margin:0;">Seed</label>
+          <input type="text" id="inputSeed" inputmode="numeric" value="512" title="Type a seed and press Enter to recreate a variant">
+          <button type="button" id="btnGenerate" class="btn btn-primary gen-generate">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+            Generate
+          </button>
+        </div>
+        <div id="genSummary" class="gen-summary">#512</div>
+        <div class="gen-hint">Generate changes every unlocked layer. Lock the parts you like.</div>
+
+        <div class="gen-layer">
+          <div class="gen-layer-head"><span>Frame Shape</span><button type="button" class="lock-btn" data-lock="frame" aria-label="Lock frame">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <div class="gen-inline">
+            <select id="genFrameType">
+              <option value="polygon">Polygon</option>
+              <option value="circle">Circle</option>
+              <option value="shield">Shield</option>
+              <option value="squircle">Squircle</option>
+              <option value="square">Rounded Square</option>
+            </select>
+            <select id="genFrameEdge">
+              <option value="merrow">Merrowed Edge</option>
+              <option value="double">Double Line</option>
+              <option value="stitch">Running Stitch</option>
+            </select>
+          </div>
+          <div id="genSidesRow">
+            <label class="field-label" for="genSides">Sides <span id="valGenSides" class="sub">6</span></label>
+            <input type="range" id="genSides" min="5" max="10" step="1" value="6">
+            <div class="toggle-row"><span class="toggle-label">Point at Top</span><label class="switch"><input type="checkbox" id="genPointUp" checked><span class="slider"></span></label></div>
+          </div>
+          <label class="field-label" for="genCorner">Corner Softness <span id="valGenCorner" class="sub">6</span></label>
+          <input type="range" id="genCorner" min="0" max="40" step="2" value="6">
+        </div>
+
+        <div class="gen-layer">
+          <div class="gen-layer-head"><span>Layout</span><button type="button" class="lock-btn" data-lock="layout" aria-label="Lock layout">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <div class="gen-inline">
+            <select id="genLayout">
+              <option value="centered">Centered Emblem</option>
+              <option value="orbit">Orbit Hero</option>
+              <option value="low_horizon">Low Horizon · Big Sky</option>
+              <option value="breakout">Breakout (Ears Past Border)</option>
+            </select>
+            <button type="button" id="genIssSide" class="mini-btn gen-small-btn" title="Move the ISS to the other side">ISS ⇄</button>
+          </div>
+        </div>
+
+        <div class="gen-layer">
+          <div class="gen-layer-head"><span>Orbits <span id="valGenOrbits" class="sub">1</span></span><button type="button" class="lock-btn" data-lock="orbits" aria-label="Lock orbits">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <input type="range" id="genOrbits" min="0" max="3" step="1" value="1">
+        </div>
+
+        <div class="gen-layer">
+          <div class="gen-layer-head"><span>Microgravity Droplets &amp; Crystals <span id="valGenParticles" class="sub">3</span></span><button type="button" class="lock-btn" data-lock="particles" aria-label="Lock particles">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <div class="gen-inline">
+            <input type="range" id="genParticles" min="0" max="8" step="1" value="3">
+            <button type="button" id="genRerollParticles" class="mini-btn gen-small-btn" title="Scatter them differently">Scatter</button>
+          </div>
+        </div>
+
+        <div class="gen-layer">
+          <div class="gen-layer-head"><span>Text Placement</span><button type="button" class="lock-btn" data-lock="text" aria-label="Lock text">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <select id="genText">
+            <option value="arc">Top Arc + SSEP Badge</option>
+            <option value="band">Apollo Band (Ring)</option>
+            <option value="ribbon">Ribbon Banner</option>
+          </select>
+        </div>
+
+        <div class="gen-layer gen-keep">
+          <div class="gen-layer-head"><span>Mascot Motif</span><button type="button" class="lock-btn" data-lock="motif" aria-label="Lock motif">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+          <div class="gen-layer-head"><span>Thread Palette</span><button type="button" class="lock-btn" data-lock="palette" aria-label="Lock palette">
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+              <svg class="ic-locked" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button></div>
+        </div>
+
+        <div class="gen-layer">
+          <div class="toggle-row">
+            <span class="toggle-label">Embroidery Mode <span class="sub" style="font-weight:500; color:var(--text-muted);">(stitch-ready)</span></span>
+            <label class="switch"><input type="checkbox" id="genEmbroidery"><span class="slider"></span></label>
+          </div>
+          <div id="genThreadsRow" style="display:none;">
+            <label class="field-label" for="genThreads">Max Thread Colors <span id="valGenThreads" class="sub">8</span></label>
+            <input type="range" id="genThreads" min="4" max="12" step="1" value="8">
+            <div class="gen-hint">Using <strong id="genThreadCount">–</strong> thread colors · thin lines thickened · tiny stars removed</div>
+          </div>
+        </div>
+      </div>
+      <div class="control-group">
+        <div class="group-header">
+          <span class="group-title">Dynamic Motion &amp; Kinetic Orbits</span>
+          <span class="sub" style="font-size:0.72rem; color:var(--terracotta); font-weight:700;">Live Canvas</span>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label">Revolving Orbital Pearl &amp; Satellites</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleAnimOrbits" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label">Twinkling Starfield Luminance</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleAnimStars" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label">Text Sways Along Arch Edge</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleAnimText" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span class="toggle-label">Slow Cosmic Pulse (Visor &amp; Aura)</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleAnimPulse" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="sliderAnimSpeed">Motion Velocity / Cycle Speed <span id="valAnimSpeed" class="sub">1.0&times; Normal</span></label>
+          <input type="range" id="sliderAnimSpeed" min="0.3" max="2.5" value="1.0" step="0.1">
+        </div>
+      </div>
+
+      <!-- Universal Vision Synthesizer -->
+      <div class="control-group" id="groupPatchUpload">
+        <div class="group-header">
+          <span class="group-title">Universal Vision Synthesizer</span>
+          <span class="sub" style="font-size:0.72rem; color:var(--terracotta); font-weight:700;">Upload Any Photo</span>
+        </div>
+
+        <div class="upload-zone" id="uploadDropZone">
+          <input type="file" id="patchFileInput" accept="image/*" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-main);">Drop any image or click to upload</div>
+          <div style="font-size:0.72rem; color:var(--text-muted);">Extracts colors, lighting direction, visual mass &amp; narrative elements</div>
+        </div>
+
+        <div id="uploadPreviewCard" class="upload-preview-card">
+          <div class="preview-header-row">
+            <img id="refThumbImg" class="preview-thumb-img" alt="Uploaded Reference" />
+            <div style="flex:1; display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.73rem; font-weight:800; color:var(--terracotta);">SYNTHESIZED ATTRIBUTES</span>
+                <button id="btnApplyRefVariation" class="mini-btn active" style="font-size:0.68rem; padding:2px 7px;">Re-Apply</button>
+              </div>
+              <div id="refAnalysisText" style="font-size:0.71rem; color:var(--text-muted); line-height:1.3;">Ready</div>
+              <div id="extractedSwatches" class="extracted-palette-swatches"></div>
+            </div>
+          </div>
+          <div id="visionTags" class="vision-tags-container"></div>
+        </div>
+      </div>
+
+
+      <!-- 1. Emblem Shape & Mascot Motif -->
       <div class="control-group">
         <div class="group-header">
           <span class="group-title">1. Emblem Frame &amp; Mascot Motif</span>
@@ -625,15 +1203,17 @@
         <div class="field-row">
           <label class="field-label" for="motifSelect">Mascot &amp; Centerpiece Composition</label>
           <select id="motifSelect">
-            <option value="bearcat_jetpack" selected>Bearcat Mascot in Astronaut Suit &amp; Jetpack</option>
+            <option value="bearcat_science" selected>Science Officer Bearcat (Examining Research Logbook)</option>
+            <option value="bearcat_jetpack">Bearcat Mascot in Astronaut Suit &amp; Jetpack</option>
             <option value="apollo_crest">Apollo SSEP Bearcat Crest</option>
             <option value="telescope_array">155 Solar Mast &amp; Space Telescope</option>
           </select>
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="frameShapeSelect">Patch Outer Frame Shape</label>
+          <label class="field-label" for="frameShapeSelect">Frame Preset</label>
           <select id="frameShapeSelect">
+            <option value="generative">✦ Generative (see Generative System)</option>
             <option value="flight_shield" selected>Starbase Flight Shield (Hexagon)</option>
             <option value="circular">Circular Flight Crest (Apollo Style)</option>
             <option value="octagon">Octagonal Mission Seal</option>
@@ -642,7 +1222,7 @@
         </div>
       </div>
 
-      <!-- 2. Typography Rules (BARUCH COLLEGE and strictly SSEP) -->
+      <!-- 2. Typography Rules -->
       <div class="control-group">
         <div class="group-header">
           <span class="group-title">2. Flight Nomenclature (Strict)</span>
@@ -665,35 +1245,45 @@
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="sliderISSPosY">ISS Orbital Height Clearance <span id="valISSPosY" class="sub">Safe / High</span></label>
-          <input type="range" id="sliderISSPosY" min="90" max="175" value="115" step="1">
+          <label class="field-label" for="sliderISSPosY">ISS Orbit Height <span id="valISSPosY" class="sub">205px</span></label>
+          <input type="range" id="sliderISSPosY" min="185" max="235" value="205" step="1">
         </div>
       </div>
 
-      <!-- 3. Parametric Geometry & Spacecraft Coordinates -->
+      <!-- 3. Parametric Geometry & Lighting -->
       <div class="control-group">
         <div class="group-header">
-          <span class="group-title">3. Parametric Geometry</span>
+          <span class="group-title">3. Parametric Geometry &amp; Lighting</span>
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="sliderMotifScale">Bearcat Astronaut Scale <span id="valMotifScale" class="sub">100%</span></label>
+          <label class="field-label" for="sliderRimLightAngle">Solar Rim-Light Angle <span id="valRimLightAngle" class="sub">45° (Top-Right)</span></label>
+          <input type="range" id="sliderRimLightAngle" min="0" max="360" value="45" step="5">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="sliderRimIntensity">Chiaroscuro / Rim Intensity <span id="valRimIntensity" class="sub">60%</span></label>
+          <input type="range" id="sliderRimIntensity" min="0" max="100" value="60" step="5">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="sliderMotifScale">Bearcat Mascot Scale <span id="valMotifScale" class="sub">100%</span></label>
           <input type="range" id="sliderMotifScale" min="75" max="135" value="100" step="1">
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="sliderJetpackAngle">Jetpack Ascent Drift Angle <span id="valJetpackAngle" class="sub">0°</span></label>
+          <label class="field-label" for="sliderJetpackAngle">Gesture / Tilt Angle <span id="valJetpackAngle" class="sub">0°</span></label>
           <input type="range" id="sliderJetpackAngle" min="-30" max="30" value="0" step="1">
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="sliderEarthSize">Earth Horizon Elevation <span id="valEarthSize" class="sub">Balanced</span></label>
-          <input type="range" id="sliderEarthSize" min="70" max="130" value="95" step="2">
+          <label class="field-label" for="sliderEarthSize">Earth Horizon Elevation <span id="valEarthSize" class="sub">124%</span></label>
+          <input type="range" id="sliderEarthSize" min="96" max="136" value="124" step="2">
         </div>
 
         <div class="field-row">
           <label class="field-label" for="sliderStarDensity">Cosmic Starfield Density <span id="valStarDensity" class="sub">75 Stars</span></label>
-          <input type="range" id="sliderStarDensity" min="20" max="180" value="75" step="5">
+          <input type="range" id="sliderStarDensity" min="10" max="180" value="75" step="5">
         </div>
 
         <div class="toggle-row">
@@ -716,7 +1306,7 @@
       <!-- 4. Embroidery Fabric & Palettes -->
       <div class="control-group">
         <div class="group-header">
-          <span class="group-title">4. Spacesuit Palette &amp; Embroidery</span>
+          <span class="group-title">4. Spacesuit Palette &amp; Thread Fill</span>
         </div>
 
         <div class="field-row">
@@ -726,11 +1316,12 @@
             <option value="warm_terracotta">Warm Blush &amp; Flight Terracotta</option>
             <option value="space_black">Constructivist Twilight Charcoal</option>
             <option value="nasa_retro">Apollo Flight Blue, White &amp; Crimson</option>
+            <option value="uploaded_reference" disabled id="optUploadedRef">✦ Reference Image Synthesis (Upload Photo)</option>
           </select>
         </div>
 
         <div class="field-row">
-          <label class="field-label" for="sliderStitchRelief">Fabric Stitch Thread Relief <span id="valStitchRelief" class="sub">Realistic</span></label>
+          <label class="field-label" for="sliderStitchRelief">Fabric Stitch Thread Relief <span id="valStitchRelief" class="sub">65%</span></label>
           <input type="range" id="sliderStitchRelief" min="0" max="100" value="65" step="5">
         </div>
 
@@ -752,18 +1343,49 @@
         <div class="patch-frame-container">
           <div class="dimension-badge">3.5″ &times; 3.5″ Flight Emblem</div>
           
-          <div id="patchDisplay" class="patch-view">
-            <!-- Dynamic SVG injected here -->
+          <div id="patchDisplay" class="patch-view"></div>
+        </div>
+
+        <!-- ========================================================
+             EXACT SCREENSHOT BAR IMPLEMENTATION
+             [ Explore Variants (x9) ]
+             [ SVG ] [ PNG ] [ 2x v ] [ Copy ]
+             ======================================================== -->
+        <div class="screenshot-toolbar-container">
+          <button id="btnExploreVariants" class="btn-explore-variants" title="Generate and compare a 3x3 matrix of variations">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Explore 9 New Seeds
+          </button>
+          <button id="btnSpecimenSheet" class="btn-explore-variants gen-specimen" title="Download 24 seeded variants on one sheet">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M8 3v18M16 3v18"/></svg>
+            Specimen Sheet (&times;24 PNG)
+          </button>
+          
+          <div class="quick-export-row">
+            <button id="btnQuickSVG" class="btn-action-dark" title="Download clean Vector SVG">SVG</button>
+            <button id="btnQuickPNG" class="btn-action-dark" title="Download PNG at selected scale">PNG</button>
+            <select id="selectScale" class="select-scale-light" title="Resolution (1× = 3.5in at 300 DPI)">
+              <option value="1">1&times; 1050</option>
+              <option value="2" selected>2&times; 2100</option>
+              <option value="3">3&times; 3150</option>
+            </select>
+            <button id="btnQuickCopy" class="btn-action-light" title="Copy vector image data to clipboard">Copy</button>
           </div>
         </div>
 
-        <div class="stage-toolbar">
-          <span class="mode-pill active" id="btnViewZoomed">Detailed View</span>
-          <span class="mode-pill" id="btnViewPhysical">1:1 Physical Scale (3.5″)</span>
-        </div>
-
-        <div class="export-note">
-          Vector Embroidery with Twill Fabric Texture · Export Clean 1400×1400 px PNG (400 DPI)
+        <!-- Animated Export Options Bar -->
+        <div class="anim-export-strip">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--terracotta); text-transform:uppercase; letter-spacing:0.05em;">Motion Export:</span>
+          <button id="btnExportGIF" class="anim-pill-btn" title="Export Animated GIF">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Export GIF (.gif)
+          </button>
+          <button id="btnExportVideo" class="anim-pill-btn" title="Export High-Definition Video Animation">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            Export Video (.webm)
+          </button>
+          <span class="mode-pill active" id="btnViewZoomed" style="font-size:0.72rem; padding:0.3rem 0.7rem;">Studio View</span>
+          <span class="mode-pill" id="btnViewPhysical" style="font-size:0.72rem; padding:0.3rem 0.7rem;">1:1 Physical</span>
         </div>
 
       </div>
@@ -771,8 +1393,26 @@
 
   </div>
 
-  <!-- Hidden off-screen canvas for rendering 1400x1400 PNG -->
+  <!-- 3x3 EXPLORE VARIANTS MODAL -->
+  <div id="variantsModal" class="variants-modal-backdrop">
+    <div class="variants-modal-card">
+      <div class="variants-modal-header">
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Explore 9 Generative Patch Variants
+        </h2>
+        <button id="btnCloseModal" class="mini-btn" style="font-size:1rem; padding:4px 10px;">&times;</button>
+      </div>
+      <div id="variantsGrid" class="variants-grid-container">
+        <!-- 9 variations dynamically generated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Off-screen canvases -->
   <canvas id="exportCanvas" width="1400" height="1400" style="display:none;"></canvas>
+  <canvas id="analysisCanvas" width="128" height="128" style="display:none;"></canvas>
+  <canvas id="animCanvas" width="500" height="500" style="display:none;"></canvas>
 
   <!-- Interactive Toast Notification -->
   <div id="toast" class="toast-msg">
@@ -797,7 +1437,8 @@
         suitGloves: '#B82626',
         visor: '#FFB703',
         flame: '#F48C06',
-        text: '#FFFFFF'
+        text: '#FFFFFF',
+        rimHighlight: '#FFE082'
       },
       warm_terracotta: {
         bg: '#251B1D',
@@ -813,7 +1454,8 @@
         suitGloves: '#D96B6B',
         visor: '#F3C58B',
         flame: '#E87A5D',
-        text: '#FFFDF9'
+        text: '#FFFDF9',
+        rimHighlight: '#FFD7BA'
       },
       space_black: {
         bg: '#141416',
@@ -829,7 +1471,8 @@
         suitGloves: '#333338',
         visor: '#DFAC46',
         flame: '#E85D04',
-        text: '#FFFFFF'
+        text: '#FFFFFF',
+        rimHighlight: '#FFF3B0'
       },
       nasa_retro: {
         bg: '#0B2046',
@@ -845,33 +1488,599 @@
         suitGloves: '#C8102E',
         visor: '#00A3E0',
         flame: '#FF6B35',
-        text: '#FFFFFF'
-      }
+        text: '#FFFFFF',
+        rimHighlight: '#FFED4A'
+      },
+      uploaded_reference: null
     };
 
     // State management
     const state = {
       seed: 512,
-      motif: 'bearcat_jetpack',
+      motif: 'bearcat_science',
       frameShape: 'flight_shield',
       paletteKey: 'baruch_navy',
       topText: 'BARUCH COLLEGE',
       bottomText: 'SSEP',
       letterSpacing: 4,
-      issPosY: 115,
+      issPosY: 205,
       motifScale: 100,
       jetpackAngle: 0,
-      earthSize: 95,
+      earthSize: 124,
       starDensity: 75,
       showSkyline: true,
       showISS: true,
       stitchRelief: 65,
       merrowedBorder: true,
       physicalScale: false,
-      miniSize: 96
+      miniSize: 96,
+      rimLightAngle: 45,
+      rimIntensity: 60,
+      showOrbitalHoop: true,
+      
+      // Animation parameters
+      isAnimated: false,
+      animSpeed: 1.0,
+      animTime: 0,
+      animOrbits: true,
+      animStars: true,
+      animText: true,
+      animPulse: true
     };
 
-    // Deterministic random generator
+
+    // ================================================================
+    // GENERATIVE SYSTEM v4
+    // The Bearcat, palettes and type stay fixed; the system around them
+    // (frame, layout, orbits, microgravity particles, text placement)
+    // is generated from a seed. Any layer can be locked.
+    // ================================================================
+    const GEN_LAYERS = ['frame', 'layout', 'orbits', 'particles', 'text', 'motif', 'palette'];
+    const GEN_LAYOUTS = ['centered', 'orbit', 'low_horizon', 'breakout'];
+    const GEN_TEXT_STYLES = ['arc', 'band', 'ribbon'];
+    const GEN_FRAME_TYPES = ['polygon', 'circle', 'shield', 'squircle', 'square'];
+    const GEN_MOTIFS = ['bearcat_science', 'bearcat_jetpack', 'apollo_crest', 'telescope_array'];
+    const GEN_PALETTES = ['baruch_navy', 'warm_terracotta', 'space_black', 'nasa_retro'];
+    const BREAKOUT_MOTIFS = ['bearcat_science', 'bearcat_jetpack'];
+
+    const GEN_LABELS = {
+      layout: { centered: 'Centered Emblem', orbit: 'Orbit Hero', low_horizon: 'Low Horizon · Big Sky', breakout: 'Breakout (Ears Past Border)' },
+      text: { arc: 'Top Arc + SSEP Badge', band: 'Apollo Band (Ring)', ribbon: 'Ribbon Banner' },
+      frameType: { polygon: 'Polygon', circle: 'Circle', shield: 'Shield', squircle: 'Squircle', square: 'Rounded Square' },
+      edge: { merrow: 'Merrowed Edge', double: 'Double Line', stitch: 'Running Stitch' }
+    };
+    const POLY_NAMES = { 5: 'Pentagon', 6: 'Hexagon', 7: 'Heptagon', 8: 'Octagon', 9: 'Nonagon', 10: 'Decagon' };
+
+    // default reproduces the submitted design: hexagon, centered, one orbit, arc text
+    state.gen = {
+      frame: { type: 'polygon', sides: 6, pointUp: true, corner: 6, edge: 'merrow' },
+      layout: { name: 'centered', issSide: 1 },
+      orbits: { count: 1, list: [{ rx: 145, ry: 58, tilt: 0, sats: 1, dash: '6,4', alt: false }] },
+      particles: { count: 3, seed: 4242 },
+      text: { style: 'arc' }
+    };
+    state.locks = { frame: false, layout: false, orbits: false, particles: false, text: false, motif: true, palette: true };
+    state.embroidery = false;
+    state.threadLimit = 8;
+    let genLastThreadCount = 0;
+
+    function genPick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+    function genWeighted(rng, pairs) {
+      const total = pairs.reduce((s, p) => s + p[1], 0);
+      let r = rng() * total;
+      for (const [v, w] of pairs) { if ((r -= w) <= 0) return v; }
+      return pairs[pairs.length - 1][0];
+    }
+
+    function genMakeLayer(layer, rng) {
+      if (layer === 'frame') {
+        const type = genWeighted(rng, [['polygon', 0.58], ['circle', 0.12], ['shield', 0.12], ['squircle', 0.1], ['square', 0.08]]);
+        return {
+          type,
+          sides: 5 + Math.floor(rng() * 6),
+          pointUp: rng() < 0.6,
+          corner: Math.round(rng() * 9) * 4,
+          edge: genWeighted(rng, [['merrow', 0.5], ['double', 0.25], ['stitch', 0.25]])
+        };
+      }
+      if (layer === 'layout') {
+        return { name: genWeighted(rng, [['centered', 0.3], ['orbit', 0.25], ['low_horizon', 0.25], ['breakout', 0.2]]), issSide: rng() < 0.5 ? -1 : 1 };
+      }
+      if (layer === 'orbits') {
+        const count = genWeighted(rng, [[0, 0.1], [1, 0.4], [2, 0.35], [3, 0.15]]);
+        const list = [];
+        for (let k = 0; k < count; k++) {
+          list.push({
+            rx: 130 + Math.round(rng() * 50),
+            ry: 30 + Math.round(rng() * 42),
+            tilt: k === 0 ? Math.round((rng() - 0.5) * 30) : Math.round((rng() - 0.5) * 90),
+            sats: genWeighted(rng, [[0, 0.25], [1, 0.5], [2, 0.25]]),
+            dash: genPick(rng, ['6,4', '2,5', '10,5', 'none']),
+            alt: k % 2 === 1
+          });
+        }
+        return { count, list };
+      }
+      if (layer === 'particles') {
+        return { count: genWeighted(rng, [[0, 0.1], [2, 0.2], [3, 0.2], [4, 0.2], [5, 0.15], [7, 0.15]]), seed: Math.floor(rng() * 999999) };
+      }
+      if (layer === 'text') {
+        return { style: genWeighted(rng, [['arc', 0.45], ['band', 0.3], ['ribbon', 0.25]]) };
+      }
+      if (layer === 'motif') return genPick(rng, GEN_MOTIFS);
+      if (layer === 'palette') return genPick(rng, GEN_PALETTES.concat(PALETTES.uploaded_reference ? ['uploaded_reference'] : []));
+    }
+
+    // Returns the state changes for a new seed, keeping locked layers as they are
+    function genDeriveFromSeed(seed, base) {
+      const out = { seed, gen: JSON.parse(JSON.stringify(base.gen)) };
+      GEN_LAYERS.forEach((layer, li) => {
+        if (base.locks[layer]) return;
+        const rng = mulberry32((seed * 31 + (li + 1) * 7919) >>> 0);
+        const v = genMakeLayer(layer, rng);
+        if (layer === 'motif') out.motif = v;
+        else if (layer === 'palette') out.paletteKey = v;
+        else out.gen[layer] = v;
+      });
+      return out;
+    }
+
+    function genRegenerate(seed) {
+      const s = (seed === undefined || seed === null || isNaN(seed)) ? Math.floor(Math.random() * 999999) : Math.abs(Math.floor(seed)) % 1000000;
+      Object.assign(state, genDeriveFromSeed(s, state));
+      return s;
+    }
+
+    // ---------- Frame geometry (sampled outline -> path, fit, top edge) ----------
+    function genFrameSamples(fr) {
+      const pts = [];
+      const cx = 300, cy = 300;
+      const pushEdge = (a, b) => {
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const n = Math.max(1, Math.ceil(len / 8));
+        for (let i = 0; i < n; i++) pts.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+      };
+      const roundedPoly = (verts, corner) => {
+        const n = verts.length;
+        const cuts = verts.map((v, i) => {
+          const prev = verts[(i - 1 + n) % n], next = verts[(i + 1) % n];
+          const lp = Math.hypot(prev[0] - v[0], prev[1] - v[1]), ln = Math.hypot(next[0] - v[0], next[1] - v[1]);
+          const c = Math.min(corner, lp * 0.45, ln * 0.45);
+          return {
+            a: [v[0] + (prev[0] - v[0]) * c / lp, v[1] + (prev[1] - v[1]) * c / lp],
+            b: [v[0] + (next[0] - v[0]) * c / ln, v[1] + (next[1] - v[1]) * c / ln],
+            v
+          };
+        });
+        cuts.forEach((c, i) => {
+          for (let t = 0; t < 1; t += 1 / 8) {
+            const u = 1 - t;
+            pts.push([u * u * c.a[0] + 2 * u * t * c.v[0] + t * t * c.b[0], u * u * c.a[1] + 2 * u * t * c.v[1] + t * t * c.b[1]]);
+          }
+          pushEdge(c.b, cuts[(i + 1) % n].a);
+        });
+      };
+
+      if (fr.type === 'circle') {
+        for (let i = 0; i < 200; i++) { const a = i / 200 * Math.PI * 2; pts.push([cx + Math.cos(a) * 276, cy + Math.sin(a) * 276]); }
+      } else if (fr.type === 'squircle') {
+        for (let i = 0; i < 220; i++) {
+          const a = i / 220 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+          pts.push([cx + 268 * Math.sign(c) * Math.pow(Math.abs(c), 0.5), cy + 268 * Math.sign(s) * Math.pow(Math.abs(s), 0.5)]);
+        }
+      } else if (fr.type === 'square') {
+        roundedPoly([[26, 26], [574, 26], [574, 574], [26, 574]], Math.max(18, fr.corner + 10));
+      } else if (fr.type === 'shield') {
+        const top = 34, side = 62;
+        const curve = (p0, c, p1) => { for (let t = 0; t < 1; t += 1 / 30) { const u = 1 - t; pts.push([u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]]); } };
+        const r = Math.max(10, fr.corner);
+        for (let t = 0; t < 1; t += 1 / 8) { const a = Math.PI + t * Math.PI / 2; pts.push([side + r + Math.cos(a) * r, top + r + Math.sin(a) * r]); }
+        pushEdge([side + r, top], [600 - side - r, top]);
+        for (let t = 0; t < 1; t += 1 / 8) { const a = -Math.PI / 2 + t * Math.PI / 2; pts.push([600 - side - r + Math.cos(a) * r, top + r + Math.sin(a) * r]); }
+        pushEdge([600 - side, top + r], [600 - side, 292]);
+        curve([600 - side, 292], [600 - side, 478], [300, 578]);
+        curve([300, 578], [side, 478], [side, 292]);
+        pushEdge([side, 292], [side, top + r]);
+      } else {
+        const n = Math.max(5, Math.min(10, fr.sides));
+        const R = 280;
+        const off = fr.pointUp ? -Math.PI / 2 : -Math.PI / 2 + Math.PI / n;
+        const verts = [];
+        for (let i = 0; i < n; i++) { const a = off + i * Math.PI * 2 / n; verts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); }
+        // stretch vertically-short polygons a little so they fill the 3.5in square
+        const ys = verts.map(v => v[1]); const minY = Math.min(...ys), maxY = Math.max(...ys);
+        const sy = 556 / (maxY - minY);
+        const fitted = verts.map(v => [v[0], 22 + (v[1] - minY) * Math.min(sy, 1.12)]);
+        roundedPoly(fitted, fr.corner);
+      }
+      return pts;
+    }
+
+    function genFrameInfo(fr) {
+      const pts = genFrameSamples(fr);
+      const d = 'M ' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L ') + ' Z';
+      let minDist = Infinity, topY = Infinity;
+      pts.forEach(p => {
+        minDist = Math.min(minDist, Math.hypot(p[0] - 300, p[1] - 300));
+        if (Math.abs(p[0] - 300) < 40) topY = Math.min(topY, p[1]);
+      });
+      // segment distance is a bit smaller than vertex distance; sampling is dense so this is close
+      const fit = Math.max(0.74, Math.min(1, minDist / 242));
+      return { d, fit, minDist, topY: isFinite(topY) ? topY : 24 };
+    }
+
+    function genFrameName(fr) {
+      if (fr.type === 'polygon') return (POLY_NAMES[fr.sides] || fr.sides + '-gon') + (fr.corner > 16 ? ' (soft)' : '');
+      return GEN_LABELS.frameType[fr.type];
+    }
+
+    function genFrameSVG(info, fr, p, merrowed) {
+      const w = merrowed ? 18 : 6;
+      let s = `<path id="Merrowed_Border" d="${info.d}" fill="none" stroke="${p.merrow}" stroke-width="${w}" stroke-linejoin="round" />`;
+      const inner = `transform="translate(300,300) scale(0.948) translate(-300,-300)"`;
+      if (fr.edge === 'double') s += `<path d="${info.d}" ${inner} fill="none" stroke="${p.borderInner}" stroke-width="2.2" stroke-linejoin="round" opacity="0.9" />`;
+      if (fr.edge === 'stitch') s += `<path d="${info.d}" ${inner} fill="none" stroke="${p.accentGold}" stroke-width="2.4" stroke-dasharray="7,5" stroke-linejoin="round" />`;
+      return s;
+    }
+
+    // ---------- Layout ----------
+    function genLayout(motif, textStyle) {
+      let name = state.gen.layout.name;
+      if (name === 'breakout' && (!BREAKOUT_MOTIFS.includes(motif) || textStyle === 'band')) name = 'centered';
+      const side = state.gen.layout.issSide || 1;
+      const L = { name, dx: 0, dy: 0, ls: 1, horizonShift: 0, orbitScale: 1, issX: 300 + 165 * side, issY: 205 };
+      if (name === 'orbit') { Object.assign(L, { ls: 1.1, dy: 4, orbitScale: 1.18, issY: 196 }); }
+      if (name === 'low_horizon') { Object.assign(L, { ls: 0.9, dy: -18, horizonShift: -22, orbitScale: 0.95, issY: 186 }); }
+      if (name === 'breakout') { Object.assign(L, { ls: 1.22, horizonShift: 8, orbitScale: 1.05, issY: 318 }); }
+      return L;
+    }
+
+    // ---------- Orbits (back half behind the mascot, front half in front) ----------
+    function genOrbitsSVG(L, p, animPhase, animate) {
+      let back = '', front = '';
+      const mcx = 300 + L.dx, mcy = 276 + L.dy;
+      state.gen.orbits.list.slice(0, state.gen.orbits.count).forEach((o, k) => {
+        const rx = o.rx * L.orbitScale * Math.min(1.1, L.ls), ry = o.ry * L.orbitScale;
+        const col = o.alt ? p.borderInner : p.accentGold;
+        const dash = o.dash === 'none' ? '' : `stroke-dasharray="${o.dash}"`;
+        const g0 = `<g transform="translate(${mcx.toFixed(1)}, ${mcy.toFixed(1)}) rotate(${o.tilt})">`;
+        back += `${g0}<path d="M ${-rx},0 A ${rx},${ry} 0 0,1 ${rx},0" fill="none" stroke="${col}" stroke-width="2.2" ${dash} opacity="0.8" />`;
+        front += `${g0}<path d="M ${rx},0 A ${rx},${ry} 0 0,1 ${-rx},0" fill="none" stroke="${col}" stroke-width="2.4" ${dash} opacity="0.95" />`;
+        let bs = '', fs = '';
+        for (let s = 0; s < o.sats; s++) {
+          let th = (k * 1.7 + s * Math.PI + 0.6);
+          if (animate) th += animPhase * (k % 2 === 0 ? 1 : -1) * (s + 1);
+          const x = Math.cos(th) * rx, y = Math.sin(th) * ry;
+          const sat = `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><circle r="5.5" fill="#FFFFFF" stroke="${p.spaceDark}" stroke-width="1.5" /><circle cx="-1" cy="-1" r="2" fill="${col}" /></g>`;
+          if (Math.sin(th) > 0) fs += sat; else bs += sat;
+        }
+        back += bs + '</g>';
+        front += fs + '</g>';
+      });
+      return { back: `<g id="Orbits_Back">${back}</g>`, front: `<g id="Orbits_Front">${front}</g>` };
+    }
+
+    // ---------- Microgravity particles: droplets (round flames/fluids) & crystals ----------
+    function genParticlesSVG(L, textStyle, p, animPhase, animate) {
+      const { count, seed } = state.gen.particles;
+      if (!count) return '';
+      const rng = mulberry32(seed);
+      const mcx = 300 + L.dx, mcy = 270 + L.dy;
+      const horizon = 610 - ((state.earthSize + L.horizonShift) * 0.95);
+      const placed = [];
+      let out = '';
+      for (let i = 0, tries = 0; i < count && tries < 400; tries++) {
+        const x = 92 + rng() * 416, y = 135 + rng() * 300;
+        const size = 6 + rng() * 7;
+        const kind = rng() < 0.55 ? 'drop' : 'crystal';
+        const rot = rng() * 60;
+        const ex = (x - mcx) / (105 * L.ls), ey = (y - mcy) / (135 * L.ls);
+        if (ex * ex + ey * ey < 1) continue;                                   // mascot
+        if (state.showISS && Math.hypot(x - L.issX, y - L.issY) < 78) continue; // ISS
+        if (textStyle === 'arc') { const dt = Math.hypot(x - 300, y - 326); if (y < 220 && dt > 185 && dt < 270) continue; }
+        if (textStyle === 'band' && Math.hypot(x - 300, y - 300) > 236) continue;
+        if (y > horizon - 150 && Math.abs(x - 300) < 200) continue;              // skyline / badge zone
+        if (Math.hypot(x - 300, y - 300) > 250) continue;
+        if (placed.some(q => Math.hypot(q[0] - x, q[1] - y) < 46)) continue;
+        placed.push([x, y]);
+        const bob = animate ? Math.sin(animPhase * 2 + i * 1.3) * 3.5 : 0;
+        const spin = animate ? animPhase * 30 / Math.PI * (i % 2 ? 1 : -1) : 0;
+        if (kind === 'drop') {
+          out += `<g transform="translate(${x.toFixed(1)}, ${(y + bob).toFixed(1)})">
+            <circle r="${(size + 4).toFixed(1)}" fill="none" stroke="${p.skyline}" stroke-width="1.2" stroke-dasharray="2,3" opacity="0.6" />
+            <circle r="${size.toFixed(1)}" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="1.8" />
+            <circle cx="${(-size * 0.35).toFixed(1)}" cy="${(-size * 0.35).toFixed(1)}" r="${(size * 0.28).toFixed(1)}" fill="#FFFFFF" opacity="0.9" />
+          </g>`;
+        } else {
+          const r = size * 1.15;
+          const hex = [...Array(6)].map((_, j) => { const a = j * Math.PI / 3; return `${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; }).join(' ');
+          out += `<g transform="translate(${x.toFixed(1)}, ${(y + bob).toFixed(1)}) rotate(${(rot + spin).toFixed(1)})">
+            <polygon points="${hex}" fill="${p.borderInner}" stroke="${p.spaceDark}" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="${hex}" transform="scale(0.5)" fill="${p.accentGold}" />
+            <line x1="${(-r).toFixed(1)}" y1="0" x2="${r.toFixed(1)}" y2="0" stroke="${p.spaceDark}" stroke-width="1" opacity="0.6" />
+          </g>`;
+        }
+        i++;
+      }
+      return `<g id="Microgravity_Particles">${out}</g>`;
+    }
+
+    // ---------- Text placements ----------
+    function genTextConfig(p, isMascotEdition, mascotFur, mascotDark) {
+      return isMascotEdition
+        ? { font: "'Anton', 'Space Grotesk', sans-serif", size: 27, weight: 'bold', band: mascotDark, bandLine: mascotFur, badgeFill: mascotDark, badgeStroke: mascotFur, badgeText: '#FFFFFF' }
+        : { font: "'Cinzel', Georgia, serif", size: 22, weight: 900, band: p.suitAccents, bandLine: p.accentGold, badgeFill: p.suitAccents, badgeStroke: p.accentGold, badgeText: p.text };
+    }
+
+    function genTextSVG(style, cfg, p, topText, bottomText, letterSpacing, startOffset) {
+      if (style === 'band') {
+        const sz = cfg.size * 0.95;
+        return `
+        <g id="Typography_Layers">
+          <path d="M 0,0 H 600 V 600 H 0 Z M 300,${300 - 206} A 206,206 0 1,0 300,${300 + 206} A 206,206 0 1,0 300,${300 - 206} Z" fill="${cfg.band}" fill-rule="evenodd" />
+          <circle cx="300" cy="300" r="206" fill="none" stroke="${cfg.bandLine}" stroke-width="3" />
+          <circle cx="300" cy="300" r="258" fill="none" stroke="${cfg.bandLine}" stroke-width="2" opacity="0.8" />
+          <path id="topArchPath" d="M 76,300 A 224,224 0 0,1 524,300" fill="none" />
+          <path id="bottomBandPath" d="M 58,300 A 242,242 0 0,0 542,300" fill="none" />
+          <text fill="${p.text}" font-family="${cfg.font}" font-size="${sz}" font-weight="${cfg.weight}" letter-spacing="${letterSpacing}">
+            <textPath href="#topArchPath" startOffset="${startOffset}" text-anchor="middle">${topText}</textPath>
+          </text>
+          <text fill="${cfg.bandLine}" font-family="'Anton', 'Space Grotesk', sans-serif" font-size="${sz + 2}" font-weight="bold" letter-spacing="6px">
+            <textPath href="#bottomBandPath" startOffset="50%" text-anchor="middle">${bottomText}</textPath>
+          </text>
+          <g fill="${cfg.bandLine}">
+            <path transform="translate(70,300)" d="M-9,0 Q0,0 0,-9 Q0,0 9,0 Q0,0 0,9 Q0,0 -9,0 Z" />
+            <path transform="translate(530,300)" d="M-9,0 Q0,0 0,-9 Q0,0 9,0 Q0,0 0,9 Q0,0 -9,0 Z" />
+          </g>
+        </g>`;
+      }
+      if (style === 'ribbon') {
+        return `
+        <g id="Typography_Layers">
+          <g id="Ribbon_Banner">
+            <path d="M 70,452 L 108,446 L 108,488 L 70,494 L 86,473 Z" fill="${p.spaceDark}" stroke="${cfg.badgeStroke}" stroke-width="2" stroke-linejoin="round" />
+            <path d="M 530,452 L 492,446 L 492,488 L 530,494 L 514,473 Z" fill="${p.spaceDark}" stroke="${cfg.badgeStroke}" stroke-width="2" stroke-linejoin="round" />
+            <path d="M 100,432 Q 300,474 500,432 L 500,478 Q 300,520 100,478 Z" fill="${cfg.badgeFill}" stroke="${cfg.badgeStroke}" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M 106,440 Q 300,481 494,440" fill="none" stroke="${p.borderInner}" stroke-width="1" opacity="0.6" />
+            <path d="M 106,470 Q 300,511 494,470" fill="none" stroke="${p.borderInner}" stroke-width="1" opacity="0.6" />
+            <path id="topArchPath" d="M 104,463 Q 300,505 496,463" fill="none" />
+            <text fill="${cfg.badgeText}" font-family="${cfg.font}" font-size="${cfg.size * 0.92}" font-weight="${cfg.weight}" letter-spacing="${letterSpacing}">
+              <textPath href="#topArchPath" startOffset="${startOffset}" text-anchor="middle">${topText}</textPath>
+            </text>
+          </g>
+          <g id="SSEP_Tab" transform="translate(300, 418)">
+            <rect x="-58" y="-17" width="116" height="34" rx="17" fill="${p.spaceDark}" stroke="${cfg.badgeStroke}" stroke-width="2.5" />
+            <text x="0" y="8" fill="${cfg.badgeText}" font-family="'Anton', 'Space Grotesk', sans-serif" font-size="21" font-weight="bold" letter-spacing="3.5px" text-anchor="middle">${bottomText}</text>
+          </g>
+        </g>`;
+      }
+      return null; // 'arc' keeps the original typography group
+    }
+
+    // ---------- Embroidery mode: fewer thread colors, thicker lines ----------
+    function genHexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    function genEmbroider(svg, p) {
+      svg = svg.split('fill="url(#cosmicBgGrad)"').join(`fill="${p.bg}"`);
+      svg = svg.replace(/<circle cx="[\d.\-]+" cy="[\d.\-]+" r="280"[^>]*\/>/g, '');                // soft rim glow
+      svg = svg.replace(/<circle cx="[\d.\-]+" cy="[\d.\-]+" r="([\d.]+)" fill="#FFFFFF" opacity="[\d.]+" \/>/g,
+        (m, r) => parseFloat(r) < 1.9 ? '' : m.replace(/opacity="[\d.]+"/, 'opacity="1"'));         // tiny stars drop out
+      svg = svg.replace(/stroke-width="([\d.]+)"/g, (m, w) => {
+        const v = parseFloat(w);
+        return v >= 10 ? m : `stroke-width="${Math.max(2.2, v * 1.5).toFixed(1)}"`;
+      });
+      // limit thread colors: keep the most-used colors, snap the rest to the nearest kept one
+      const counts = {};
+      (svg.match(/#[0-9A-Fa-f]{6}\b/g) || []).forEach(h => { const k = h.toUpperCase(); counts[k] = (counts[k] || 0) + 1; });
+      const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      const signature = [p.bg, p.merrow, p.suitBody, p.mascotFur, p.mascotDarkFur, p.suitAccents, p.visor, p.accentGold, p.text, p.earthLand, p.earthOcean, p.skyline, p.suitGloves]
+        .filter(Boolean).map(h => h.toUpperCase()).filter(h => counts[h]);
+      const keep = [...new Set(signature.concat(ranked))].slice(0, state.threadLimit);
+      const map = {};
+      ranked.filter(h => !keep.includes(h)).forEach(h => {
+        const [r, g, b] = genHexToRgb(h);
+        let best = keep[0], bd = Infinity;
+        keep.forEach(k => { const [r2, g2, b2] = genHexToRgb(k); const d = (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2; if (d < bd) { bd = d; best = k; } });
+        map[h] = best;
+      });
+      svg = svg.replace(/#[0-9A-Fa-f]{6}\b/g, h => map[h.toUpperCase()] || h);
+      genLastThreadCount = Math.min(keep.length, ranked.length);
+      return svg;
+    }
+
+    function genEffective(st) {
+      const g = st.gen;
+      let layout = g.layout.name, text = g.text.style;
+      if (layout === 'breakout' && (!BREAKOUT_MOTIFS.includes(st.motif) || text === 'band')) layout = 'centered';
+      if (layout === 'breakout') text = 'ribbon';
+      return { layout, text };
+    }
+    const GEN_SHORT = { centered: 'Centered', orbit: 'Orbit Hero', low_horizon: 'Low Horizon', breakout: 'Breakout', arc: 'Arc Title', band: 'Apollo Band', ribbon: 'Ribbon' };
+    function genDescribe(st, short) {
+      const e = genEffective(st);
+      if (short) return `${genFrameName(st.gen.frame).replace(' (soft)', '')} · ${GEN_SHORT[e.layout]} · ${GEN_SHORT[e.text]}`;
+      return `${genFrameName(st.gen.frame)} · ${GEN_LABELS.layout[e.layout].split(' (')[0]} · ${GEN_LABELS.text[e.text].split(' (')[0]}`;
+    }
+
+    // ================================================================
+    // GENERATIVE SYSTEM v4 · UI wiring
+    // ================================================================
+    const FRAME_PRESETS = {
+      flight_shield: { type: 'polygon', sides: 6, pointUp: true, corner: 6, edge: 'merrow' },
+      circular: { type: 'circle', sides: 6, pointUp: true, corner: 0, edge: 'merrow' },
+      octagon: { type: 'polygon', sides: 8, pointUp: false, corner: 4, edge: 'merrow' },
+      square_border: { type: 'square', sides: 4, pointUp: true, corner: 20, edge: 'merrow' }
+    };
+
+    function genSyncUI() {
+      const g = state.gen;
+      const $ = (id) => document.getElementById(id);
+      const setVal = (id, v) => { const el = $(id); if (el) el.value = v; };
+      const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+      setVal('inputSeed', state.seed);
+      setVal('genFrameType', g.frame.type);
+      setVal('genFrameEdge', g.frame.edge);
+      setVal('genSides', g.frame.sides); setTxt('valGenSides', g.frame.sides);
+      setVal('genCorner', g.frame.corner); setTxt('valGenCorner', g.frame.corner);
+      if ($('genPointUp')) $('genPointUp').checked = !!g.frame.pointUp;
+      setVal('genLayout', g.layout.name);
+      setVal('genOrbits', g.orbits.count); setTxt('valGenOrbits', g.orbits.count);
+      setVal('genParticles', g.particles.count); setTxt('valGenParticles', g.particles.count);
+      setVal('genText', g.text.style);
+      if ($('genEmbroidery')) $('genEmbroidery').checked = state.embroidery;
+      setVal('genThreads', state.threadLimit); setTxt('valGenThreads', state.threadLimit);
+      document.querySelectorAll('.lock-btn').forEach(b => {
+        const locked = !!state.locks[b.dataset.lock];
+        b.classList.toggle('locked', locked);
+        b.title = (locked ? 'Locked: ' : 'Unlocked: ') + b.dataset.lock + (locked ? ' stays when you generate' : ' changes when you generate');
+      });
+      const sides = $('genSidesRow'); if (sides) sides.style.display = g.frame.type === 'polygon' ? '' : 'none';
+      setTxt('genSummary', `#${state.seed} · ${genDescribe(state)}`);
+      const fs = $('frameShapeSelect'); if (fs) fs.value = 'generative';
+      syncControlsFromState();
+    }
+
+    function genAfterManualChange() {
+      genSyncUI();
+      updateDisplay();
+    }
+
+    function genInitUI() {
+      const $ = (id) => document.getElementById(id);
+      if (!$('groupGenerative')) return;
+
+      $('btnGenerate').addEventListener('click', () => {
+        const s = genRegenerate();
+        genSyncUI(); updateDisplay();
+        showToast(`Seed #${s}: ${genDescribe(state)}`);
+      });
+      $('inputSeed').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const s = genRegenerate(parseInt(e.target.value, 10));
+        genSyncUI(); updateDisplay();
+        showToast(`Seed #${s} loaded`);
+      });
+      $('inputSeed').addEventListener('change', (e) => {
+        const v = parseInt(e.target.value, 10);
+        if (!isNaN(v) && v !== state.seed) { genRegenerate(v); genSyncUI(); updateDisplay(); }
+      });
+
+      document.querySelectorAll('.lock-btn').forEach(b => b.addEventListener('click', () => {
+        state.locks[b.dataset.lock] = !state.locks[b.dataset.lock];
+        genSyncUI();
+      }));
+
+      $('genFrameType').addEventListener('change', (e) => { state.gen.frame.type = e.target.value; genAfterManualChange(); });
+      $('genFrameEdge').addEventListener('change', (e) => { state.gen.frame.edge = e.target.value; genAfterManualChange(); });
+      $('genSides').addEventListener('input', (e) => { state.gen.frame.sides = parseInt(e.target.value, 10); genAfterManualChange(); });
+      $('genCorner').addEventListener('input', (e) => { state.gen.frame.corner = parseInt(e.target.value, 10); genAfterManualChange(); });
+      $('genPointUp').addEventListener('change', (e) => { state.gen.frame.pointUp = e.target.checked; genAfterManualChange(); });
+      $('genLayout').addEventListener('change', (e) => { state.gen.layout.name = e.target.value; genAfterManualChange(); });
+      $('genIssSide').addEventListener('click', () => { state.gen.layout.issSide = -(state.gen.layout.issSide || 1); genAfterManualChange(); });
+      $('genOrbits').addEventListener('input', (e) => {
+        const n = parseInt(e.target.value, 10);
+        const o = state.gen.orbits;
+        const rng = mulberry32(state.seed + 977);
+        while (o.list.length < n) {
+          const extra = genMakeLayer('orbits', rng).list.concat(genMakeLayer('orbits', rng).list);
+          if (extra.length) o.list.push(Object.assign(extra[0], { alt: o.list.length % 2 === 1, tilt: Math.round((rng() - 0.5) * 90) }));
+        }
+        o.count = n;
+        genAfterManualChange();
+      });
+      $('genParticles').addEventListener('input', (e) => { state.gen.particles.count = parseInt(e.target.value, 10); genAfterManualChange(); });
+      $('genRerollParticles').addEventListener('click', () => { state.gen.particles.seed = Math.floor(Math.random() * 999999); genAfterManualChange(); });
+      $('genText').addEventListener('change', (e) => { state.gen.text.style = e.target.value; genAfterManualChange(); });
+      $('genEmbroidery').addEventListener('change', (e) => {
+        state.embroidery = e.target.checked;
+        $('genThreadsRow').style.display = state.embroidery ? '' : 'none';
+        updateDisplay();
+        showToast(state.embroidery ? 'Embroidery mode: fewer thread colors, thicker lines' : 'Embroidery mode off');
+      });
+      $('genThreads').addEventListener('input', (e) => { state.threadLimit = parseInt(e.target.value, 10); $('valGenThreads').textContent = state.threadLimit; updateDisplay(); });
+
+      // legacy preset dropdown now feeds the generative frame
+      $('frameShapeSelect').addEventListener('change', (e) => {
+        const preset = FRAME_PRESETS[e.target.value];
+        if (preset) { state.gen.frame = JSON.parse(JSON.stringify(preset)); genSyncUI(); e.target.value = e.target.value; $('frameShapeSelect').value = e.target.value; updateDisplay(); }
+      });
+
+      $('btnSpecimenSheet').addEventListener('click', exportSpecimenSheet);
+      genSyncUI();
+      $('frameShapeSelect').value = 'flight_shield';
+    }
+    window.addEventListener('DOMContentLoaded', genInitUI);
+
+    // ================================================================
+    // SPECIMEN SHEET: 24 seeded variants on one portfolio-ready PNG
+    // ================================================================
+    async function exportSpecimenSheet() {
+      const cols = 6, rows = 4, cell = 400, head = 250, foot = 70;
+      const W = cols * cell, H = head + rows * cell + foot;
+      showToast('Building specimen sheet (24 variants)...');
+      try {
+        if (document.fonts) {
+          try { await Promise.all(['900 64px Cinzel', '700 24px "Space Grotesk"', '500 21px "Space Grotesk"'].map(f => document.fonts.load(f))); } catch (e) {}
+          await document.fonts.ready;
+        }
+        const css = await getEmbeddedFontCSS();
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FAF6F0'; ctx.fillRect(0, 0, W, H);
+
+        const isMascot = /Mascot|Athletic/i.test(document.title + (document.querySelector('#paletteSelect option') || {}).textContent);
+        ctx.fillStyle = '#2D2323';
+        // title drawn as SVG so it uses the same embedded Cinzel as the patches
+        const titleSVG = withFonts(`<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="100" viewBox="0 0 1800 100"><defs></defs><text x="0" y="74" font-family="Cinzel, 'Cinzel Black', Georgia, serif" font-weight="900" font-size="64" fill="#2D2323">BARUCH SSEP MISSION PATCH</text></svg>`, css);
+        try { ctx.drawImage(await svgToImage(titleSVG), 58, 38, 1800, 100); }
+        catch (e) { ctx.font = '900 64px Cinzel, Georgia, serif'; ctx.fillText('BARUCH SSEP MISSION PATCH', 60, 112); }
+        ctx.fillStyle = '#B85D43';
+        ctx.font = '700 24px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+        ctx.fillText('GENERATIVE SPECIMEN SHEET · 24 SEEDED VARIANTS · ROSA I. PAULA · ART 3041 · FALL 2026', 62, 162);
+        const locked = Object.keys(state.locks).filter(k => state.locks[k]);
+        ctx.fillStyle = '#6E5F5E';
+        ctx.font = '500 21px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+        ctx.fillText(`Fixed: Bearcat mascot, palette system, typography  ·  Locked layers: ${locked.length ? locked.join(', ') : 'none'}  ·  Varied: everything else`, 62, 205);
+        ctx.strokeStyle = '#EBDED6'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(60, 232); ctx.lineTo(W - 60, 232); ctx.stroke();
+
+        for (let i = 0; i < cols * rows; i++) {
+          const seed = i === 0 ? state.seed : Math.floor(Math.random() * 999999);
+          const backup = JSON.parse(JSON.stringify({ seed: state.seed, gen: state.gen, motif: state.motif, paletteKey: state.paletteKey }));
+          const wasAnimated = state.isAnimated;
+          if (i > 0) Object.assign(state, genDeriveFromSeed(seed, state));
+          state.isAnimated = false;
+          const svg = withFonts(renderPatchSVG(false, 0), css);
+          const desc = genDescribe(state, true);
+          const motifName = state.motif.replace(/_/g, ' ');
+          Object.assign(state, backup); state.isAnimated = wasAnimated;
+
+          const img = await svgToImage(svg);
+          const c = i % cols, r = Math.floor(i / cols);
+          const x = c * cell + 30, y = head + r * cell + 6;
+          ctx.drawImage(img, x, y, 340, 340);
+          ctx.fillStyle = '#2D2323';
+          ctx.font = '700 19px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+          const fitText = (t, maxW) => { while (ctx.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2).trimEnd() + '…'; return t; };
+          ctx.fillText(fitText(`#${seed}${i === 0 ? ' (current)' : ''} · ${motifName}`, 345), x + 4, y + 362);
+          ctx.fillStyle = '#988887';
+          ctx.font = '500 16px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+          ctx.fillText(fitText(desc, 345), x + 4, y + 386);
+        }
+        ctx.fillStyle = '#988887';
+        ctx.font = '500 18px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
+        ctx.fillText('Each patch: 3.5in × 3.5in · type any seed number in the generator to recreate a variant', 62, H - 28);
+
+        canvas.toBlob(blob => {
+          downloadBlob(blob, `ssep-specimen-sheet${isMascot ? '-mascot' : ''}-${Date.now()}.png`);
+          showToast('Specimen sheet downloaded (2400px wide)');
+        }, 'image/png');
+      } catch (e) {
+        console.error(e);
+        showToast('Specimen sheet failed.');
+      }
+    }
+
     function mulberry32(a) {
       return function() {
         let t = a += 0x6D2B79F5;
@@ -881,60 +2090,103 @@
       }
     }
 
-    // Build SVG Patch Document
-    function renderPatchSVG() {
-      const p = PALETTES[state.paletteKey];
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(x => {
+        const hex = Math.round(Math.max(0, Math.min(255, x))).toString(16);
+        return hex.length === 1 ? "0" + hex : hex;
+      }).join("");
+    }
+
+    function getLuminance(r, g, b) {
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    }
+
+    // Master SVG Renderer (Supports dynamic animation phase ticks)
+    function renderPatchSVGRaw(forExport = false, animPhase = 0) {
+      const p = PALETTES[state.paletteKey] || PALETTES.baruch_navy;
       const rand = mulberry32(state.seed);
       const stitchFilterScale = (state.stitchRelief / 100) * 2.6;
 
-      // 1. Frame Shape definitions (Centered at 300, 300)
+      // 1. Frame Geometry
       let borderClipPath = '';
       let outerBorderPath = '';
 
       if (state.frameShape === 'circular') {
         borderClipPath = `<circle cx="300" cy="300" r="275" />`;
-        outerBorderPath = `<circle cx="300" cy="300" r="275" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-dasharray="${state.merrowedBorder ? '2.5,1.5' : 'none'}" />`;
+        outerBorderPath = `<circle id="Merrowed_Border" cx="300" cy="300" r="275" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-dasharray="${state.merrowedBorder ? '2.5,1.5' : 'none'}" />`;
       } else if (state.frameShape === 'octagon') {
         const pts = "190,26 410,26 574,190 574,410 410,574 190,574 26,410 26,190";
         borderClipPath = `<polygon points="${pts}" />`;
-        outerBorderPath = `<polygon points="${pts}" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-linejoin="round" />`;
+        outerBorderPath = `<polygon id="Merrowed_Border" points="${pts}" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-linejoin="round" />`;
       } else if (state.frameShape === 'square_border') {
         borderClipPath = `<rect x="25" y="25" width="550" height="550" rx="30" />`;
-        outerBorderPath = `<rect x="25" y="25" width="550" height="550" rx="30" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 20 : 6}" />`;
+        outerBorderPath = `<rect id="Merrowed_Border" x="25" y="25" width="550" height="550" rx="30" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 20 : 6}" />`;
       } else {
-        // Hexagon flight shield
         const pts = "300,22 560,150 560,450 300,578 40,450 40,150";
         borderClipPath = `<polygon points="${pts}" />`;
-        outerBorderPath = `<polygon points="${pts}" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-linejoin="round" stroke-linecap="round" />`;
+        outerBorderPath = `<polygon id="Merrowed_Border" points="${pts}" fill="none" stroke="${p.merrow}" stroke-width="${state.merrowedBorder ? 18 : 6}" stroke-linejoin="round" stroke-linecap="round" />`;
       }
 
-      // 2. Cosmic Starfield
+      // ---- Generative System v4: frame, layout and text placement ----
+      const GEN_IS_MASCOT_EDITION = (typeof mascotFur !== 'undefined');
+      const GEN_L = genLayout(state.motif, state.gen.text.style);
+      const genTextStyle = GEN_L.name === 'breakout' ? 'ribbon' : state.gen.text.style;
+      const genFrame = genFrameInfo(state.gen.frame);
+      borderClipPath = `<path d="${genFrame.d}" />`;
+      outerBorderPath = genFrameSVG(genFrame, state.gen.frame, p, state.merrowedBorder);
+      if (genTextStyle === 'band') genFrame.fit = Math.min(genFrame.fit, Math.max(0.74, genFrame.minDist / 266));
+      const genInnerScale = genTextStyle === 'band' ? 0.8 : 1;
+      const genAnimate = state.isAnimated && !forExport;
+      if (GEN_L.name === 'breakout') {
+        // place the ear tips just past the top border
+        const ms = state.motifScale / 100;
+        const earTarget = 300 + (genFrame.topY - 12 - 300) / genFrame.fit;
+        GEN_L.dy = earTarget - 280 + 128 * ms * GEN_L.ls;
+      }
+
+      // 2. Cosmic Starfield (With twinkling motion if enabled)
       let starsSVG = '';
       for (let i = 0; i < state.starDensity; i++) {
         const sx = 35 + rand() * 530;
         const sy = 35 + rand() * 410;
         const sr = 0.8 + rand() * 2.1;
-        const opacity = 0.35 + rand() * 0.65;
+        let baseOpacity = 0.35 + rand() * 0.65;
+        
+        if (state.isAnimated && state.animStars && !forExport) {
+          // Procedural twinkle based on star index and animPhase
+          const twinkle = Math.sin(animPhase * 3 + i * 1.35) * 0.35;
+          baseOpacity = Math.max(0.15, Math.min(1.0, baseOpacity + twinkle));
+        }
+
+        // keep the BARUCH COLLEGE title band clear of stars (all rand() calls already made, so the field stays stable)
+        const dTitle = Math.hypot(sx - 300, sy - 326);
+        if (sy < 205 && dTitle > 205 && dTitle < 262) continue;
+        const opacityStr = baseOpacity.toFixed(2);
         if (i % 6 === 0) {
-          // 4-point sparkle star
           starsSVG += `
-            <g transform="translate(${sx}, ${sy})" opacity="${opacity}">
+            <g transform="translate(${sx.toFixed(1)}, ${sy.toFixed(1)})" opacity="${opacityStr}">
               <path d="M-6,0 Q0,0 0,-6 Q0,0 6,0 Q0,0 0,6 Q0,0 -6,0 Z" fill="${p.accentGold}" />
               <circle cx="0" cy="0" r="1.2" fill="#FFFFFF" />
             </g>`;
         } else {
-          starsSVG += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#FFFFFF" opacity="${opacity}" />`;
+          starsSVG += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr.toFixed(1)}" fill="#FFFFFF" opacity="${opacityStr}" />`;
         }
       }
 
-      // 3. Earth Horizon & NYC Skyline (Empire State & WTC)
-      const earthHorizonY = 610 - (state.earthSize * 0.95);
+      // 3. Earth Horizon & Skyline (With gentle atmospheric pulse)
+      const earthHorizonY = 610 - ((state.earthSize + GEN_L.horizonShift) * 0.95);
       const earthRadius = 380 + (state.earthSize * 1.8);
+      let pulseScale = 1.0;
+      let pulseGlow = 0.45;
+      if (state.isAnimated && state.animPulse && !forExport) {
+        pulseScale = 1.0 + Math.sin(animPhase * 2) * 0.015;
+        pulseGlow = 0.45 + Math.sin(animPhase * 3) * 0.2;
+      }
+
       let skylineSVG = '';
       if (state.showSkyline) {
         skylineSVG = `
-          <g transform="translate(300, ${earthHorizonY + 6}) scale(0.95) translate(-300, 0)">
-            <!-- One World Trade Center & Empire State silhouette -->
+          <g id="NYC_Skyline" transform="translate(300, ${earthHorizonY + 6}) scale(0.8, 0.55) translate(-300, 0)">
             <path d="M 80,0 
                      L 125,0 L 125,-35 L 142,-35 L 142,-50 L 150,-50 L 150,-95 L 153,-95 L 153,-145 L 155,-145 L 155,-170 L 156,-170 L 156,-95 L 162,-95 L 162,-50 L 176,-50 L 176,-30 L 200,-30 
                      L 220,-30 L 220,-75 L 240,-75 L 240,-110 L 255,-110 L 255,-40 L 275,-40
@@ -948,30 +2200,67 @@
       }
 
       const earthSVG = `
-        <g id="earthHorizonGroup">
+        <g id="Earth_Horizon" transform="translate(300, ${earthHorizonY + earthRadius}) scale(${pulseScale}) translate(-300, -${earthHorizonY + earthRadius})">
           <circle cx="300" cy="${earthHorizonY + earthRadius}" r="${earthRadius}" fill="${p.earthOcean}" stroke="${p.borderInner}" stroke-width="3.5" />
-          <path d="M 120,${earthHorizonY + 30} Q 220,${earthHorizonY - 10} 340,${earthHorizonY + 25} Q 460,${earthHorizonY + 40} 500,${earthHorizonY + 90} Q 300,${earthHorizonY + 120} 120,${earthHorizonY + 30} Z" fill="${p.earthLand}" opacity="0.8" />
-          <circle cx="300" cy="${earthHorizonY + earthRadius}" r="${earthRadius + 3}" fill="none" stroke="#64DFDF" stroke-width="4.5" opacity="0.45" />
+          <path d="M 120,${earthHorizonY + 30} Q 220,${earthHorizonY - 10} 340,${earthHorizonY + 25} Q 460,${earthHorizonY + 40} 500,${earthHorizonY + 90} Q 300,${earthHorizonY + 120} 120,${earthHorizonY + 30} Z" fill="${p.earthLand}" opacity="0.85" />
+          <circle cx="300" cy="${earthHorizonY + earthRadius}" r="${earthRadius + 3}" fill="none" stroke="#64DFDF" stroke-width="4.5" opacity="${pulseGlow.toFixed(2)}" />
           ${skylineSVG}
         </g>
       `;
 
-      // 4. International Space Station (ISS)
-      // Placed with clear vertical clearance from BARUCH COLLEGE top text arch (Y is adjustable)
+      // 4. Directional Solar Rim-Light & Kinetic Revolving Pearl Orbit
+      const rad = (state.rimLightAngle * Math.PI) / 180;
+      const lx = 300 + Math.cos(rad) * 230;
+      const ly = 270 - Math.sin(rad) * 230;
+      const rimAlpha = (state.rimIntensity / 100).toFixed(2);
+      const rimHighlightColor = p.rimHighlight || p.accentGold;
+
+      // Orbit revolving angle
+      let hoopRotationAngle = state.rimLightAngle - 45;
+      let satelliteOrbitAngle = 0;
+      if (state.isAnimated && state.animOrbits && !forExport) {
+        hoopRotationAngle += (animPhase * 90 / Math.PI); // 180° per loop (ellipse is symmetric)
+        satelliteOrbitAngle = (animPhase * 180 / Math.PI); // one full orbit per loop
+      }
+
+      let orbitalHoopSVG = '';
+      if (state.showOrbitalHoop) {
+        const satX = (Math.cos(satelliteOrbitAngle * Math.PI / 180) * 145).toFixed(1);
+        const satY = (Math.sin(satelliteOrbitAngle * Math.PI / 180) * 58).toFixed(1);
+
+        orbitalHoopSVG = `
+          <!-- Revolving Pearl & Hoop Orbital Trajectory -->
+          <g id="Orbital_Pearl_Hoop" transform="translate(300, 275) rotate(${hoopRotationAngle.toFixed(1)})">
+            <ellipse cx="0" cy="0" rx="145" ry="58" fill="none" stroke="${p.accentGold}" stroke-width="2" stroke-dasharray="6,4" opacity="0.85" />
+            <!-- Pearl Bead Satellite revolving -->
+            <g transform="translate(${satX}, ${satY})">
+              <circle cx="0" cy="0" r="5.5" fill="#FFFFFF" stroke="${p.spaceDark}" stroke-width="1.5" />
+              <circle cx="-1" cy="-1" r="2" fill="${p.accentGold}" />
+            </g>
+          </g>
+        `;
+      }
+
+      orbitalHoopSVG = '';
+      const genOrbits = genOrbitsSVG(GEN_L, p, animPhase, genAnimate && state.animOrbits);
+      const genParticles = genParticlesSVG(GEN_L, genTextStyle, p, animPhase, genAnimate);
+
+      // 5. ISS Space Station
       let issSVG = '';
       if (state.showISS) {
+        let issFloat = 0;
+        if (state.isAnimated && !forExport) {
+          issFloat = Math.sin(animPhase * 2) * 3;
+        }
+
         issSVG = `
-          <!-- ISS Positioned to NOT block the Baruch College text -->
-          <g id="issOrbitalStation" transform="translate(300, ${state.issPosY}) scale(0.85)">
-            <!-- Central Truss -->
+          <g id="ISS_Space_Station" transform="translate(465, ${(state.issPosY + issFloat).toFixed(1)}) scale(0.85)">
             <rect x="-42" y="-3" width="84" height="6" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="1.5" />
-            <!-- Node module -->
             <rect x="-12" y="-9" width="24" height="18" rx="3" fill="${p.borderInner}" stroke="${p.spaceDark}" stroke-width="1.5" />
             <circle cx="0" cy="0" r="4" fill="${p.accentGold}" />
             <line x1="0" y1="-9" x2="0" y2="-17" stroke="${p.suitBody}" stroke-width="2" />
             <circle cx="0" cy="-18" r="2.5" fill="${p.merrow}" />
             
-            <!-- Left Solar Wings -->
             <g transform="translate(-36, 0)">
               <rect x="-24" y="-20" width="22" height="40" fill="${p.accentGold}" stroke="${p.spaceDark}" stroke-width="1.5" rx="1.5" />
               <line x1="-24" y1="-10" x2="-2" y2="-10" stroke="${p.spaceDark}" stroke-width="1" />
@@ -979,7 +2268,6 @@
               <line x1="-24" y1="10" x2="-2" y2="10" stroke="${p.spaceDark}" stroke-width="1" />
               <line x1="-13" y1="-20" x2="-13" y2="20" stroke="${p.spaceDark}" stroke-width="1" />
             </g>
-            <!-- Right Solar Wings -->
             <g transform="translate(38, 0)">
               <rect x="2" y="-20" width="22" height="40" fill="${p.accentGold}" stroke="${p.spaceDark}" stroke-width="1.5" rx="1.5" />
               <line x1="2" y1="-10" x2="24" y2="-10" stroke="${p.spaceDark}" stroke-width="1" />
@@ -987,197 +2275,240 @@
               <line x1="2" y1="10" x2="24" y2="10" stroke="${p.spaceDark}" stroke-width="1" />
               <line x1="13" y1="-20" x2="13" y2="20" stroke="${p.spaceDark}" stroke-width="1" />
             </g>
-            <!-- Callout badge -->
             <text x="0" y="22" fill="${p.text}" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle">ISS</text>
           </g>
         `;
       }
 
-      // 5. Mascot Artwork: Baruch Bearcat in Flight Astronaut Suit with Jetpack
+      issSVG = issSVG.replace(/translate\(465, ([\d.\-]+)\)/, (m, y) => `translate(${GEN_L.issX}, ${(GEN_L.issY + parseFloat(y) - 205).toFixed(1)})`);
+
+      // 6. Centerpiece Motifs
       let motifContentSVG = '';
       const motifScaleFactor = state.motifScale / 100;
+      let floatY = 0;
+      if (state.isAnimated && !forExport) {
+        floatY = Math.sin(animPhase * 2) * 4;
+      }
 
-      if (state.motif === 'bearcat_jetpack') {
+      if (state.motif === 'bearcat_science') {
         motifContentSVG = `
-          <!-- Ascent Plume Trajectory -->
-          <path d="M 230,${earthHorizonY} C 210,380 230,280 280,210" fill="none" stroke="${p.flame}" stroke-width="4" stroke-dasharray="8,6" opacity="0.85" />
-          <path d="M 230,${earthHorizonY} C 210,380 230,280 280,210" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.9" />
+          <g id="Mascot_Bearcat_ScienceOfficer">
+            ${orbitalHoopSVG}
+            <g transform="translate(300, ${(280 + floatY).toFixed(1)}) rotate(${state.jetpackAngle}) scale(${motifScaleFactor}) translate(-300, -280)">
+              <path d="M 265,248 C 260,285 270,325 300,325 C 330,325 340,285 335,248 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" stroke-linejoin="round" />
+              <rect x="284" y="260" width="32" height="34" rx="4" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
+              <text x="300" y="280" font-family="'Cinzel', serif" font-weight="900" font-size="13" fill="${p.accentGold}" text-anchor="middle">B</text>
 
-          <!-- BEARCAT MASCOT IN SPACESUIT WITH JETPACK -->
-          <g id="bearcatAstronaut" transform="translate(300, 275) rotate(${state.jetpackAngle}) scale(${motifScaleFactor}) translate(-300, -275)">
+              <path d="M 272,310 L 262,350 L 285,358 L 292,318 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+              <ellipse cx="274" cy="354" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
+              <path d="M 308,312 L 316,352 L 340,344 L 328,310 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+              <ellipse cx="328" cy="347" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
 
-            <!-- Compact Astronaut Jetpack (Backpack unit) -->
-            <g id="jetpackUnit" transform="translate(242, 260)">
-              <!-- Thruster Nozzles -->
-              <polygon points="4,32 -2,44 10,44" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="1.5" />
-              <polygon points="26,32 20,44 32,44" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="1.5" />
-              
-              <!-- Exhaust Thruster Flames -->
-              <path d="M -2,44 Q 4,68 4,80 Q 4,68 10,44 Z" fill="${p.flame}" />
-              <path d="M 0,44 Q 4,58 4,68 Q 4,58 8,44 Z" fill="#FFE066" />
-              <path d="M 20,44 Q 26,68 26,80 Q 26,68 32,44 Z" fill="${p.flame}" />
-              <path d="M 22,44 Q 26,58 26,68 Q 26,58 30,44 Z" fill="#FFE066" />
-
-              <!-- Jetpack Body Tanks -->
-              <rect x="0" y="0" width="30" height="34" rx="6" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
-              <rect x="4" y="4" width="9" height="26" rx="3" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="1.5" />
-              <rect x="17" y="4" width="9" height="26" rx="3" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="1.5" />
-              <!-- Status LED -->
-              <circle cx="15" cy="17" r="2.5" fill="${p.accentGold}" />
-            </g>
-
-            <!-- Bearcat Astronaut Tail (Space suited tail ring) -->
-            <g id="spacesuitTail">
-              <path d="M 260,315 Q 220,335 210,290 Q 205,270 218,265 Q 226,275 228,295 Q 235,320 265,305 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
-              <!-- Blue ring segments on tail -->
-              <path d="M 214,295 Q 225,290 226,303" stroke="${p.suitAccents}" stroke-width="3" fill="none" />
-              <path d="M 225,315 Q 235,310 240,320" stroke="${p.suitAccents}" stroke-width="3" fill="none" />
-            </g>
-
-            <!-- Astronaut Flight Suit Body -->
-            <g id="suitBodyGroup">
-              <!-- Legs & Boots -->
-              <!-- Left Leg -->
-              <path d="M 270,305 L 260,345 L 285,355 L 290,315 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
-              <ellipse cx="272" cy="350" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
-              <!-- Right Leg -->
-              <path d="M 305,310 L 315,350 L 340,340 L 325,305 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
-              <ellipse cx="328" cy="345" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
-
-              <!-- Main Torso -->
-              <path d="M 265,250 C 260,285 270,320 300,320 C 330,320 340,285 335,250 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" stroke-linejoin="round" />
-
-              <!-- Chest Flight Control Pack & Baruch "B" Mission Patch -->
-              <rect x="282" y="260" width="36" height="34" rx="4" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
-              <rect x="286" y="264" width="28" height="20" rx="2" fill="${p.bg}" />
-              <!-- Baruch "B" Monogram on Chest -->
-              <text x="300" y="280" font-family="'Cinzel', serif" font-weight="900" font-size="14" fill="${p.accentGold}" text-anchor="middle">B</text>
-              <!-- Chest telemetry indicator buttons -->
-              <circle cx="289" cy="289" r="2" fill="#E63946" />
-              <circle cx="295" cy="289" r="2" fill="${p.accentGold}" />
-              <circle cx="301" cy="289" r="2" fill="#52B788" />
-
-              <!-- Utility Life Support Ribbed Harness -->
-              <path d="M 272,255 L 282,265 M 328,255 L 318,265" stroke="${p.suitAccents}" stroke-width="3" />
-              <path d="M 282,294 L 275,312 M 318,294 L 325,312" stroke="${p.suitAccents}" stroke-width="3" />
-
-              <!-- Left Arm & Claw Glove (Raised in greeting / wave) -->
-              <g id="leftArmWave">
-                <path d="M 266,252 Q 240,240 235,215 Q 245,210 255,225 Q 262,235 275,255 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
-                <!-- Glove with Bearcat Claws -->
-                <circle cx="236" cy="214" r="11" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
-                <path d="M 230,205 L 232,209 M 235,203 L 236,208 M 241,205 L 240,210" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              <g id="Arm_Science_Logbook">
+                <path d="M 268,252 Q 244,270 236,295 L 255,302 Q 262,282 278,266 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <circle cx="236" cy="296" r="10" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
+                <g transform="translate(222, 290) rotate(-16)">
+                  <rect x="-3" y="-3" width="56" height="66" rx="4" fill="${p.spaceDark}" />
+                  <rect x="0" y="0" width="50" height="60" rx="2" fill="#FFFFFF" stroke="${p.spaceDark}" stroke-width="1.5" />
+                  <rect x="15" y="-6" width="20" height="8" rx="2" fill="${p.accentGold}" stroke="${p.spaceDark}" stroke-width="1.5" />
+                  <line x1="6" y1="8" x2="25" y2="8" stroke="${p.merrow}" stroke-width="2" />
+                  <line x1="6" y1="14" x2="44" y2="14" stroke="${p.text === '#FFFFFF' ? '#444' : p.spaceDark}" stroke-width="1.5" />
+                  <line x1="6" y1="20" x2="38" y2="20" stroke="${p.text === '#FFFFFF' ? '#666' : p.spaceDark}" stroke-width="1.2" />
+                  <line x1="6" y1="26" x2="42" y2="26" stroke="${p.text === '#FFFFFF' ? '#666' : p.spaceDark}" stroke-width="1.2" />
+                  <circle cx="36" cy="42" r="7" fill="${p.suitAccents}" opacity="0.9" />
+                  <text x="36" y="45" font-family="'Cinzel', serif" font-size="6" font-weight="900" fill="${p.accentGold}" text-anchor="middle">B</text>
+                  <line x1="6" y1="36" x2="25" y2="36" stroke="${p.text === '#FFFFFF' ? '#777' : p.spaceDark}" stroke-width="1.2" />
+                  <line x1="6" y1="42" x2="23" y2="42" stroke="${p.text === '#FFFFFF' ? '#777' : p.spaceDark}" stroke-width="1.2" />
+                  <line x1="6" y1="48" x2="44" y2="48" stroke="${p.text === '#FFFFFF' ? '#777' : p.spaceDark}" stroke-width="1.2" />
+                </g>
               </g>
 
-              <!-- Right Arm & Glove (Guiding Jetpack throttle) -->
-              <g id="rightArmThrottle">
-                <path d="M 334,252 Q 355,265 360,285 Q 348,292 342,280 Q 338,270 330,262 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
-                <circle cx="358" cy="286" r="10" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
-              </g>
-            </g>
-
-            <!-- ASTRONAUT HELMET & BEARCAT EARS -->
-            <g id="helmetGroup">
-              <!-- Astronaut Helmet Collar Ring -->
-              <ellipse cx="300" cy="252" rx="34" ry="10" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
-
-              <!-- Spherical Helmet Bubble -->
-              <circle cx="300" cy="212" r="38" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" />
-
-              <!-- Custom Bearcat Helmet Ears! (Reinforced Suit Ear Cones) -->
-              <!-- Left Ear -->
-              <path d="M 268,190 L 254,160 L 282,176 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
-              <path d="M 266,186 L 258,166 L 276,178 Z" fill="${p.accentGold}" />
-              <!-- Right Ear -->
-              <path d="M 332,190 L 346,160 L 318,176 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
-              <path d="M 334,186 L 342,166 L 324,178 Z" fill="${p.accentGold}" />
-
-              <!-- Reflective Gold/Cyan Spherical Visor -->
-              <ellipse cx="300" cy="214" rx="27" ry="24" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="2.5" />
-              
-              <!-- Cute Bearcat Face Silhouette visible inside Visor reflection -->
-              <g opacity="0.85">
-                <!-- Bearcat Nose & Whiskers -->
-                <polygon points="300,218 296,213 304,213" fill="${p.spaceDark}" />
-                <path d="M 296,220 Q 300,224 304,220" stroke="${p.spaceDark}" stroke-width="1.5" fill="none" />
-                <!-- Whiskers -->
-                <line x1="284" y1="216" x2="292" y2="218" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
-                <line x1="284" y1="222" x2="292" y2="220" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
-                <line x1="316" y1="216" x2="308" y2="218" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
-                <line x1="316" y1="222" x2="308" y2="220" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
-                <!-- Friendly Cat Eyes -->
-                <ellipse cx="291" cy="207" rx="3.5" ry="4" fill="${p.spaceDark}" />
-                <circle cx="292" cy="205" r="1.2" fill="#FFFFFF" />
-                <ellipse cx="309" cy="207" rx="3.5" ry="4" fill="${p.spaceDark}" />
-                <circle cx="310" cy="205" r="1.2" fill="#FFFFFF" />
+              <g id="Arm_Right_Grip">
+                <path d="M 334,252 Q 346,275 320,305 L 305,296 Q 328,272 324,258 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <circle cx="282" cy="308" r="9" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
+                <line x1="284" y1="304" x2="288" y2="307" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
               </g>
 
-              <!-- Visor Curved Glass Highlight -->
-              <path d="M 280,200 A 24,20 0 0,1 316,200" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85" />
-            </g>
+              <g id="Helmet_Science_Bearcat">
+                <ellipse cx="300" cy="248" rx="33" ry="10" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <circle cx="300" cy="208" r="38" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" />
+                <path d="M 268,186 L 254,156 L 282,172 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 266,182 L 258,162 L 276,174 Z" fill="${p.accentGold}" />
+                <path d="M 332,186 L 346,156 L 318,172 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 334,182 L 342,162 L 324,174 Z" fill="${p.accentGold}" />
 
+                <ellipse cx="298" cy="214" rx="27" ry="24" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <g opacity="0.88">
+                  <polygon points="296,220 292,216 300,216" fill="${p.spaceDark}" />
+                  <path d="M 292,222 Q 296,225 300,222" stroke="${p.spaceDark}" stroke-width="1.5" fill="none" />
+                  <ellipse cx="289" cy="210" rx="3.5" ry="3.5" fill="${p.spaceDark}" />
+                  <circle cx="289" cy="211" r="1.2" fill="#FFFFFF" />
+                  <ellipse cx="307" cy="210" rx="3.5" ry="3.5" fill="${p.spaceDark}" />
+                  <circle cx="307" cy="211" r="1.2" fill="#FFFFFF" />
+                  <line x1="282" y1="218" x2="288" y2="219" stroke="${p.spaceDark}" stroke-width="1.2" />
+                  <line x1="314" y1="218" x2="308" y2="219" stroke="${p.spaceDark}" stroke-width="1.2" />
+                </g>
+                <path d="M 270,172 A 38,38 0 0,1 338,198" fill="none" stroke="${rimHighlightColor}" stroke-width="4.5" stroke-linecap="round" opacity="${rimAlpha}" />
+              </g>
+            </g>
+          </g>
+        `;
+      } else if (state.motif === 'bearcat_jetpack') {
+        let flameFlicker = 1.0;
+        if (state.isAnimated && !forExport) {
+          flameFlicker = 0.85 + Math.sin(animPhase * 8) * 0.25;
+        }
+
+        motifContentSVG = `
+          <g id="Mascot_Bearcat_Jetpack">
+            ${orbitalHoopSVG}
+            <path d="M 230,${earthHorizonY} C 210,380 230,280 280,210" fill="none" stroke="${p.flame}" stroke-width="4" stroke-dasharray="8,6" opacity="0.85" />
+            <path d="M 230,${earthHorizonY} C 210,380 230,280 280,210" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.9" />
+
+            <g transform="translate(300, ${(275 + floatY).toFixed(1)}) rotate(${state.jetpackAngle}) scale(${motifScaleFactor}) translate(-300, -275)">
+              <g id="Jetpack_Unit" transform="translate(242, 260)">
+                <polygon points="4,32 -2,44 10,44" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="1.5" />
+                <polygon points="26,32 20,44 32,44" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="1.5" />
+                <g transform="scale(1, ${flameFlicker.toFixed(2)})">
+                  <path d="M -2,44 Q 4,68 4,80 Q 4,68 10,44 Z" fill="${p.flame}" />
+                  <path d="M 0,44 Q 4,58 4,68 Q 4,58 8,44 Z" fill="#FFE066" />
+                  <path d="M 20,44 Q 26,68 26,80 Q 26,68 32,44 Z" fill="${p.flame}" />
+                  <path d="M 22,44 Q 26,58 26,68 Q 26,58 30,44 Z" fill="#FFE066" />
+                </g>
+                <rect x="0" y="0" width="30" height="34" rx="6" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <rect x="4" y="4" width="9" height="26" rx="3" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="1.5" />
+                <rect x="17" y="4" width="9" height="26" rx="3" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="1.5" />
+                <circle cx="15" cy="17" r="2.5" fill="${p.accentGold}" />
+              </g>
+
+              <g id="Spacesuit_Tail">
+                <path d="M 260,315 Q 220,335 210,290 Q 205,270 218,265 Q 226,275 228,295 Q 235,320 265,305 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 214,295 Q 225,290 226,303" stroke="${p.suitAccents}" stroke-width="3" fill="none" />
+                <path d="M 225,315 Q 235,310 240,320" stroke="${p.suitAccents}" stroke-width="3" fill="none" />
+              </g>
+
+              <g id="Suit_Body">
+                <path d="M 270,305 L 260,345 L 285,355 L 290,315 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse cx="272" cy="350" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
+                <path d="M 305,310 L 315,350 L 340,340 L 325,305 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse cx="328" cy="345" rx="14" ry="7" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
+                <path d="M 265,250 C 260,285 270,320 300,320 C 330,320 340,285 335,250 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" stroke-linejoin="round" />
+                <rect x="282" y="260" width="36" height="34" rx="4" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2" />
+                <rect x="286" y="264" width="28" height="20" rx="2" fill="${p.bg}" />
+                <text x="300" y="280" font-family="'Cinzel', serif" font-weight="900" font-size="14" fill="${p.accentGold}" text-anchor="middle">B</text>
+                <circle cx="289" cy="289" r="2" fill="#E63946" />
+                <circle cx="295" cy="289" r="2" fill="${p.accentGold}" />
+                <circle cx="301" cy="289" r="2" fill="#52B788" />
+                <path d="M 272,255 L 282,265 M 328,255 L 318,265" stroke="${p.suitAccents}" stroke-width="3" />
+                <path d="M 282,294 L 275,312 M 318,294 L 325,312" stroke="${p.suitAccents}" stroke-width="3" />
+
+                <g id="Arm_Left">
+                  <path d="M 266,252 Q 240,240 235,215 Q 245,210 255,225 Q 262,235 275,255 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                  <circle cx="236" cy="214" r="11" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
+                  <path d="M 230,205 L 232,209 M 235,203 L 236,208 M 241,205 L 240,210" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <g id="Arm_Right">
+                  <path d="M 334,252 Q 355,265 360,285 Q 348,292 342,280 Q 338,270 330,262 Z" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                  <circle cx="358" cy="286" r="10" fill="${p.suitGloves}" stroke="${p.spaceDark}" stroke-width="2" />
+                </g>
+              </g>
+
+              <g id="Helmet_Bearcat">
+                <ellipse cx="300" cy="252" rx="34" ry="10" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <circle cx="300" cy="212" r="38" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" />
+                <path d="M 268,190 L 254,160 L 282,176 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 266,186 L 258,166 L 276,178 Z" fill="${p.accentGold}" />
+                <path d="M 332,190 L 346,160 L 318,176 Z" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 334,186 L 342,166 L 324,178 Z" fill="${p.accentGold}" />
+
+                <ellipse cx="300" cy="214" rx="27" ry="24" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="2.5" />
+                <g opacity="0.85">
+                  <polygon points="300,218 296,213 304,213" fill="${p.spaceDark}" />
+                  <path d="M 296,220 Q 300,224 304,220" stroke="${p.spaceDark}" stroke-width="1.5" fill="none" />
+                  <line x1="284" y1="216" x2="292" y2="218" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
+                  <line x1="284" y1="222" x2="292" y2="220" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
+                  <line x1="316" y1="216" x2="308" y2="218" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
+                  <line x1="316" y1="222" x2="308" y2="220" stroke="${p.spaceDark}" stroke-width="1.2" stroke-linecap="round" />
+                  <ellipse cx="291" cy="207" rx="3.5" ry="4" fill="${p.spaceDark}" />
+                  <circle cx="292" cy="205" r="1.2" fill="#FFFFFF" />
+                  <ellipse cx="309" cy="207" rx="3.5" ry="4" fill="${p.spaceDark}" />
+                  <circle cx="310" cy="205" r="1.2" fill="#FFFFFF" />
+                </g>
+                <path d="M 280,200 A 24,20 0 0,1 316,200" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85" />
+                <path d="M 270,180 A 38,38 0 0,1 338,198" fill="none" stroke="${rimHighlightColor}" stroke-width="4.5" stroke-linecap="round" opacity="${rimAlpha}" />
+              </g>
+            </g>
           </g>
         `;
       } else if (state.motif === 'apollo_crest') {
-        // Apollo SSEP Bearcat Crest
         motifContentSVG = `
-          <ellipse cx="300" cy="270" rx="195" ry="95" transform="rotate(-18 300 270)" fill="none" stroke="${p.accentGold}" stroke-width="3" stroke-dasharray="10,6" opacity="0.85" />
-          <g transform="translate(180, 180)">
-            <circle cx="0" cy="0" r="30" fill="#E2E2E6" stroke="${p.spaceDark}" stroke-width="2" />
-            <circle cx="-10" cy="-8" r="5" fill="#C2C2C8" opacity="0.7" />
-            <circle cx="8" cy="10" r="7" fill="#C2C2C8" opacity="0.7" />
-            <path d="M0,-30 A30,30 0 0,0 0,30 A22,30 0 0,1 0,-30" fill="${p.bg}" opacity="0.35" />
-          </g>
-          <!-- Bearcat Head Crest -->
-          <g transform="translate(300, 270) scale(1.1)">
-            <circle cx="0" cy="0" r="42" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" />
-            <!-- Ears -->
-            <polygon points="-32,-25 -45,-55 -15,-40" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
-            <polygon points="32,-25 45,-55 15,-40" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
-            <!-- Visor -->
-            <ellipse cx="0" cy="0" rx="30" ry="24" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="2" />
-            <text x="0" y="8" font-family="'Cinzel', serif" font-weight="900" font-size="24" fill="${p.spaceDark}" text-anchor="middle">B</text>
+          <g id="Mascot_Apollo_Crest">
+            ${orbitalHoopSVG}
+            <ellipse cx="300" cy="270" rx="195" ry="95" transform="rotate(-18 300 270)" fill="none" stroke="${p.accentGold}" stroke-width="3" stroke-dasharray="10,6" opacity="0.85" />
+            <g transform="translate(180, 180)">
+              <circle cx="0" cy="0" r="30" fill="#E2E2E6" stroke="${p.spaceDark}" stroke-width="2" />
+              <circle cx="-10" cy="-8" r="5" fill="#C2C2C8" opacity="0.7" />
+              <circle cx="8" cy="10" r="7" fill="#C2C2C8" opacity="0.7" />
+              <path d="M0,-30 A30,30 0 0,0 0,30 A22,30 0 0,1 0,-30" fill="${p.bg}" opacity="0.35" />
+            </g>
+            <g transform="translate(300, ${(270 + floatY).toFixed(1)}) scale(1.1)">
+              <circle cx="0" cy="0" r="42" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="3" />
+              <polygon points="-32,-25 -45,-55 -15,-40" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
+              <polygon points="32,-25 45,-55 15,-40" fill="${p.suitAccents}" stroke="${p.spaceDark}" stroke-width="2.5" />
+              <ellipse cx="0" cy="0" rx="30" ry="24" fill="${p.visor}" stroke="${p.spaceDark}" stroke-width="2" />
+              <text x="0" y="8" font-family="'Cinzel', serif" font-weight="900" font-size="24" fill="${p.spaceDark}" text-anchor="middle">B</text>
+              <path d="M -28,-30 A 42,42 0 0,1 36,-15" fill="none" stroke="${rimHighlightColor}" stroke-width="4.5" stroke-linecap="round" opacity="${rimAlpha}" />
+            </g>
           </g>
         `;
       } else if (state.motif === 'telescope_array') {
-        // Space Telescope with Baruch 'B'
         motifContentSVG = `
-          <line x1="260" y1="290" x2="300" y2="125" stroke="${p.flame}" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.9" />
-          <g transform="translate(260, 300) rotate(-42) scale(1.1)">
-            <ellipse cx="0" cy="-52" rx="12" ry="4" fill="${p.spaceDark}" stroke="${p.suitBody}" stroke-width="2" />
-            <rect x="-14" y="-50" width="28" height="42" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2" />
-            <text x="0" y="-24" fill="${p.suitAccents}" font-family="'Cinzel', serif" font-size="16" font-weight="800" text-anchor="middle">B</text>
-            <rect x="-18" y="-8" width="36" height="34" rx="2" fill="${p.accentGold}" stroke="${p.spaceDark}" stroke-width="2" />
-            <g transform="translate(-18, -25) rotate(-90)">
-              <rect x="-6" y="-55" width="12" height="50" fill="#3A86FF" stroke="${p.spaceDark}" stroke-width="1.5" rx="1" />
-              <line x1="0" y1="-55" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="1" />
-            </g>
-            <g transform="translate(18, -25) rotate(90)">
-              <rect x="-6" y="-55" width="12" height="50" fill="#3A86FF" stroke="${p.spaceDark}" stroke-width="1.5" rx="1" />
-              <line x1="0" y1="-55" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="1" />
+          <g id="Mascot_Telescope_Array">
+            ${orbitalHoopSVG}
+            <line x1="260" y1="290" x2="300" y2="125" stroke="${p.flame}" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.9" />
+            <g transform="translate(260, ${(300 + floatY).toFixed(1)}) rotate(-42) scale(1.1)">
+              <ellipse cx="0" cy="-52" rx="12" ry="4" fill="${p.spaceDark}" stroke="${p.suitBody}" stroke-width="2" />
+              <rect x="-14" y="-50" width="28" height="42" fill="${p.suitBody}" stroke="${p.spaceDark}" stroke-width="2" />
+              <text x="0" y="-24" fill="${p.suitAccents}" font-family="'Cinzel', serif" font-size="16" font-weight="800" text-anchor="middle">B</text>
+              <rect x="-18" y="-8" width="36" height="34" rx="2" fill="${p.accentGold}" stroke="${p.spaceDark}" stroke-width="2" />
+              <g transform="translate(-18, -25) rotate(-90)">
+                <rect x="-6" y="-55" width="12" height="50" fill="#3A86FF" stroke="${p.spaceDark}" stroke-width="1.5" rx="1" />
+                <line x1="0" y1="-55" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="1" />
+              </g>
+              <g transform="translate(18, -25) rotate(90)">
+                <rect x="-6" y="-55" width="12" height="50" fill="#3A86FF" stroke="${p.spaceDark}" stroke-width="1.5" rx="1" />
+                <line x1="0" y1="-55" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="1" />
+              </g>
             </g>
           </g>
         `;
       }
 
-      // 6. Typography: Strictly 'BARUCH COLLEGE' and 'SSEP' (Zero microgravity text)
+      motifContentSVG = `<g id="Layout_Mascot" transform="translate(${GEN_L.dx.toFixed(1)}, ${GEN_L.dy.toFixed(1)}) translate(300,280) scale(${GEN_L.ls}) translate(-300,-280)">${motifContentSVG}</g>`;
+
+      // 7. Typography (BARUCH COLLEGE & SSEP) with Running Arch Edge Animation
       const topTextStr = (state.topText || 'BARUCH COLLEGE').trim();
       const bottomTextStr = (state.bottomText || 'SSEP').trim();
       const letterSpacingVal = `${state.letterSpacing}px`;
 
+      // Text offset animation along arch
+      let startOffsetVal = "50%";
+      if (state.isAnimated && state.animText && !forExport) {
+        const offsetShift = Math.sin(animPhase) * 8; // gentle swinging wave or running marquee
+        startOffsetVal = `${(50 + offsetShift).toFixed(1)}%`;
+      }
+
       const textGroupSVG = `
-        <g id="typographyLayer">
-          <!-- Top Arch: BARUCH COLLEGE (Safely positioned above ISS and stars) -->
+        <g id="Typography_Layers">
           <path id="topArchPath" d="M 85,260 A 225,225 0 0,1 515,260" fill="none" />
           <text fill="${p.text}" font-family="'Cinzel', Georgia, serif" font-size="22" font-weight="900" letter-spacing="${letterSpacingVal}">
-            <textPath href="#topArchPath" startOffset="50%" text-anchor="middle">
+            <textPath href="#topArchPath" startOffset="${startOffsetVal}" text-anchor="middle">
               ${topTextStr}
             </textPath>
           </text>
 
-          <!-- Bottom Arch / Shield Badge: SSEP (ONLY TEXT) -->
-          <g transform="translate(300, 508)">
-            <!-- Embroidered flight pill badge -->
+          <g id="Bottom_SSEP_Badge" transform="translate(300, 508)">
             <rect x="-85" y="-19" width="170" height="38" rx="19" fill="${p.spaceDark}" stroke="${p.accentGold}" stroke-width="2.5" />
             <rect x="-81" y="-15" width="162" height="30" rx="15" fill="${p.suitAccents}" stroke="${p.borderInner}" stroke-width="1" opacity="0.9" />
             <text x="0" y="7" fill="${p.text}" font-family="'Anton', 'Space Grotesk', sans-serif" font-size="23" font-weight="bold" letter-spacing="3.5px" text-anchor="middle">
@@ -1187,241 +2518,790 @@
         </g>
       `;
 
-      // Full Master SVG Assembly (viewBox 600x600)
+      const genTextOverride = genTextSVG(genTextStyle,
+        genTextConfig(p, GEN_IS_MASCOT_EDITION, GEN_IS_MASCOT_EDITION ? mascotFur : null, GEN_IS_MASCOT_EDITION ? mascotDark : null),
+        p, topTextStr, bottomTextStr, letterSpacingVal, startOffsetVal);
+      const genTextFinal = genTextOverride || textGroupSVG;
+      const genFit = `translate(300,300) scale(${genFrame.fit.toFixed(3)}) translate(-300,-300)`;
+      const genInner = `translate(300,300) scale(${genInnerScale}) translate(-300,-300)`;
+      const genBreakout = GEN_L.name === 'breakout'
+        ? `<g id="Breakout_Ears" clip-path="url(#breakoutClip)"><g transform="${genFit}"><g transform="${genInner}">${motifContentSVG}</g></g></g>`
+        : '';
+
       return `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%" id="masterPatchSVG">
-          <defs>
-            <!-- Physical Fabric Stitch & Twill Shader Filter -->
-            <filter id="fabricTexture" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
-              <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0   0.33 0.33 0.33 0 0   0.33 0.33 0.33 0 0  0 0 0 0.5 0" in="noise" result="coloredNoise"/>
-              <feDisplacementMap in="SourceGraphic" in2="coloredNoise" scale="${stitchFilterScale}" xChannelSelector="R" yChannelSelector="G" result="displaced" />
-              <feBlend mode="multiply" in="displaced" in2="coloredNoise" />
-            </filter>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 600" width="100%" height="100%" id="masterPatchSVG" xml:space="preserve">
+  <defs>
+    <filter id="fabricTexture" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0   0.33 0.33 0.33 0 0   0.33 0.33 0.33 0 0  0 0 0 0.5 0" in="noise" result="coloredNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="coloredNoise" scale="${stitchFilterScale}" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feBlend mode="multiply" in="displaced" in2="coloredNoise" />
+    </filter>
 
-            <!-- Clip to Outer Patch Shape -->
-            <clipPath id="patchClip">
-              ${borderClipPath}
-            </clipPath>
+    <clipPath id="breakoutClip"><rect x="0" y="0" width="600" height="${(genFrame.topY + 30).toFixed(1)}" /></clipPath>
+    <clipPath id="patchClip">
+      ${borderClipPath}
+    </clipPath>
 
-            <!-- Background Cosmic Gradient -->
-            <linearGradient id="cosmicBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="${p.spaceDark}" />
-              <stop offset="60%" stop-color="${p.bg}" />
-              <stop offset="100%" stop-color="${p.spaceDark}" />
-            </linearGradient>
-          </defs>
+    <linearGradient id="cosmicBgGrad" x1="${(100 - (state.rimLightAngle/3.6)).toFixed(1)}%" y1="${((state.rimLightAngle/3.6)).toFixed(1)}%" x2="${(state.rimLightAngle/3.6).toFixed(1)}%" y2="${(100 - (state.rimLightAngle/3.6)).toFixed(1)}%">
+      <stop offset="0%" stop-color="${p.spaceDark}" />
+      <stop offset="50%" stop-color="${p.bg}" />
+      <stop offset="100%" stop-color="${p.spaceDark}" />
+    </linearGradient>
+  </defs>
 
-          <!-- Outer Background Drop Shadow -->
-          <g filter="drop-shadow(0 12px 28px rgba(0,0,0,0.32))">
-            <!-- Clipped Emblem Interior with Fabric Filter -->
-            <g clip-path="url(#patchClip)" filter="url(#fabricTexture)">
-              <!-- Cosmic Twill Cloth Base -->
-              <rect x="0" y="0" width="600" height="600" fill="url(#cosmicBgGrad)" />
-              
-              <!-- Celestial Starfield -->
-              ${starsSVG}
-
-              <!-- Space Station ISS (Positioned high without blocking text) -->
-              ${issSVG}
-
-              <!-- Centerpiece Motif: Bearcat Mascot in Astronaut Suit & Jetpack -->
-              ${motifContentSVG}
-
-              <!-- Earth Horizon & NYC Skyline -->
-              ${earthSVG}
-
-              <!-- Inner Ring Border Accent -->
-              <circle cx="300" cy="300" r="248" fill="none" stroke="${p.borderInner}" stroke-width="2.5" stroke-dasharray="8,4" opacity="0.6" />
-
-              <!-- Strict Typography: BARUCH COLLEGE & SSEP -->
-              ${textGroupSVG}
-            </g>
-
-            <!-- Embroidered Outer Edge / Merrowed Stitch Border -->
-            ${outerBorderPath}
-          </g>
-        </svg>
-      `;
+  <g id="Emblem_Container">
+    <g clip-path="url(#patchClip)" ${forExport ? '' : 'filter="url(#fabricTexture)"'}>
+      <rect id="Patch_Twill_Background" x="0" y="0" width="600" height="600" fill="url(#cosmicBgGrad)" />
+      <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="280" fill="${rimHighlightColor}" opacity="${(rimAlpha * 0.18).toFixed(2)}" />
+      <g id="Content_Fit" transform="${genFit}">
+        <g id="Scene" transform="${genInner}">
+          <g id="Cosmic_Starfield">${starsSVG}</g>
+          ${genParticles}
+          ${issSVG}
+          ${genOrbits.back}
+          ${motifContentSVG}
+          ${genOrbits.front}
+          ${earthSVG}
+          ${genTextStyle === 'band' ? '' : `<circle id="Inner_Accent_Ring" cx="300" cy="300" r="248" fill="none" stroke="${p.borderInner}" stroke-width="2.5" stroke-dasharray="8,4" opacity="0.6" />`}
+        </g>
+        ${genTextFinal}
+      </g>
+    </g>
+    ${outerBorderPath}
+    ${genBreakout}
+  </g>
+</svg>`.trim();
     }
 
-    // Refresh viewports
+
+    // ========================================================
+    // ID SCOPING: every patch on the page gets its own defs IDs,
+    // so thumbnails/mini/main never borrow each other's clip-path or gradient.
+    // ========================================================
+    const SCOPED_IDS = ['patchClip', 'breakoutClip', 'cosmicBgGrad', 'fabricTexture', 'topArchPath', 'bottomBandPath', 'masterPatchSVG'];
+    function renderPatchSVG(forExport = false, animPhase = 0, uid = '') {
+      let svg = renderPatchSVGRaw(forExport, animPhase);
+      if (state.embroidery) svg = genEmbroider(svg, PALETTES[state.paletteKey] || PALETTES.baruch_navy);
+      if (!uid) return svg;
+      SCOPED_IDS.forEach(id => {
+        const nid = `${id}_${uid}`;
+        svg = svg.split(`id="${id}"`).join(`id="${nid}"`)
+                 .split(`url(#${id})`).join(`url(#${nid})`)
+                 .split(`href="#${id}"`).join(`href="#${nid}"`);
+      });
+      return svg;
+    }
+
+    // Render one frame of the motion loop (forces animation on, even if paused)
+    function renderAnimFrame(animPhase) {
+      const prev = state.isAnimated;
+      state.isAnimated = true;
+      const svg = renderPatchSVG(false, animPhase);
+      state.isAnimated = prev;
+      return svg;
+    }
+
+    // ========================================================
+    // FONT EMBEDDING: an SVG drawn onto a canvas cannot load web fonts,
+    // so the Google Fonts used on the patch are inlined before rasterizing.
+    // ========================================================
+    let fontCSSCache = null;
+    function blobToDataURL(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
+    }
+    async function getEmbeddedFontCSS() {
+      if (fontCSSCache !== null) return fontCSSCache;
+      try {
+        const link = [...document.querySelectorAll('link[rel="stylesheet"]')]
+          .find(l => l.href.includes('fonts.googleapis.com'));
+        if (!link) return (fontCSSCache = '');
+        let css = await (await fetch(link.href)).text();
+        // keep only the basic latin subset to keep exports light
+        const blocks = css.split(/(?=\/\*\s)/);
+        const latin = blocks.filter(b => /^\/\*\s*latin\s*\*\//.test(b));
+        if (latin.length) css = latin.join('\n');
+        const urls = [...new Set((css.match(/url\((['"]?)([^)'"]+)\1\)/g) || [])
+          .map(u => u.replace(/^url\((['"]?)/, '').replace(/['"]?\)$/, '')))];
+        for (const u of urls) {
+          const data = await blobToDataURL(await (await fetch(u)).blob());
+          css = css.split(u).join(data);
+        }
+        fontCSSCache = css;
+      } catch (e) {
+        console.warn('Font embedding unavailable, exports use fallback fonts.', e);
+        fontCSSCache = '';
+      }
+      return fontCSSCache;
+    }
+    function withFonts(svg, css) {
+      if (!css) return svg;
+      return svg.replace('<defs>', () => `<defs><style type="text/css"><![CDATA[${css}]]></style>`);
+    }
+    function svgToImage(svgString) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' }));
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+        img.src = url;
+      });
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
     function updateDisplay() {
-      const svgCode = renderPatchSVG();
-      
-      // Update main workbench
-      const patchDisplay = document.getElementById('patchDisplay');
-      patchDisplay.innerHTML = svgCode;
-
-      // Update in-dashboard small-scale check
-      const miniPatchView = document.getElementById('miniPatchView');
-      miniPatchView.innerHTML = svgCode;
+      document.getElementById('patchDisplay').innerHTML = renderPatchSVG(false, state.animTime, 'main');
+      document.getElementById('miniPatchView').innerHTML = renderPatchSVG(false, state.animTime, 'mini');
+      const tc = document.getElementById('genThreadCount');
+      if (tc) tc.textContent = state.embroidery ? genLastThreadCount : '–';
+      const sum = document.getElementById('genSummary');
+      if (sum && state.gen) sum.textContent = `#${state.seed} · ${genDescribe(state)}`;
     }
 
-    // Toast notification helper
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2600);
+      setTimeout(() => { toast.classList.remove('show'); }, 2600);
     }
 
-    // High-Resolution 1400x1400 PNG Export
-    function exportHighResPNG() {
-      showToast('Generating 1400×1400 PNG...');
-      const svgElement = document.getElementById('masterPatchSVG');
-      const svgData = new XMLSerializer().serializeToString(svgElement);
-      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-      const URL = window.URL || window.webkitURL || window;
-      const blobURL = URL.createObjectURL(svgBlob);
+    // ========================================================
+    // ANIMATION ENGINE LOOP
+    // ========================================================
+    let animRequestFrameId = null;
+    let lastTimestamp = 0;
 
-      const canvas = document.getElementById('exportCanvas');
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 1400, 1400);
+    function animLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
 
-      const img = new Image();
-      img.onload = function() {
+      state.animTime += dt * state.animSpeed;
+      updateDisplay();
+
+      if (state.isAnimated) {
+        animRequestFrameId = requestAnimationFrame(animLoop);
+      }
+    }
+
+    function toggleAnimation() {
+      state.isAnimated = !state.isAnimated;
+      const btn = document.getElementById('btnPlayPauseAnim');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const label = document.getElementById('labelPlayState');
+
+      if (state.isAnimated) {
+        btn.classList.add('playing');
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'inline-block';
+        label.textContent = 'Pause Motion';
+        lastTimestamp = 0;
+        animRequestFrameId = requestAnimationFrame(animLoop);
+        showToast('Motion Animation Active (Revolving Orbits & Stars)');
+      } else {
+        btn.classList.remove('playing');
+        iconPlay.style.display = 'inline-block';
+        iconPause.style.display = 'none';
+        label.textContent = 'Animate Patch';
+        if (animRequestFrameId) cancelAnimationFrame(animRequestFrameId);
+        updateDisplay();
+        showToast('Motion Paused');
+      }
+    }
+
+    // ========================================================
+    // SCREENSHOT BAR ACTIONS:
+    // [ Explore Variants (x9) ]
+    // [ SVG ] [ PNG ] [ 1x/2x/3x/4x ] [ Copy ]
+    // ========================================================
+    function exportSVG() {
+      showToast('Exporting Vector SVG...');
+      const svgString = renderPatchSVG(true, 0);
+      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const downloadLink = document.createElement('a');
+      downloadLink.download = `ssep-baruch-patch-${state.motif}-${Date.now()}.svg`;
+      downloadLink.href = URL.createObjectURL(blob);
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+      URL.revokeObjectURL(downloadLink.href);
+      showToast('SVG Downloaded!');
+    }
+
+    // PNG export. 1x = 1050px = 3.5in at 300 DPI (brief asks for 1000px or larger).
+    async function exportPNGWithScale() {
+      const scaleMultiplier = parseInt(document.getElementById('selectScale').value) || 2;
+      const targetDim = 1050 * scaleMultiplier;
+      showToast(`Generating ${targetDim}×${targetDim}px PNG (${scaleMultiplier}×)...`);
+      try {
+        const css = await getEmbeddedFontCSS();
+        const img = await svgToImage(withFonts(renderPatchSVG(false, state.animTime), css));
+        const canvas = document.getElementById('exportCanvas');
+        canvas.width = targetDim;
+        canvas.height = targetDim;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, targetDim, targetDim);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, 1400, 1400);
-        URL.revokeObjectURL(blobURL);
+        ctx.drawImage(img, 0, 0, targetDim, targetDim);
+        canvas.toBlob(blob => {
+          downloadBlob(blob, `ssep-baruch-patch-${state.motif}-${targetDim}px-${Date.now()}.png`);
+          showToast(`PNG (${targetDim}×${targetDim}) exported!`);
+        }, 'image/png');
+      } catch (e) {
+        showToast('PNG export failed.');
+      }
+    }
 
-        const pngURI = canvas.toDataURL('image/png');
-        const downloadLink = document.createElement('a');
-        downloadLink.download = `ssep-baruch-patch-bearcat-${Date.now()}.png`;
-        downloadLink.href = pngURI;
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        document.body.removeChild(downloadLink);
-        showToast('Patch exported (1400×1400 px)');
+    // Direct Clipboard Copy
+    async function copyToClipboard() {
+      const svgString = renderPatchSVG(true, 0);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(svgString);
+          showToast('Copied SVG Code to Clipboard!');
+        } else {
+          showToast('Clipboard access unavailable.');
+        }
+      } catch (err) {
+        showToast('Unable to copy directly to clipboard.');
+      }
+    }
+
+    // ========================================================
+    // EXPLORE VARIANTS (x9): nine new seeds; locked layers stay put
+    // ========================================================
+    function openExploreVariantsModal() {
+      const modal = document.getElementById('variantsModal');
+      const grid = document.getElementById('variantsGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const seed = Math.floor(Math.random() * 999999);
+        const v = genDeriveFromSeed(seed, state);
+        const backup = JSON.parse(JSON.stringify({ seed: state.seed, gen: state.gen, motif: state.motif, paletteKey: state.paletteKey }));
+        const wasAnimated = state.isAnimated;
+        Object.assign(state, v); state.isAnimated = false;
+        const thumbSVG = renderPatchSVG(false, 0, 'v' + i);
+        const desc = genDescribe(state), motifName = state.motif.replace(/_/g, ' ').toUpperCase();
+        Object.assign(state, backup); state.isAnimated = wasAnimated;
+
+        const card = document.createElement('div');
+        card.className = 'variant-card-item';
+        card.innerHTML = `
+          <div class="variant-thumb-svg">${thumbSVG}</div>
+          <div class="variant-card-label">#${seed} · ${motifName}</div>
+          <div class="variant-card-sub">${desc}</div>
+        `;
+        card.addEventListener('click', () => {
+          Object.assign(state, JSON.parse(JSON.stringify(v)));
+          genSyncUI();
+          updateDisplay();
+          modal.classList.remove('open');
+          showToast(`Applied seed #${seed}`);
+        });
+        grid.appendChild(card);
+      }
+      modal.classList.add('open');
+    }
+
+    function syncControlsFromState() {
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setVal('motifSelect', state.motif);
+      setVal('frameShapeSelect', state.frameShape);
+      setVal('paletteSelect', state.paletteKey);
+      setVal('sliderEarthSize', state.earthSize); setTxt('valEarthSize', `${state.earthSize}%`);
+      setVal('sliderRimLightAngle', state.rimLightAngle); setTxt('valRimLightAngle', `${state.rimLightAngle}°`);
+      setVal('sliderRimIntensity', state.rimIntensity); setTxt('valRimIntensity', `${state.rimIntensity}%`);
+      setVal('sliderMotifScale', state.motifScale); setTxt('valMotifScale', `${state.motifScale}%`);
+      setVal('sliderJetpackAngle', state.jetpackAngle); setTxt('valJetpackAngle', `${state.jetpackAngle}°`);
+      setVal('sliderStarDensity', state.starDensity); setTxt('valStarDensity', `${state.starDensity} Stars`);
+    }
+
+    // ========================================================
+    // VIDEO EXPORT (WebM, one seamless 3-second loop at 30 fps)
+    // ========================================================
+    async function exportVideoWebM() {
+      if (typeof MediaRecorder === 'undefined') { showToast('Video recording is not supported in this browser.'); return; }
+      showToast('Recording WebM animation (3s loop)...');
+      const css = await getEmbeddedFontCSS();
+      const totalFrames = 90;
+      const frames = [];
+      for (let f = 0; f < totalFrames; f++) {
+        frames.push(await svgToImage(withFonts(renderAnimFrame((f / totalFrames) * Math.PI * 2), css)));
+      }
+
+      const canvas = document.getElementById('animCanvas');
+      canvas.width = 1050;
+      canvas.height = 1050;
+      const ctx = canvas.getContext('2d');
+      const drawFrame = (f) => {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1050, 1050);
+        ctx.drawImage(frames[f], 0, 0, 1050, 1050);
       };
-      img.src = blobURL;
+      drawFrame(0);
+
+      const stream = canvas.captureStream(30);
+      let mediaRecorder;
+      try { mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm; codecs=vp9', videoBitsPerSecond: 8000000 }); }
+      catch (e) { mediaRecorder = new MediaRecorder(stream); }
+      const chunks = [];
+      mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        downloadBlob(new Blob(chunks, { type: 'video/webm' }), `ssep-patch-animation-${Date.now()}.webm`);
+        showToast('WebM video exported!');
+      };
+      mediaRecorder.start();
+
+      // play the pre-rendered frames in real time so the video runs at true speed
+      const start = performance.now();
+      const duration = (totalFrames / 30) * 1000;
+      function tick(now) {
+        const elapsed = now - start;
+        if (elapsed >= duration) { mediaRecorder.stop(); return; }
+        drawFrame(Math.min(totalFrames - 1, Math.floor(elapsed / (1000 / 30))));
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     }
 
-    // Randomizer
+    // ========================================================
+    // GIF EXPORT: seamless loop, real LZW-compressed GIF89a with transparency
+    // ========================================================
+    async function exportAnimatedGIF() {
+      const size = 480, totalFrames = 24;
+      showToast(`Rendering animated GIF (${totalFrames} frames)...`);
+      try {
+        const css = await getEmbeddedFontCSS();
+        const canvas = document.getElementById('animCanvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const frames = [];
+        for (let f = 0; f < totalFrames; f++) {
+          const img = await svgToImage(withFonts(renderAnimFrame((f / totalFrames) * Math.PI * 2), css));
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          frames.push(ctx.getImageData(0, 0, size, size));
+        }
+        showToast('Encoding GIF...');
+        await new Promise(r => setTimeout(r, 30));
+        const bytes = encodeGIF(frames, size, size, 125);
+        downloadBlob(new Blob([bytes], { type: 'image/gif' }), `ssep-patch-animated-${Date.now()}.gif`);
+        showToast('GIF downloaded!');
+      } catch (e) {
+        console.error(e);
+        showToast('GIF export failed.');
+      }
+    }
+
+    // Builds a shared 255-color palette (index 0 = transparent) from all frames
+    function buildGIFPalette(frames) {
+      const counts = new Map();
+      frames.forEach(fr => {
+        const d = fr.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 128) continue;
+          const key = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
+          let c = counts.get(key);
+          if (!c) { c = [0, 0, 0, 0]; counts.set(key, c); }
+          c[0]++; c[1] += d[i]; c[2] += d[i + 1]; c[3] += d[i + 2];
+        }
+      });
+      const top = [...counts.values()].sort((a, b) => b[0] - a[0]).slice(0, 255);
+      const palette = [[0, 0, 0]];
+      top.forEach(c => palette.push([Math.round(c[1] / c[0]), Math.round(c[2] / c[0]), Math.round(c[3] / c[0])]));
+      while (palette.length < 256) palette.push([0, 0, 0]);
+      return palette;
+    }
+
+    function lzwEncode(minCodeSize, indices, out) {
+      const clearCode = 1 << minCodeSize, eoiCode = clearCode + 1;
+      let codeSize = minCodeSize + 1, nextCode = eoiCode + 1;
+      let table = new Map();
+      let cur = 0, curBits = 0;
+      const buf = [];
+      const emit = (code) => {
+        cur |= code << curBits;
+        curBits += codeSize;
+        while (curBits >= 8) { buf.push(cur & 0xFF); cur >>>= 8; curBits -= 8; }
+      };
+      out.push(minCodeSize);
+      emit(clearCode);
+      let prefix = indices[0];
+      for (let i = 1; i < indices.length; i++) {
+        const k = indices[i];
+        const key = (prefix << 8) | k;
+        const found = table.get(key);
+        if (found !== undefined) { prefix = found; continue; }
+        emit(prefix);
+        if (nextCode === 4096) {
+          emit(clearCode);
+          table = new Map();
+          nextCode = eoiCode + 1;
+          codeSize = minCodeSize + 1;
+        } else {
+          if (nextCode >= (1 << codeSize)) codeSize++;
+          table.set(key, nextCode++);
+        }
+        prefix = k;
+      }
+      emit(prefix);
+      emit(eoiCode);
+      if (curBits > 0) buf.push(cur & 0xFF);
+      for (let i = 0; i < buf.length; i += 255) {
+        const n = Math.min(255, buf.length - i);
+        out.push(n);
+        for (let j = 0; j < n; j++) out.push(buf[i + j]);
+      }
+      out.push(0);
+    }
+
+    function encodeGIF(frames, width, height, delayMs) {
+      const palette = buildGIFPalette(frames);
+      const cache = new Map();
+      const nearest = (r, g, b) => {
+        const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+        let idx = cache.get(key);
+        if (idx !== undefined) return idx;
+        let best = Infinity; idx = 1;
+        for (let i = 1; i < 256; i++) {
+          const p = palette[i];
+          const dd = (r - p[0]) ** 2 + (g - p[1]) ** 2 + (b - p[2]) ** 2;
+          if (dd < best) { best = dd; idx = i; if (dd === 0) break; }
+        }
+        cache.set(key, idx);
+        return idx;
+      };
+
+      const out = [];
+      const word = (v) => out.push(v & 0xFF, (v >> 8) & 0xFF);
+      'GIF89a'.split('').forEach(c => out.push(c.charCodeAt(0)));
+      word(width); word(height);
+      out.push(0xF7, 0x00, 0x00); // global color table, 256 entries
+      palette.forEach(p => out.push(p[0], p[1], p[2]));
+      out.push(0x21, 0xFF, 0x0B);
+      'NETSCAPE2.0'.split('').forEach(c => out.push(c.charCodeAt(0)));
+      out.push(0x03, 0x01, 0x00, 0x00, 0x00); // loop forever
+
+      const delay = Math.max(2, Math.round(delayMs / 10));
+      frames.forEach(fr => {
+        out.push(0x21, 0xF9, 0x04, 0x09); // disposal: restore to background, transparency on
+        word(delay);
+        out.push(0x00, 0x00);             // transparent index 0
+        out.push(0x2C); word(0); word(0); word(width); word(height); out.push(0x00);
+        const d = fr.data;
+        const indices = new Uint8Array(width * height);
+        for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+          indices[p] = d[i + 3] < 128 ? 0 : nearest(d[i], d[i + 1], d[i + 2]);
+        }
+        lzwEncode(8, indices, out);
+      });
+      out.push(0x3B);
+      return new Uint8Array(out);
+    }
+
+
+    // ========================================================
+    // UNIVERSAL VISION SYNTHESIZER
+    // ========================================================
+    function processUploadedImage(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const thumb = document.getElementById('refThumbImg');
+          thumb.src = e.target.result;
+          document.getElementById('uploadPreviewCard').classList.add('visible');
+
+          const cvs = document.getElementById('analysisCanvas');
+          const ctx = cvs.getContext('2d');
+          const w = 128;
+          const h = 128;
+          cvs.width = w;
+          cvs.height = h;
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h).data;
+          const samples = [];
+          let lumSum = 0;
+          let minLum = 1, maxLum = 0;
+          let lightWeightX = 0, lightWeightY = 0, lightWeightTotal = 0;
+          let qTopLeft = 0, qTopRight = 0, qBottomLeft = 0, qBottomRight = 0;
+          let bookLikeBrightPatch = 0;
+
+          for (let y = 0; y < h; y += 2) {
+            for (let x = 0; x < w; x += 2) {
+              const idx = (y * w + x) * 4;
+              const r = imgData[idx];
+              const g = imgData[idx + 1];
+              const b = imgData[idx + 2];
+              const a = imgData[idx + 3];
+              if (a < 30) continue;
+
+              const lum = getLuminance(r, g, b);
+              lumSum += lum;
+              if (lum < minLum) minLum = lum;
+              if (lum > maxLum) maxLum = lum;
+
+              samples.push({ r, g, b, lum, x, y });
+
+              const weight = Math.pow(lum, 2.2);
+              lightWeightX += x * weight;
+              lightWeightY += y * weight;
+              lightWeightTotal += weight;
+
+              if (x < w/2 && y < h/2) qTopLeft += lum;
+              else if (x >= w/2 && y < h/2) qTopRight += lum;
+              else if (x < w/2 && y >= h/2) qBottomLeft += lum;
+              else qBottomRight += lum;
+
+              if (y > h * 0.45 && x < w * 0.65 && lum > 0.72) bookLikeBrightPatch++;
+            }
+          }
+
+          if (samples.length === 0) return;
+
+          const avgLightX = lightWeightTotal > 0 ? (lightWeightX / lightWeightTotal) : w/2;
+          const avgLightY = lightWeightTotal > 0 ? (lightWeightY / lightWeightTotal) : h/2;
+          const dx = avgLightX - (w/2);
+          const dy = (h/2) - avgLightY;
+          let angleDeg = Math.round((Math.atan2(dy, dx) * 180 / Math.PI));
+          if (angleDeg < 0) angleDeg += 360;
+
+          state.rimLightAngle = angleDeg;
+          document.getElementById('sliderRimLightAngle').value = state.rimLightAngle;
+          document.getElementById('valRimLightAngle').textContent = `${state.rimLightAngle}°`;
+
+          const contrastRatio = maxLum - minLum;
+          state.rimIntensity = Math.min(95, Math.max(25, Math.round(contrastRatio * 100)));
+          document.getElementById('sliderRimIntensity').value = state.rimIntensity;
+          document.getElementById('valRimIntensity').textContent = `${state.rimIntensity}%`;
+
+          let synthesizedMotif = 'bearcat_science';
+          let detectedTags = [];
+
+          if (bookLikeBrightPatch > 35) {
+            synthesizedMotif = 'bearcat_science';
+            detectedTags.push('Study/Manifest Document');
+            detectedTags.push('Science Officer Pose');
+          } else if (qTopRight > qBottomLeft * 1.5 || qTopLeft > qBottomRight * 1.5) {
+            synthesizedMotif = 'bearcat_jetpack';
+            detectedTags.push('Dynamic Ascent Vector');
+          } else {
+            synthesizedMotif = 'apollo_crest';
+            detectedTags.push('Harmonic Apollo Seal');
+          }
+
+          state.motif = synthesizedMotif;
+          document.getElementById('motifSelect').value = state.motif;
+
+          samples.sort((a, b) => a.lum - b.lum);
+          const darkTone = samples[Math.floor(samples.length * 0.06)];
+          const shadowTone = samples[Math.floor(samples.length * 0.22)];
+          const midTone = samples[Math.floor(samples.length * 0.50)];
+          const richAccent = samples[Math.floor(samples.length * 0.74)];
+          const lightHighlight = samples[Math.floor(samples.length * 0.94)];
+
+          const synthesizedPalette = {
+            bg: rgbToHex(darkTone.r, darkTone.g, darkTone.b),
+            spaceDark: rgbToHex(Math.max(0, darkTone.r - 20), Math.max(0, darkTone.g - 20), Math.max(0, darkTone.b - 20)),
+            merrow: rgbToHex(richAccent.r, richAccent.g, richAccent.b),
+            borderInner: rgbToHex(lightHighlight.r, lightHighlight.g, lightHighlight.b),
+            accentGold: rgbToHex(richAccent.r, richAccent.g, richAccent.b),
+            earthOcean: rgbToHex(shadowTone.r, shadowTone.g, shadowTone.b),
+            earthLand: rgbToHex(midTone.r, midTone.g, midTone.b),
+            skyline: rgbToHex(lightHighlight.r * 0.82, lightHighlight.g * 0.82, lightHighlight.b * 0.82),
+            suitBody: rgbToHex(lightHighlight.r, lightHighlight.g, lightHighlight.b),
+            suitAccents: rgbToHex(shadowTone.r, shadowTone.g, shadowTone.b),
+            suitGloves: rgbToHex(richAccent.r, richAccent.g, richAccent.b),
+            visor: rgbToHex(richAccent.r, richAccent.g, richAccent.b),
+            flame: rgbToHex(richAccent.r, richAccent.g, richAccent.b),
+            text: rgbToHex(lightHighlight.r, lightHighlight.g, lightHighlight.b),
+            rimHighlight: rgbToHex(Math.min(255, lightHighlight.r + 15), Math.min(255, lightHighlight.g + 15), Math.min(255, richAccent.b + 10))
+          };
+
+          PALETTES.uploaded_reference = synthesizedPalette;
+          state.paletteKey = 'uploaded_reference';
+
+          const opt = document.getElementById('optUploadedRef');
+          opt.disabled = false;
+          opt.textContent = "✦ Reference Image Synthesis (Active)";
+          document.getElementById('paletteSelect').value = 'uploaded_reference';
+
+          // Swatches & tags
+          const swatchesContainer = document.getElementById('extractedSwatches');
+          swatchesContainer.innerHTML = '';
+          [synthesizedPalette.bg, synthesizedPalette.merrow, synthesizedPalette.accentGold, synthesizedPalette.earthOcean, synthesizedPalette.text].forEach(hex => {
+            const chip = document.createElement('div');
+            chip.className = 'color-chip';
+            chip.style.backgroundColor = hex;
+            swatchesContainer.appendChild(chip);
+          });
+
+          const tagsContainer = document.getElementById('visionTags');
+          tagsContainer.innerHTML = '';
+          detectedTags.forEach(tag => {
+            const span = document.createElement('span');
+            span.className = 'vision-tag';
+            span.textContent = tag;
+            tagsContainer.appendChild(span);
+          });
+
+          document.getElementById('refAnalysisText').textContent = 
+            `Light Angle: ${state.rimLightAngle}° · Contrast: ${state.rimIntensity}% · Motif: ${synthesizedMotif.replace('_', ' ')}`;
+
+          updateDisplay();
+          showToast(`Synthesized from image: ${synthesizedMotif.replace('_', ' ')}!`);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Randomize = Generate a new seed (respects locks) + vary lighting & pose
     function randomizeAll() {
-      const palettes = ['baruch_navy', 'warm_terracotta', 'space_black', 'nasa_retro'];
-      const frames = ['flight_shield', 'circular', 'octagon', 'square_border'];
-      
-      state.seed = Math.floor(Math.random() * 999999);
-      state.paletteKey = palettes[Math.floor(Math.random() * palettes.length)];
-      state.frameShape = frames[Math.floor(Math.random() * frames.length)];
-      state.starDensity = Math.floor(Math.random() * 90) + 40;
-      state.jetpackAngle = Math.floor(Math.random() * 30) - 15;
-      state.motifScale = Math.floor(Math.random() * 30) + 90;
-
-      // Update form elements
-      document.getElementById('paletteSelect').value = state.paletteKey;
-      document.getElementById('frameShapeSelect').value = state.frameShape;
-      document.getElementById('sliderStarDensity').value = state.starDensity;
-      document.getElementById('valStarDensity').textContent = `${state.starDensity} Stars`;
-      document.getElementById('sliderJetpackAngle').value = state.jetpackAngle;
-      document.getElementById('valJetpackAngle').textContent = `${state.jetpackAngle}°`;
-      document.getElementById('sliderMotifScale').value = state.motifScale;
-      document.getElementById('valMotifScale').textContent = `${state.motifScale}%`;
-
+      const seed = genRegenerate();
+      state.rimLightAngle = Math.floor(Math.random() * 72) * 5;
+      state.rimIntensity = Math.floor(Math.random() * 50) + 40;
+      state.starDensity = Math.floor(Math.random() * 22) * 5 + 35;
+      state.jetpackAngle = Math.floor(Math.random() * 25) - 12;
+      state.motifScale = Math.floor(Math.random() * 25) + 88;
+      genSyncUI();
       updateDisplay();
-      showToast('Randomized configuration applied!');
+      showToast(`Seed #${seed}: ${genDescribe(state)}`);
     }
 
-    // Wire Event Listeners
+    // Initialize Event Listeners
     window.addEventListener('DOMContentLoaded', () => {
       updateDisplay();
 
-      // Motif & Frame
-      document.getElementById('motifSelect').addEventListener('change', (e) => {
-        state.motif = e.target.value;
-        updateDisplay();
+      // Screenshot Bar Quick Buttons
+      document.getElementById('btnExploreVariants').addEventListener('click', openExploreVariantsModal);
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        document.getElementById('variantsModal').classList.remove('open');
+      });
+      document.getElementById('btnQuickSVG').addEventListener('click', exportSVG);
+      document.getElementById('btnQuickPNG').addEventListener('click', exportPNGWithScale);
+      document.getElementById('btnQuickCopy').addEventListener('click', copyToClipboard);
+
+      // Animation & Media Exports
+      document.getElementById('btnPlayPauseAnim').addEventListener('click', toggleAnimation);
+      document.getElementById('btnExportVideo').addEventListener('click', exportVideoWebM);
+      document.getElementById('btnExportGIF').addEventListener('click', exportAnimatedGIF);
+
+      document.getElementById('sliderAnimSpeed').addEventListener('input', (e) => {
+        state.animSpeed = parseFloat(e.target.value);
+        document.getElementById('valAnimSpeed').textContent = `${state.animSpeed.toFixed(1)}× Speed`;
       });
 
-      document.getElementById('frameShapeSelect').addEventListener('change', (e) => {
-        state.frameShape = e.target.value;
-        updateDisplay();
-      });
+      document.getElementById('toggleAnimOrbits').addEventListener('change', (e) => { state.animOrbits = e.target.checked; });
+      document.getElementById('toggleAnimStars').addEventListener('change', (e) => { state.animStars = e.target.checked; });
+      document.getElementById('toggleAnimText').addEventListener('change', (e) => { state.animText = e.target.checked; });
+      document.getElementById('toggleAnimPulse').addEventListener('change', (e) => { state.animPulse = e.target.checked; });
 
-      // Palette
-      document.getElementById('paletteSelect').addEventListener('change', (e) => {
-        state.paletteKey = e.target.value;
-        updateDisplay();
-      });
-
-      // Text inputs
-      document.getElementById('inputTopText').addEventListener('input', (e) => {
-        state.topText = e.target.value.toUpperCase();
-        updateDisplay();
-      });
-
-      document.getElementById('inputBottomText').addEventListener('input', (e) => {
-        state.bottomText = e.target.value.toUpperCase();
-        updateDisplay();
-      });
-
-      // Sliders
+      // Core parameters
+      document.getElementById('motifSelect').addEventListener('change', (e) => { state.motif = e.target.value; updateDisplay(); });
+      document.getElementById('frameShapeSelect').addEventListener('change', (e) => { state.frameShape = e.target.value; updateDisplay(); });
+      document.getElementById('paletteSelect').addEventListener('change', (e) => { state.paletteKey = e.target.value; updateDisplay(); });
+      document.getElementById('inputTopText').addEventListener('input', (e) => { state.topText = e.target.value.toUpperCase(); updateDisplay(); });
+      document.getElementById('inputBottomText').addEventListener('input', (e) => { state.bottomText = e.target.value.toUpperCase(); updateDisplay(); });
       document.getElementById('sliderLetterSpacing').addEventListener('input', (e) => {
         state.letterSpacing = parseFloat(e.target.value);
         document.getElementById('valLetterSpacing').textContent = `${state.letterSpacing}px`;
         updateDisplay();
       });
-
       document.getElementById('sliderISSPosY').addEventListener('input', (e) => {
         state.issPosY = parseInt(e.target.value);
         document.getElementById('valISSPosY').textContent = `${state.issPosY}px`;
         updateDisplay();
       });
-
+      document.getElementById('sliderRimLightAngle').addEventListener('input', (e) => {
+        state.rimLightAngle = parseInt(e.target.value);
+        document.getElementById('valRimLightAngle').textContent = `${state.rimLightAngle}°`;
+        updateDisplay();
+      });
+      document.getElementById('sliderRimIntensity').addEventListener('input', (e) => {
+        state.rimIntensity = parseInt(e.target.value);
+        document.getElementById('valRimIntensity').textContent = `${state.rimIntensity}%`;
+        updateDisplay();
+      });
       document.getElementById('sliderMotifScale').addEventListener('input', (e) => {
         state.motifScale = parseInt(e.target.value);
         document.getElementById('valMotifScale').textContent = `${state.motifScale}%`;
         updateDisplay();
       });
-
       document.getElementById('sliderJetpackAngle').addEventListener('input', (e) => {
         state.jetpackAngle = parseInt(e.target.value);
         document.getElementById('valJetpackAngle').textContent = `${state.jetpackAngle}°`;
         updateDisplay();
       });
-
       document.getElementById('sliderEarthSize').addEventListener('input', (e) => {
         state.earthSize = parseInt(e.target.value);
         document.getElementById('valEarthSize').textContent = `${state.earthSize}%`;
         updateDisplay();
       });
-
       document.getElementById('sliderStarDensity').addEventListener('input', (e) => {
         state.starDensity = parseInt(e.target.value);
         document.getElementById('valStarDensity').textContent = `${state.starDensity} Stars`;
         updateDisplay();
       });
-
       document.getElementById('sliderStitchRelief').addEventListener('input', (e) => {
         state.stitchRelief = parseInt(e.target.value);
         document.getElementById('valStitchRelief').textContent = `${state.stitchRelief}%`;
         updateDisplay();
       });
 
-      // Toggles
-      document.getElementById('toggleSkyline').addEventListener('change', (e) => {
-        state.showSkyline = e.target.checked;
-        updateDisplay();
-      });
+      document.getElementById('toggleSkyline').addEventListener('change', (e) => { state.showSkyline = e.target.checked; updateDisplay(); });
+      document.getElementById('toggleISS').addEventListener('change', (e) => { state.showISS = e.target.checked; updateDisplay(); });
+      document.getElementById('toggleMerrowed').addEventListener('change', (e) => { state.merrowedBorder = e.target.checked; updateDisplay(); });
 
-      document.getElementById('toggleISS').addEventListener('change', (e) => {
-        state.showISS = e.target.checked;
-        updateDisplay();
-      });
-
-      document.getElementById('toggleMerrowed').addEventListener('change', (e) => {
-        state.merrowedBorder = e.target.checked;
-        updateDisplay();
-      });
-
-      // Buttons
       document.getElementById('btnRandomize').addEventListener('click', randomizeAll);
-      document.getElementById('btnExportPNG').addEventListener('click', exportHighResPNG);
+      // Illustrator button removed; bottom SVG button active
 
-      // Physical scale switcher
+      // Upload Zone
+      const fileInput = document.getElementById('patchFileInput');
+      const dropZone = document.getElementById('uploadDropZone');
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) processUploadedImage(e.target.files[0]);
+      });
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+      dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('dragover'); });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) processUploadedImage(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('btnApplyRefVariation').addEventListener('click', () => {
+        if (PALETTES.uploaded_reference) {
+          state.paletteKey = 'uploaded_reference';
+          document.getElementById('paletteSelect').value = 'uploaded_reference';
+          updateDisplay();
+          showToast('Re-applied synthesized variation!');
+        }
+      });
+
+      // View Scale
       const patchDisplay = document.getElementById('patchDisplay');
       const btnZoomed = document.getElementById('btnViewZoomed');
       const btnPhysical = document.getElementById('btnViewPhysical');
@@ -1440,14 +3320,15 @@
         showToast('True 1:1 Scale (3.5″ × 3.5″)');
       });
 
-      // Mini Scale Check Buttons
+      // Mini Scale
       const miniButtons = document.querySelectorAll('.mini-btn');
       const miniFrame = document.getElementById('miniPatchView');
       const miniSizeLabel = document.getElementById('miniSizeLabel');
 
       miniButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-          miniButtons.forEach(b => b.classList.remove('active'));
+          if (!btn.dataset.size) return;
+          miniButtons.forEach(b => { if (b.dataset.size) b.classList.remove('active'); });
           btn.classList.add('active');
           const size = parseInt(btn.dataset.size);
           miniFrame.style.width = `${size}px`;
