@@ -170,7 +170,11 @@
     .prose p { font-size: 14px; line-height: 1.6; color: #313233; max-width: 68ch; }
 
     /* Final patch */
-    .final-patch-img { display: block; width: 3.5in; max-width: 100%; margin: 0 auto; }
+    .patch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    .patch-pair figure { margin: 0; }
+    .patch-pair img { display: block; width: 100%; max-width: 3.5in; height: auto; margin: 0 auto; }
+    .patch-pair figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 0.65rem; }
+    @media (max-width: 700px) { .patch-pair { grid-template-columns: 1fr; } }
     .todo-box {
       border: 1px dashed var(--accent);
       background: var(--code-bg);
@@ -299,11 +303,15 @@
 
       <section class="card" id="final-patch">
         <h3>Final Patch</h3>
-        <!-- Save the final patch as final-patch.png next to this page. The dashed box disappears once it loads. -->
-        <img class="final-patch-img" src="final-patch.png" alt="Rosa I. Paula, final SSEP mission patch"
-             onerror="this.style.display='none'; document.getElementById('finalPatchTodo').style.display='block';">
-        <div id="finalPatchTodo" class="todo-box" style="display:none;">
-          <strong>To do:</strong> add <code>final-patch.png</code> to this folder.
+        <div class="patch-pair">
+          <figure>
+            <img src="final-patch.png" alt="Rosa I. Paula, final SSEP mission patch: Bearcat science officer in orbit above Baruch College">
+            <figcaption>Final patch · 3.5″ × 3.5″</figcaption>
+          </figure>
+          <figure>
+            <img src="final-patch-animated.gif" alt="Animated version of the final SSEP mission patch">
+            <figcaption>Animated</figcaption>
+          </figure>
         </div>
 
         <div class="disclosure">
